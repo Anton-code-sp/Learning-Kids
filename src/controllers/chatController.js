@@ -1,16 +1,10 @@
 
 const mongoose = require("mongoose");
 const Model = require("../models/Chat");
-const OpenAI = require("openai");
+const { generateAnswer } = require("../services/ai.services");
 
 const references = { studentId: "Student" };
 const populateFields = ["studentId"];
-
-// Configuración de OpenRouter
-const openrouter = new OpenAI({
-  baseURL: "https://openrouter.ai/api/v1",
-  apiKey: process.env.OPENROUTER_API_KEY
-});
 
 // Genera handlers CRUD y valida las referencias de MongoDB.
 const createHandlers = () => {
@@ -211,7 +205,7 @@ const createHandlers = () => {
       }
     },
 
-    // Consultar la IA de OpenRouter
+    // Consultar la IA de OpenRouter (delegado al servicio unificado)
     askAI: async (req, res) => {
       try {
         const { message } = req.body;
@@ -225,41 +219,7 @@ const createHandlers = () => {
           });
         }
 
-        if (!process.env.OPENROUTER_API_KEY) {
-          return res.status(500).json({
-            message: "La clave de OpenRouter no está configurada."
-          });
-        }
-
-        const response = await openrouter.chat.completions.create({
-          model: "recursive/flint-v1.0:free",
-          messages: [
-            {
-              role: "system",
-              content: `
-                Eres Louz, el asistente educativo de LearningKids.
-                Ayudas a estudiantes de primaria.
-                Responde en español, con palabras sencillas,
-                ejemplos y explicaciones paso a paso.
-                Atiende preguntas relacionadas con materias escolares.
-                Si una pregunta no es educativa, explica amablemente
-                que solo puedes ayudar con temas escolares.
-              `
-            },
-            {
-              role: "user",
-              content: message.trim()
-            }
-          ]
-        });
-
-        const answer = response.choices?.[0]?.message?.content;
-
-        if (!answer) {
-          return res.status(502).json({
-            message: "La IA no devolvió una respuesta."
-          });
-        }
+        const answer = await generateAnswer(message.trim());
 
         return res.status(200).json({
           message: "Respuesta generada correctamente",
@@ -268,6 +228,12 @@ const createHandlers = () => {
         });
       } catch (error) {
         console.error("Error de OpenRouter:", error.message);
+
+        if (error.status === 503) {
+          return res.status(503).json({
+            message: "La clave de OpenRouter no está configurada."
+          });
+        }
 
         return res.status(502).json({
           message: "No fue posible obtener una respuesta de la IA.",
