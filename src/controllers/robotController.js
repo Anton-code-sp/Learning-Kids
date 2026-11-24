@@ -1,5 +1,9 @@
 const RobotCommand = require("../models/RobotCommand");
 const { ROBOT_ACTIONS } = require("../constants/robot");
+const { createSilentWavBase64 } = require("../utils/audio");
+
+const STUB_ANSWER =
+  "Esta es una respuesta de prueba de Louz. Cuando se integre el modelo de IA con el material de tu clase, aquí aparecerá una explicación fundamentada.";
 
 // Ejecuta (registra) un comando permitido enviado por el robot.
 const postCommand = async (req, res) => {
@@ -46,4 +50,44 @@ const getState = (req, res) => {
   });
 };
 
-module.exports = { postCommand, getState };
+// Consulta del robot: recibe audio o texto y devuelve el contrato completo.
+// En esta fase la transcripción y el audio son simulados (stubs).
+const askRobot = async (req, res) => {
+  try {
+    const question =
+      typeof req.body.question === "string" ? req.body.question.trim() : "";
+    const hasAudio = Boolean(req.file);
+
+    if (!hasAudio && !question) {
+      return res.status(400).json({
+        message: "Envía un archivo de audio o una pregunta de texto."
+      });
+    }
+
+    const transcript =
+      question || "Pregunta recibida por audio (transcripción simulada).";
+
+    return res.status(200).json({
+      message: "Respuesta generada en modo de prueba",
+      data: {
+        transcript,
+        answer: STUB_ANSWER,
+        audio: {
+          format: "wav",
+          mimeType: "audio/wav",
+          encoding: "base64",
+          data: createSilentWavBase64()
+        },
+        action: null,
+        stub: true
+      }
+    });
+  } catch (error) {
+    console.error("Error en /robot/ask:", error.message);
+    return res.status(500).json({
+      message: "No fue posible procesar la consulta del robot."
+    });
+  }
+};
+
+module.exports = { postCommand, getState, askRobot };

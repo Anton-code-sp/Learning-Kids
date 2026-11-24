@@ -19,6 +19,18 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
+  if (err.code === "LIMIT_FILE_SIZE") {
+    return res.status(413).json({
+      message: "El archivo es demasiado grande."
+    });
+  }
+
+  if (err.code === "LIMIT_UNEXPECTED_FILE") {
+    return res.status(400).json({
+      message: "Campo de archivo no esperado."
+    });
+  }
+
   if (
     err.name === "ValidationError" ||
     err.name === "CastError" ||
