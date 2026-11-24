@@ -88,6 +88,28 @@ ROBOT_DEVICE_TOKENS=token-robot=robot-aula-1
 |---|---|---|
 | `POST` | `/api/robot/commands` | Ejecuta un comando permitido: `{ "action": "AVANZAR" }` |
 | `GET` | `/api/robot/state` | Estado del dispositivo y acciones permitidas |
+| `POST` | `/api/robot/ask` | Envía audio (`multipart`, campo `audio`) o `{ "question": "..." }` |
+
+Respuesta de `/api/robot/ask` (Día 3, con stubs):
+
+```json
+{
+  "data": {
+    "transcript": "¿Qué es la fotosíntesis?",
+    "answer": "Respuesta de prueba de Louz...",
+    "audio": {
+      "format": "wav",
+      "mimeType": "audio/wav",
+      "encoding": "base64",
+      "data": "..."
+    },
+    "action": null,
+    "stub": true
+  }
+}
+```
+
+En el Día 4 se sustituyen `transcript` (STT) y `audio` (TTS) por los reales.
 
 Acciones permitidas: `AVANZAR`, `RETROCEDER`, `GIRAR_IZQUIERDA`, `GIRAR_DERECHA`,
 `SALUDAR`, `DETENER`. Cada comando aceptado queda registrado para auditoría.
