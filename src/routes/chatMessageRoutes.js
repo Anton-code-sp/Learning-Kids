@@ -1,4 +1,3 @@
-
 const express = require("express");
 
 const {
@@ -10,17 +9,18 @@ const {
 } = require("../controllers/chatMessageController");
 
 const { askAI } = require("../controllers/chatController");
+const { requirePerson, requirePersonOrService } = require("../middleware/auth");
 
 const router = express.Router();
 
-// Ruta para consultar la IA de LearningKids
-router.post("/ask", askAI);
+// La consulta al asistente está abierta a personas y servicios.
+router.post("/ask", requirePersonOrService, askAI);
 
-// Rutas CRUD de mensajes
-router.post("/", createChatMessage);
-router.get("/", getChatMessages);
-router.get("/:id", getChatMessageById);
-router.put("/:id", updateChatMessage);
-router.delete("/:id", deleteChatMessage);
+// El CRUD de mensajes es solo para personas.
+router.post("/", requirePerson, createChatMessage);
+router.get("/", requirePerson, getChatMessages);
+router.get("/:id", requirePerson, getChatMessageById);
+router.put("/:id", requirePerson, updateChatMessage);
+router.delete("/:id", requirePerson, deleteChatMessage);
 
 module.exports = router;

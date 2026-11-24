@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const Model = require("../models/User");
 const references = {};
-const populateFields = {};
+const populateFields = [];
 
 // Genera handlers CRUD asíncronos y valida referencias con consultas de Mongoose.
 const createHandlers = () => {
