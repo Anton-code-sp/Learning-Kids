@@ -1,0 +1,48 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGODB_URI: ${MONGODB_URI}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openrouter/free}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      SERVICE_API_KEYS: ${SERVICE_API_KEYS:-}
+      ROBOT_DEVICE_TOKENS: ${ROBOT_DEVICE_TOKENS:-}
+      VOICE_PROVIDER: ${VOICE_PROVIDER:-local}
+      VOICE_SERVICE_URL: http://voice:8000
+    depends_on:
+      voice:
+        condition: service_healthy
+    restart: unless-stopped
+
+  voice:
+    build: ./voice_service
+    ports:
+      - "8000:8000"
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      WHISPER_LANGUAGE: ${WHISPER_LANGUAGE:-es}
+      PIPER_MODEL: ${PIPER_MODEL:-}
+    volumes:
+      - voice-models:/root/.cache/huggingface
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  voice-models:

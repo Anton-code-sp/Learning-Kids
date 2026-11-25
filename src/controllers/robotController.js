@@ -1,9 +1,10 @@
 const RobotCommand = require("../models/RobotCommand");
 const { ROBOT_ACTIONS } = require("../constants/robot");
-const { createSilentWavBase64 } = require("../utils/audio");
+const { generateAnswer } = require("../services/ai.services");
+const voice = require("../services/voice");
 
-const STUB_ANSWER =
-  "Esta es una respuesta de prueba de Louz. Cuando se integre el modelo de IA con el material de tu clase, aquí aparecerá una explicación fundamentada.";
+const FALLBACK_ANSWER =
+  "No puedo consultar al modelo de IA en este momento. Revisa la configuración de OpenRouter.";
 
 // Ejecuta (registra) un comando permitido enviado por el robot.
 const postCommand = async (req, res) => {
@@ -50,8 +51,7 @@ const getState = (req, res) => {
   });
 };
 
-// Consulta del robot: recibe audio o texto y devuelve el contrato completo.
-// En esta fase la transcripción y el audio son simulados (stubs).
+// Consulta del robot: audio o texto -> transcripción -> IA -> voz.
 const askRobot = async (req, res) => {
   try {
     const question =
@@ -64,26 +64,45 @@ const askRobot = async (req, res) => {
       });
     }
 
-    const transcript =
-      question || "Pregunta recibida por audio (transcripción simulada).";
+    const transcript = hasAudio
+      ? await voice.transcribeAudio({
+          buffer: req.file.buffer,
+          mimeType: req.file.mimetype,
+          filename: req.file.originalname
+        })
+      : question;
+
+    let answer;
+
+    try {
+      answer = await generateAnswer(transcript);
+    } catch (error) {
+      console.error("No se pudo generar la respuesta con IA:", error.message);
+      answer = FALLBACK_ANSWER;
+    }
+
+    const audio = await voice.synthesizeSpeech(answer);
 
     return res.status(200).json({
-      message: "Respuesta generada en modo de prueba",
+      message: "Respuesta generada correctamente",
       data: {
         transcript,
-        answer: STUB_ANSWER,
-        audio: {
-          format: "wav",
-          mimeType: "audio/wav",
-          encoding: "base64",
-          data: createSilentWavBase64()
-        },
+        answer,
+        audio,
         action: null,
-        stub: true
+        provider: voice.name,
+        stub: voice.name === "stub"
       }
     });
   } catch (error) {
     console.error("Error en /robot/ask:", error.message);
+
+    if (error.status === 502) {
+      return res.status(502).json({
+        message: "El servicio de voz no está disponible."
+      });
+    }
+
     return res.status(500).json({
       message: "No fue posible procesar la consulta del robot."
     });
