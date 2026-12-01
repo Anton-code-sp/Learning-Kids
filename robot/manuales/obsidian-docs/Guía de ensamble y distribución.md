@@ -352,3 +352,13 @@ Los cuatro archivos de `imprimibles/placas/` ya traen las piezas colocadas, sepa
 ---
 
 *Las posiciones son una propuesta verificada contra las medidas de los componentes y el modelo 3D, no una pieza fabricable: antes de imprimir, comprueba la pieza real con calibre y ajusta el modelo. Los planos están en `plano_distribucion.png`.*
+
+---
+
+## Relacionados
+
+- [[Esquemas de conexión]]
+- [[Lista de componentes]]
+- [[Revisión de esquemas]]
+- [[Mapa del proyecto]]
+- [[ia-consulta|IA — cómo consultar]]

@@ -39,3 +39,6 @@ _t_h.*
 # Python
 .venv/
 software/services/voz/models/
+
+# Obsidian: configuracion local de la boveda raiz
+/.obsidian/

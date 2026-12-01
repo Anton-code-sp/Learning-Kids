@@ -326,3 +326,11 @@ Después se copian a `robot/manuales/obsidian-docs/esquemas/` con el nombre de s
 - [ ] Diagrama de bloques de la raíz (nota de ramas visible)
 - [ ] Cableado ortogonal en 01, 03, 06, 07 y 08
 - [ ] Versiones visuales revisadas
+
+---
+
+## Relacionados
+
+- [[Esquemas de conexión]]
+- [[Lectura comentada de los esquemas]]
+- [[Mapa del proyecto]]

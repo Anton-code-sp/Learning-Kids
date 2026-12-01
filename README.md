@@ -6,6 +6,9 @@ El docente carga el material; el alumno lo consulta, practica y pregunta;
 la IA responde fundamentada en ese material. El robot lleva la misma
 interacción al aula con voz, pantalla y movimientos acotados.
 
+El mapa del segundo cerebro está en
+[Mapa del proyecto](Mapa%20del%20proyecto.md).
+
 ## Mapa del repositorio
 
 | Ruta | Qué es | Estado |
@@ -69,6 +72,8 @@ simulada: `VOICE_PROVIDER=stub docker compose up --build`.
 ## Documentos clave
 
 - [`Declaraciones.md`](Declaraciones.md) — constitución, principios y MVP.
+- [`Mapa del proyecto`](Mapa%20del%20proyecto.md) — entrada del segundo cerebro en Obsidian.
+- [`docs/arquitectura/ia-consulta.md`](docs/arquitectura/ia-consulta.md) — cómo consulta la IA y qué fuentes usa.
 - [`docs/producto/alcance-fase-1.md`](docs/producto/alcance-fase-1.md) — alcance de la Fase 1.
 - [`docs/especificaciones/`](docs/especificaciones/) — una especificación por entregable.
 - [`docs/arquitectura/`](docs/arquitectura/) — modelo, flujos y contrato.

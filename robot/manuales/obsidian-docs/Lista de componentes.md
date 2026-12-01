@@ -355,3 +355,12 @@
 
 > [!note] Correcciones a esta lista
 > El HT12D y el HT12E son **DIP de 18 pines**, no de 14 como dice el renglón 7. Y el oscilador de cada uno lleva un valor distinto: 51 kΩ en el decodificador y 1,1 MΩ en el codificador. El esquema lleva **5** condensadores de 100 nF, no 4. El S8050 es TO-92 (1=E, 2=B, 3=C): guíate por las letras, no por el número.
+
+---
+
+## Relacionados
+
+- [[Guía de ensamble y distribución]]
+- [[Esquemas de conexión]]
+- [[Referencias de los componentes]]
+- [[Mapa del proyecto]]

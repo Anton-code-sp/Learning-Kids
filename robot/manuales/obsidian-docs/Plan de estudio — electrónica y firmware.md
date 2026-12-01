@@ -144,3 +144,11 @@ Diseño de PCB, soldadura SMD, integridad de señal y ajuste fino de RF. Nada de
 | 12 | Esquemático y ERC | | [ ] |
 | 13 | Energía y RF | | [ ] |
 | 14 | Firmware | | [ ] |
+
+---
+
+## Relacionados
+
+- [[Esquemas de conexión]]
+- [[Guía de ensamble y distribución]]
+- [[Mapa del proyecto]]

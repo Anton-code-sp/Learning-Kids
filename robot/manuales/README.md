@@ -12,3 +12,11 @@ Esta carpeta es la bóveda de Obsidian y el manual de montaje.
 
 Los esquemas fuente están en `../electronica/` y las piezas en
 `../mecanica/imprimibles/`.
+
+---
+
+## Relacionados
+
+- [Mapa del proyecto](../../Mapa%20del%20proyecto.md)
+- [IA — cómo consultar](../../docs/arquitectura/ia-consulta.md)
+- [Guía de ensamble](obsidian-docs/Gu%C3%ADa%20de%20ensamble%20y%20distribuci%C3%B3n.md)

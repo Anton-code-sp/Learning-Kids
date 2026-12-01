@@ -215,3 +215,12 @@ kicad-cli sch export pdf -o _export/esquemas.pdf robot_learning_kids.kicad_sch
 ```
 
 Después se copian los SVG a `robot/manuales/obsidian-docs/esquemas/` con el nombre de su hoja.
+
+---
+
+## Relacionados
+
+- [[Guía de ensamble y distribución]]
+- [[Lista de componentes]]
+- [[Revisión de esquemas]]
+- [[Mapa del proyecto]]
