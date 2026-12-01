@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿De qué está hecho el robot? — Learning Kids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#1454C8;
+    --azul-oscuro:#0D2F6B;
+    --azul-tinta:#16305A;
+    --amarillo:#FFC53D;
+    --cielo:#EDF4FF;
+    --blanco:#FFFFFF;
+    --gris:#5B7195;
+    --linea:#D7E4F7;
+    --display:"Baloo 2","Segoe UI",system-ui,sans-serif;
+    --cuerpo:"Lexend","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cielo);
+    color:var(--azul-tinta);
+    font-family:var(--cuerpo);
+    font-size:17px;
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;}
+  a{color:var(--azul);}
+  :focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:4px;}
+  .contenedor{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:var(--blanco);
+    border-bottom:4px solid var(--amarillo);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:32px;
+    align-items:center;
+    padding:56px 0 48px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);
+    color:var(--azul-oscuro);
+    letter-spacing:-.5px;
+  }
+  .hero .lead{
+    font-size:1.12rem;
+    color:var(--gris);
+    max-width:56ch;
+    margin:16px 0 22px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    background:var(--cielo);
+    border:2px solid var(--linea);
+    color:var(--azul-oscuro);
+    font-size:.86rem;
+    font-weight:600;
+    padding:6px 14px;
+    border-radius:999px;
+  }
+  .chip.destacado{background:var(--amarillo);border-color:var(--amarillo);}
+  .hero-arte{display:flex;justify-content:center;}
+  .hero-arte svg{width:min(320px,80%);height:auto;}
+  @media (prefers-reduced-motion:no-preference){
+    .parpadeo{animation:parpadear 4.5s infinite;transform-box:fill-box;transform-origin:center;}
+    @keyframes parpadear{
+      0%,92%,100%{transform:scaleY(1);}
+      95%,97%{transform:scaleY(.08);}
+    }
+  }
+
+  /* ---------- Pasos ---------- */
+  .pasos{padding:44px 0 8px;}
+  .pasos h2{font-size:1.7rem;color:var(--azul-oscuro);margin-bottom:22px;}
+  ol.flujo{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    counter-reset:paso;
+  }
+  ol.flujo li{
+    counter-increment:paso;
+    background:var(--blanco);
+    border:2px solid var(--linea);
+    border-radius:18px;
+    padding:18px 18px 16px;
+    position:relative;
+  }
+  ol.flujo li::before{
+    content:counter(paso);
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--amarillo);color:var(--azul-oscuro);
+    font-family:var(--display);font-weight:700;font-size:1.1rem;
+    margin-bottom:10px;
+  }
+  ol.flujo li strong{display:block;font-family:var(--display);font-size:1.05rem;color:var(--azul-oscuro);}
+  ol.flujo li span{font-size:.92rem;color:var(--gris);}
+
+  /* ---------- Materiales ---------- */
+  .materiales{padding:40px 0 20px;}
+  .intro-seccion{max-width:64ch;color:var(--gris);margin:0 0 34px;}
+  .grupo{margin-bottom:46px;}
+  .grupo-titulo{
+    display:flex;align-items:center;gap:12px;
+    border-bottom:3px solid var(--azul);
+    padding-bottom:8px;margin-bottom:6px;
+  }
+  .grupo-titulo .emoji{font-size:1.6rem;}
+  .grupo-titulo h2{font-size:1.5rem;color:var(--azul-oscuro);}
+  .grupo-titulo .donde{margin-left:auto;font-size:.85rem;color:var(--gris);font-weight:500;}
+  .pieza{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:18px;
+    padding:22px 4px;
+    border-bottom:1px solid var(--linea);
+  }
+  .pieza:last-child{border-bottom:none;}
+  .icono{
+    width:56px;height:56px;border-radius:16px;
+    background:var(--blanco);border:2px solid var(--linea);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;
+  }
+  .pieza h3{font-size:1.22rem;color:var(--azul-oscuro);}
+  .aka{display:block;font-size:.85rem;color:var(--gris);font-weight:500;margin:2px 0 10px;}
+  .ficha{margin:0;display:grid;grid-template-columns:170px 1fr;gap:4px 16px;}
+  .ficha dt{
+    font-weight:600;font-size:.8rem;color:var(--azul);
+    padding-top:2px;
+  }
+  .ficha dd{margin:0;font-size:.97rem;color:var(--azul-tinta);}
+  @media (max-width:720px){
+    .ficha{grid-template-columns:1fr;gap:0;}
+    .ficha dt{margin-top:8px;}
+  }
+
+  /* ---------- Escenario 3D ---------- */
+  .escenario{
+    background:var(--azul-oscuro);
+    color:#EAF2FF;
+    margin-top:36px;
+    padding:56px 0 64px;
+  }
+  .escenario h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:#fff;}
+  .escenario .sub{color:#AFC6EE;max-width:62ch;margin:12px 0 26px;}
+  .visor{
+    background:#0A2150;
+    border:2px solid #23498F;
+    border-radius:22px;
+    overflow:hidden;
+    position:relative;
+    height:clamp(400px,62vh,580px);
+  }
+  .visor canvas{display:block;width:100%;height:100%;touch-action:none;}
+  .controles{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin:16px 0 20px;
+  }
+  .controles button{
+    font-family:var(--cuerpo);font-size:.9rem;font-weight:600;
+    background:#16386F;color:#EAF2FF;
+    border:1px solid #3A63AE;
+    padding:9px 16px;border-radius:999px;cursor:pointer;
+  }
+  .controles button:hover{background:#1E4A8F;}
+  .controles button[aria-pressed="true"]{background:var(--amarillo);color:var(--azul-oscuro);border-color:var(--amarillo);}
+  .leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:#C6D8F5;}
+  .leyenda span{display:inline-flex;align-items:center;gap:8px;}
+  .leyenda i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(255,255,255,.35);}
+  .aviso-3d{
+    display:none;padding:26px;text-align:center;color:#C6D8F5;
+    font-size:.95rem;
+  }
+  .nota-escala{font-size:.83rem;color:#8FAAD8;margin-top:14px;}
+
+  footer{
+    background:var(--blanco);border-top:4px solid var(--amarillo);
+    padding:26px 0;font-size:.85rem;color:var(--gris);
+  }
+  footer p{margin:4px 0;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;padding:40px 0 36px;}
+    .hero-arte{order:-1;}
+    ol.flujo{grid-template-columns:1fr 1fr;}
+    .grupo-titulo .donde{display:none;}
+  }
+  @media (max-width:560px){
+    ol.flujo{grid-template-columns:1fr;}
+    .pieza{grid-template-columns:44px 1fr;gap:14px;}
+    .icono{width:44px;height:44px;font-size:1.3rem;border-radius:12px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="contenedor hero-grid">
+    <div>
+      <h1>¿De qué está hecho el robot?</h1>
+      <p class="lead">El robot asistente de <strong>Learning Kids</strong> escucha una pregunta, busca la respuesta en el material de la clase y la contesta hablando, con cara propia. Aquí está cada pieza explicada sin tecnicismos: qué es, para qué sirve aquí y cómo es.</p>
+      <div class="chips">
+        <span class="chip destacado">Prototipo en 2 semanas</span>
+        <span class="chip">Versión sin brazos (se mueve y hace cara)</span>
+        <span class="chip">Presupuesto: $2,600–$3,000 MXN</span>
+      </div>
+    </div>
+    <div class="hero-arte" aria-hidden="true">
+      <svg viewBox="0 0 260 240" role="img">
+        <!-- ruedas -->
+        <rect x="52" y="176" width="52" height="34" rx="16" fill="#1F2937"/>
+        <rect x="156" y="176" width="52" height="34" rx="16" fill="#1F2937"/>
+        <circle cx="78" cy="193" r="9" fill="#FFC53D"/>
+        <circle cx="182" cy="193" r="9" fill="#FFC53D"/>
+        <!-- base -->
+        <rect x="44" y="158" width="172" height="16" rx="8" fill="#CFE9FF" stroke="#1454C8" stroke-width="3"/>
+        <!-- cabeza bola -->
+        <circle cx="130" cy="98" r="78" fill="#FFFFFF" stroke="#1454C8" stroke-width="5"/>
+        <!-- antenita -->
+        <line x1="130" y1="20" x2="130" y2="6" stroke="#1454C8" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="130" cy="5" r="6" fill="#FFC53D" stroke="#1454C8" stroke-width="3"/>
+        <!-- cara -->
+        <rect class="parpadeo" x="92" y="76" width="22" height="30" rx="11" fill="#0D2F6B"/>
+        <rect class="parpadeo" x="146" y="76" width="22" height="30" rx="11" fill="#0D2F6B"/>
+        <circle cx="99" cy="84" r="4" fill="#FFFFFF"/>
+        <circle cx="153" cy="84" r="4" fill="#FFFFFF"/>
+        <path d="M104 126 Q130 148 156 126" fill="none" stroke="#FFC53D" stroke-width="8" stroke-linecap="round"/>
+        <!-- cachetes -->
+        <circle cx="82" cy="120" r="7" fill="#FFD9E0"/>
+        <circle cx="178" cy="120" r="7" fill="#FFD9E0"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="pasos contenedor">
+  <h2>Cómo funciona en 4 pasos</h2>
+  <ol class="flujo">
+    <li><strong>El alumno aprieta el mando</strong><span>Un control pequeño en la mano, sin tocar el robot.</span></li>
+    <li><strong>El robot escucha</strong><span>Captura la pregunta y la manda a internet.</span></li>
+    <li><strong>La nube responde</strong><span>Busca la respuesta en el material del docente y la escribe.</span></li>
+    <li><strong>El robot contesta</strong><span>Habla la respuesta y cambia la expresión de su cara.</span></li>
+  </ol>
+</section>
+
+<section class="materiales contenedor">
+  <h2 style="font-size:1.9rem;color:var(--azul-oscuro);">Las piezas, una por una</h2>
+  <p class="intro-seccion">Están agrupadas como el mismo robot: lo que piensa, lo que oye y habla, su cara, su cuerpo, el control remoto, la energía y lo que lo sujeta todo.</p>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">🧠</span><h2>Lo que piensa</h2><span class="donde">1 pieza</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🧠</div>
+      <div>
+        <h3>La placa cerebro</h3><span class="aka">ESP32 — una mini computadora con WiFi</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Una mini computadora del tamaño de una tarjeta de crédito, con WiFi de fábrica.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Manda todo el robot: recibe la voz, habla con la nube, enciende la cara, gira las ruedas y obedece el mando.</dd>
+          <dt>Cómo es</dt><dd>Una placa oscura de unos 5 × 2.5 cm, llena de pines, con una línea serpenteante que es su antena. No hace la inteligencia sola: solo coordina; la IA vive en la nube.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">🎤</span><h2>Lo que oye y habla</h2><span class="donde">3 piezas</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🎤</div>
+      <div>
+        <h3>El oído</h3><span class="aka">Micrófono INMP441 — captura de sonido digital</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Un micrófono digital: capta el sonido y lo entrega ya limpio, sin ruido de más.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Escuchar la pregunta del alumno, solo cuando se pulsa el mando.</dd>
+          <dt>Cómo es</dt><dd>Una platita cuadrada de unos 2 cm, del tamaño de una moneda, con 6 pines. Se conecta con tres cablecitos de datos.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🔊</div>
+      <div>
+        <h3>La voz en caja</h3><span class="aka">Amplificador MAX98357A — le da fuerza al sonido</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>El traductor que convierte el sonido digital en señal con fuerza para mover el parlante.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Que la respuesta se escuche fuerte y clara en el salón.</dd>
+          <dt>Cómo es</dt><dd>Una tarjeta azul de unos 2 × 3 cm con 8 pines y un botónito para subir o bajar el volumen.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🔈</div>
+      <div>
+        <h3>El parlante</h3><span class="aka">Altavoz de 4 ohmios — la salida de voz</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Una bocinita; los "4 ohmios" solo dicen su tamaño eléctrico, no hace falta saber más.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Reproducir la respuesta hablada.</dd>
+          <dt>Cómo es</dt><dd>Redondo o cuadrado, de 3 a 5 cm, con dos cables. Va siempre al amplificador, nunca directo a la placa.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">😊</span><h2>Su cara</h2><span class="donde">2 piezas</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">📱</div>
+      <div>
+        <h3>La cara</h3><span class="aka">Pantalla TFT de 3.5" (ST7796S, 320 × 480) — la cara completa</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Una pantalla en color, como la de un celular, pero sin táctil.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Mostrar las expresiones del robot —ojos, parpadeo, cara de "pensando", sonrisa— en lugar de brazos, que esta versión no lleva.</dd>
+          <dt>Cómo es</dt><dd>Un rectángulo de unos 5 × 7.5 cm con 320 × 480 puntos de colores; se conecta con 5 cablecitos. Vive en el panel circular de la cabeza.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">💡</div>
+      <div>
+        <h3>El piloto de estado</h3><span class="aka">LED RGB — una luz que cambia de color</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Una lamparita que puede encenderse en varios colores.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Avisar el estado de un vistazo: azul grabando, amarillo procesando, verde lista, rojo error. Es el respaldo de la cara.</dd>
+          <dt>Cómo es</dt><dd>Un bulbillo transparente de 4 patas con sus resistencias, que son las piezas que lo protegen de quemarse.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">🛞</span><h2>Su cuerpo que se mueve</h2><span class="donde">3 piezas</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🤖</div>
+      <div>
+        <h3>La base con ruedas</h3><span class="aka">Chasis acrílico de 2 niveles — 14 × 14 × 6.5 cm (ya elegido)</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>El cuerpo del robot: dos placas de plástico transparente separadas por postes, con dos ruedas motrices adelante y una ruedita de giro — como un carrito.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Es el piso donde se apoya todo y lo que hace que el robot se mueva por el salón.</dd>
+          <dt>Cómo es</dt><dd>14 × 14 × 6.5 cm, ruedas negras con llantas amarillas; trae sus motores amarillos y el portapilas.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">⚙️</div>
+      <div>
+        <h3>El músculo de las ruedas</h3><span class="aka">Driver L298N — conecta el cerebro con los motores</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>El intermediario entre el cerebro y los motores: el cerebro da órdenes débiles y él las cumple con fuerza.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Avanzar, retroceder y girar.</dd>
+          <dt>Cómo es</dt><dd>Una tarjeta negra con un radiador metálico y tornillos para enganchar los cables de los motores. Si el chasis ya lo trae, no se compra.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">📡</div>
+      <div>
+        <h3>El radar de frente</h3><span class="aka">Sensor ultrasonido HC-SR04 — mide distancias</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Igual que los murciélagos: manda un chasquido inaudible y mide cuánto tarda el eco en volver.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Saber si hay algo enfrente y no chocar.</dd>
+          <dt>Cómo es</dt><dd>Una platita con dos "ojitos" —uno que habla y otro que escucha— montada al frente de la base.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">📟</span><h2>Su control remoto</h2><span class="donde">2 piezas</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">📟</div>
+      <div>
+        <h3>El mando de mano</h3><span class="aka">Radiocomando 433 MHz + receptor — inalámbrico</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Un control como el del coche de juguete: un botón que manda una señal de radio.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Empezar a grabar sin tocar el robot y sin que el robot escuche siempre — así se cuida la privacidad de los niños.</dd>
+          <dt>Cómo es</dt><dd>Un mando con pila que cabe en la palma, y una tarjetita receptora dentro del robot con un alambre de ~17 cm de antena.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🔘</div>
+      <div>
+        <h3>El botón de respaldo</h3><span class="aka">Botón con cable — plan B</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Un botón normal con cable, conectado en paralelo al mando.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Si la radio falla el día de la demo, se usa ese botón y el robot sigue funcionando igual.</dd>
+          <dt>Cómo es</dt><dd>Un botoncito con dos cables; cuesta poco y siempre se queda guardado.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">🔋</span><h2>Su energía</h2><span class="donde">3 piezas</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🔋</div>
+      <div>
+        <h3>La comida del robot</h3><span class="aka">Batería protegida en su portapilas</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Las pilas que lo alimentan sin cable.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Darle movilidad y autonomía para recorrer el salón.</dd>
+          <dt>Cómo es</dt><dd>Celdas cilíndricas tipo 18650 en el portapilas de la base. "Protegidas" significa que cortan solas si algo se calienta. Nunca se cargan mientras el robot está en uso.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">⚡</div>
+      <div>
+        <h3>El estabilizador</h3><span class="aka">Regulador de 5 voltios — nivela la corriente</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Un aparato que aplana la corriente para que cada pieza reciba el voltaje que necesita.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Que los tirones de los motores no apaguen ni reinicien al cerebro ni a la pantalla.</dd>
+          <dt>Cómo es</dt><dd>Una tarjetita con un metalito que se calienta un poco (el radiador chiquito).</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🔌</div>
+      <div>
+        <h3>La llave y el seguro</h3><span class="aka">Interruptor general + fusible — seguridad eléctrica</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Una llave general y un "seguro" que se corta si pasa demasiada corriente.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Apagar todo de un golpe y proteger el circuito.</dd>
+          <dt>Cómo es</dt><dd>Una llavita de palanca y un portafusibles en el cable rojo.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-titulo"><span class="emoji">🔧</span><h2>Lo que lo arma y sujeta</h2><span class="donde">4 piezas</span></div>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🧩</div>
+      <div>
+        <h3>La mesa de trabajo</h3><span class="aka">Protoboard sin soldar — circuitos sin soldador</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Un tablero con agujeritos donde las piezas se conectan sin usar soldador.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Armar todo el circuito en dos semanas y poder cambiar algo rápido.</dd>
+          <dt>Cómo es</dt><dd>Una placita blanca de unos 7 × 9 cm con hileras de agujeros.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🌈</div>
+      <div>
+        <h3>Los cablecitos de colores</h3><span class="aka">Jumpers Dupont — puentes entre piezas</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Cables con un conector en cada extremo, como puentes.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Comunicar las piezas entre sí sin soldar nada.</dd>
+          <dt>Cómo es</dt><dd>Un set de unos 40 cables de colores, de los tipos macho-macho y macho-hembra.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">⚽</div>
+      <div>
+        <h3>La cabeza-bola</h3><span class="aka">Recipiente redondo + panel circular — la forma del robot</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>La forma del robot: un recipiente plástico redondo con un círculo delantero donde se encaja la pantalla.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Sostener la cara y darle la pinta de bola amigable que se ve en la animación.</dd>
+          <dt>Cómo es</dt><dd>De ~12 a 14 cm de diámetro; el círculo frontal se corta con cúter y la ventana a la medida de la pantalla.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="pieza">
+      <div class="icono" aria-hidden="true">🪛</div>
+      <div>
+        <h3>El kit de supervivencia</h3><span class="aka">Tornillería, bridas, silicón y cinta</span>
+        <dl class="ficha">
+          <dt>Qué es</dt><dd>Lo que sujeta todo: tornillos, cintas plásticas (bridas), silicón y cinta aisladora.</dd>
+          <dt>Para qué sirve aquí</dt><dd>Fijar la electrónica, sujetar cables y que nada se suelte con la vibración de las ruedas.</dd>
+          <dt>Cómo es</dt><dd>Barato y abundante: conviene comprar de más.</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="escenario" id="modelo3d">
+  <div class="contenedor">
+    <h2>Así se ve el robot armado</h2>
+    <p class="sub">El modelo completo con todas las piezas de la lista: la base con ruedas, la electrónica en medio y la cabeza-bola con la pantalla como cara. Arrástralo para girarlo, usa la rueda para acercarte y prueba las vistas.</p>
+
+    <div class="visor" id="visor">
+      <canvas id="canvas3d"></canvas>
+      <div class="aviso-3d" id="aviso3d">No se pudo cargar el modelo 3D. Requiere internet la primera vez (se descarga desde un CDN). Recarga la página con conexión.</div>
+    </div>
+
+    <div class="controles" role="group" aria-label="Vistas del modelo">
+      <button type="button" data-vista="general" aria-pressed="true">Vista general</button>
+      <button type="button" data-vista="frente" aria-pressed="false">De frente (la cara)</button>
+      <button type="button" data-vista="lateral" aria-pressed="false">De lado</button>
+      <button type="button" data-vista="arriba" aria-pressed="false">Desde arriba</button>
+      <button type="button" id="btnGirar" aria-pressed="false">Girar solo</button>
+    </div>
+
+    <div class="leyenda">
+      <span><i style="background:#CFE9FF"></i>Placas acrílicas</span>
+      <span><i style="background:#1F2937"></i>Ruedas</span>
+      <span><i style="background:#F7C948"></i>Motores amarillos</span>
+      <span><i style="background:#0F172A"></i>Cerebro (ESP32)</span>
+      <span><i style="background:#F1F5F9"></i>Protoboard</span>
+      <span><i style="background:#111827"></i>Driver de motores</span>
+      <span><i style="background:#14161C"></i>Batería</span>
+      <span><i style="background:#1D4ED8"></i>Sensor de frente</span>
+      <span><i style="background:#374151"></i>Altavoz</span>
+      <span><i style="background:#F4F7FB"></i>Cabeza-bola</span>
+      <span><i style="background:#0E1B33"></i>Pantalla (la cara)</span>
+    </div>
+
+    <p class="nota-escala">Modelo a escala aproximada según las medidas del chasis elegido (14 × 14 × 6.5 cm). La cara se muestra en su expresión de "sonrisa"; en el prototipo cambia según el estado: escuchando, pensando, respondiendo o error.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="contenedor">
+    <p><strong>Robot asistente Learning Kids</strong> — propuesta de prototipo académico.</p>
+    <p>Fuentes: <code>propuesta_robot_learning_kids.md</code> · <code>lista_compra.md</code> · <code>guia_compra.md</code></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('canvas3d');
+  var aviso = document.getElementById('aviso3d');
+  if (!window.THREE || !THREE.OrbitControls) {
+    canvas.style.display = 'none';
+    aviso.style.display = 'block';
+    return;
+  }
+
+  var contenedor = document.getElementById('visor');
+  var ancho = contenedor.clientWidth;
+  var alto = contenedor.clientHeight;
+
+  var renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(ancho, alto, false);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  var escena = new THREE.Scene();
+  var camara = new THREE.PerspectiveCamera(45, ancho / alto, 0.1, 500);
+  camara.position.set(22, 16, 30);
+
+  var controles = new THREE.OrbitControls(camara, renderer.domElement);
+  controles.target.set(0, 9, 0);
+  controles.enableDamping = true;
+  controles.dampingFactor = 0.07;
+  controles.minDistance = 16;
+  controles.maxDistance = 90;
+  controles.maxPolarAngle = Math.PI / 2 - 0.03;
+  controles.autoRotateSpeed = 1.4;
+  controles.update();
+
+  // --- Luces ---
+  escena.add(new THREE.HemisphereLight(0xffffff, 0x8fb0e0, 0.95));
+  var luzSol = new THREE.DirectionalLight(0xffffff, 0.95);
+  luzSol.position.set(18, 30, 20);
+  luzSol.castShadow = true;
+  luzSol.shadow.mapSize.set(2048, 2048);
+  luzSol.shadow.camera.left = -25;
+  luzSol.shadow.camera.right = 25;
+  luzSol.shadow.camera.top = 30;
+  luzSol.shadow.camera.bottom = -10;
+  escena.add(luzSol);
+  var luzRelleno = new THREE.DirectionalLight(0xbcd4ff, 0.35);
+  luzRelleno.position.set(-20, 12, -14);
+  escena.add(luzRelleno);
+
+  // --- Suelo con sombra ---
+  var suelo = new THREE.Mesh(
+    new THREE.CircleGeometry(34, 48),
+    new THREE.ShadowMaterial({opacity: 0.16})
+  );
+  suelo.rotation.x = -Math.PI / 2;
+  suelo.receiveShadow = true;
+  escena.add(suelo);
+
+  function mat(color, opts) {
+    opts = opts || {};
+    return new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: opts.rugo !== undefined ? opts.rugo : 0.6,
+      metalness: opts.metal !== undefined ? opts.metal : 0.05,
+      transparent: !!opts.opaco,
+      opacity: opts.opaco !== undefined ? opts.opaco : 1
+    });
+  }
+  function caja(w, h, d, color, x, y, z, opts) {
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, opts));
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    return m;
+  }
+
+  var robot = new THREE.Group();
+
+  // --- Placas acrílicas ---
+  var placaAbajo = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 0.3, 48), mat(0xCFE9FF, {rugo: 0.15, opaco: 0.55}));
+  placaAbajo.position.y = 1.7;
+  placaAbajo.castShadow = true;
+  robot.add(placaAbajo);
+  var placaArriba = placaAbajo.clone();
+  placaArriba.position.y = 6.4;
+  robot.add(placaArriba);
+
+  // --- Postes de latón ---
+  for (var i = 0; i < 6; i++) {
+    var ang = (Math.PI / 3) * i + Math.PI / 6;
+    var poste = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 4.4, 12), mat(0xD9A441, {metal: 0.7, rugo: 0.35}));
+    poste.position.set(Math.cos(ang) * 5.4, 4.05, Math.sin(ang) * 5.4);
+    poste.castShadow = true;
+    robot.add(poste);
+  }
+
+  // --- Motores amarillos ---
+  robot.add(caja(4.4, 3.4, 2.6, 0xF7C948, -4.1, 3.5, 0, {rugo: 0.5}));
+  robot.add(caja(4.4, 3.4, 2.6, 0xF7C948, 4.1, 3.5, 0, {rugo: 0.5}));
+
+  // --- Ruedas ---
+  function rueda(lado) {
+    var g = new THREE.Group();
+    var llanta = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 1.4, 32), mat(0x1F2937, {rugo: 0.9}));
+    llanta.rotation.z = Math.PI / 2;
+    llanta.castShadow = true;
+    var centro = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.55, 24), mat(0xFFC53D, {rugo: 0.45}));
+    centro.rotation.z = Math.PI / 2;
+    centro.castShadow = true;
+    g.add(llanta);
+    g.add(centro);
+    g.position.set(lado * 7.5, 3.4, 0);
+    return g;
+  }
+  robot.add(rueda(-1));
+  robot.add(rueda(1));
+
+  // --- Ruedita de giro ---
+  robot.add(caja(1.5, 1.1, 1.5, 0xC9D4E4, 0, 1.3, 5.6, {rugo: 0.5}));
+  var bola = new THREE.Mesh(new THREE.SphereGeometry(0.95, 20, 16), mat(0xF5F7FA, {rugo: 0.4}));
+  bola.position.set(0, 0.95, 5.6);
+  bola.castShadow = true;
+  robot.add(bola);
+
+  // --- Portapilas ---
+  robot.add(caja(6.5, 2.2, 4, 0x14161C, 0, 7.65, -2.4, {rugo: 0.7}));
+
+  // --- Protoboard ---
+  robot.add(caja(6, 0.7, 7, 0xF1F5F9, -0.4, 2.4, -1.2, {rugo: 0.8}));
+
+  // --- ESP32 ---
+  robot.add(caja(2.8, 0.4, 6.2, 0x0F172A, -2.1, 2.95, -1.2, {rugo: 0.55}));
+  robot.add(caja(1.3, 0.55, 1.1, 0xCBD5E1, -2.1, 3.1, 1.8, {metal: 0.6, rugo: 0.35})); // conector USB
+
+  // --- Driver L298N ---
+  robot.add(caja(4.5, 0.7, 4.5, 0x111827, 2.7, 2.3, 1.8, {rugo: 0.6}));
+  robot.add(caja(2.6, 1.1, 1.4, 0x9CA3AF, 2.7, 3.2, 1.2, {metal: 0.7, rugo: 0.3})); // radiador
+  robot.add(caja(4.5, 0.9, 0.9, 0x1E3A8A, 2.7, 2.5, 3.9, {rugo: 0.5}));             // bornes
+
+  // --- Sensor ultrasonido al frente ---
+  var sensor = new THREE.Group();
+  sensor.add(caja(4.4, 2.0, 0.3, 0x1D4ED8, 0, 0, 0, {rugo: 0.6}));
+  [-1.1, 1.1].forEach(function(dx) {
+    var ojo = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.5, 20), mat(0xD1D5DB, {metal: 0.7, rugo: 0.3}));
+    ojo.rotation.x = Math.PI / 2;
+    ojo.position.set(dx, 0, 0.35);
+    sensor.add(ojo);
+  });
+  sensor.position.set(0, 7.6, 6.5);
+  robot.add(sensor);
+
+  // --- Altavoz sobre la placa superior ---
+  var altavoz = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 1, 32), mat(0x374151, {rugo: 0.8}));
+  altavoz.position.set(-4.2, 7.05, 2.6);
+  altavoz.castShadow = true;
+  robot.add(altavoz);
+  var cono = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 1.06, 32), mat(0x111827, {rugo: 0.9}));
+  cono.position.set(-4.2, 7.07, 2.6);
+  robot.add(cono);
+
+  // --- LED de estado ---
+  var led = new THREE.Mesh(
+    new THREE.SphereGeometry(0.45, 16, 12),
+    new THREE.MeshStandardMaterial({color: 0x0EA5E9, emissive: 0x38BDF8, emissiveIntensity: 0.9, roughness: 0.3})
+  );
+  led.position.set(5.3, 6.95, 3.6);
+  robot.add(led);
+
+  // --- Receptor RF + antena ---
+  robot.add(caja(2.5, 0.5, 3.5, 0x0F172A, 4.3, 6.8, -4, {rugo: 0.55}));
+  var antena = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 7, 8), mat(0xCBD5E1, {metal: 0.6, rugo: 0.4}));
+  antena.position.set(5.1, 10.4, -4.2);
+  antena.rotation.z = -0.12;
+  robot.add(antena);
+
+  // --- Cabeza-bola ---
+  var cabeza = new THREE.Group();
+  var bolaGrande = new THREE.Mesh(new THREE.SphereGeometry(6, 48, 32), mat(0xF4F7FB, {rugo: 0.45}));
+  bolaGrande.castShadow = true;
+  cabeza.add(bolaGrande);
+
+  // disco facial circular
+  var disco = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 0.5, 48), mat(0xFFFFFF, {rugo: 0.4}));
+  disco.rotation.x = Math.PI / 2;
+  disco.position.z = 6.2;
+  disco.castShadow = true;
+  cabeza.add(disco);
+
+  // pantalla
+  var pantalla = new THREE.Mesh(new THREE.PlaneGeometry(5, 7.5), new THREE.MeshBasicMaterial({color: 0x0E1B33}));
+  pantalla.position.z = 6.5;
+  cabeza.add(pantalla);
+
+  // ojos
+  var ojoIzq = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.9), new THREE.MeshBasicMaterial({color: 0x4CC2FF}));
+  ojoIzq.position.set(-1.35, 0.9, 6.56);
+  var ojoDer = ojoIzq.clone();
+  ojoDer.position.x = 1.35;
+  cabeza.add(ojoIzq);
+  cabeza.add(ojoDer);
+
+  // boca (sonrisa)
+  var boca = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.17, 10, 32, Math.PI), new THREE.MeshBasicMaterial({color: 0xFFC53D}));
+  boca.rotation.z = Math.PI;
+  boca.position.set(0, -1.2, 6.56);
+  cabeza.add(boca);
+
+  cabeza.position.set(0, 14.4, 0.5);
+  robot.add(cabeza);
+
+  escena.add(robot);
+
+  // --- Parpadeo ---
+  var reloj = new THREE.Clock();
+  var proximoParpadeo = 2.5;
+  var parpadeoEn = -1;
+  var reduceMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- Vistas ---
+  var vistas = {
+    general: {pos: [22, 16, 30], tgt: [0, 9, 0]},
+    frente:  {pos: [0, 14.5, 34], tgt: [0, 12, 0]},
+    lateral: {pos: [34, 12, 2], tgt: [0, 9, 0]},
+    arriba:  {pos: [4, 40, 10], tgt: [0, 5, 0]}
+  };
+  document.querySelectorAll('.controles button[data-vista]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var v = vistas[btn.dataset.vista];
+      camara.position.set(v.pos[0], v.pos[1], v.pos[2]);
+      controles.target.set(v.tgt[0], v.tgt[1], v.tgt[2]);
+      controles.update();
+      document.querySelectorAll('.controles button[data-vista]').forEach(function(b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  });
+  var btnGirar = document.getElementById('btnGirar');
+  btnGirar.addEventListener('click', function() {
+    var activo = !controles.autoRotate;
+    controles.autoRotate = activo;
+    btnGirar.setAttribute('aria-pressed', String(activo));
+  });
+
+  // --- Animación ---
+  function animar() {
+    requestAnimationFrame(animar);
+    var t = reloj.getElapsedTime();
+
+    if (!reduceMovimiento) {
+      if (parpadeoEn < 0 && t > proximoParpadeo) {
+        parpadeoEn = t;
+        proximoParpadeo = t + 2.2 + Math.random() * 3;
+      }
+      if (parpadeoEn >= 0) {
+        var fase = t - parpadeoEn;
+        if (fase < 0.14) {
+          ojoIzq.scale.y = 0.1;
+          ojoDer.scale.y = 0.1;
+        } else {
+          ojoIzq.scale.y = 1;
+          ojoDer.scale.y = 1;
+          parpadeoEn = -1;
+        }
+      }
+    }
+
+    controles.update();
+    renderer.render(escena, camara);
+  }
+  animar();
+
+  // --- Redimensionar ---
+  function redimensionar() {
+    var w = contenedor.clientWidth;
+    var h = contenedor.clientHeight;
+    camara.aspect = w / h;
+    camara.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  window.addEventListener('resize', redimensionar);
+})();
+</script>
+</body>
+</html>

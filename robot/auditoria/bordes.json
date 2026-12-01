@@ -1,0 +1,1383 @@
+{
+ "meta": {
+  "proyecto": "Robot educativo Learning Kids - auditoria de bordes DFAM (2a pasada)",
+  "fecha": "2026-11-30",
+  "fuente": "STEP y STL en diseño_fisico/imprimibles; FreeCAD 1.1.4 --safe-mode; trimesh 5.2.2",
+  "criterio": {
+   "PELIGRO": "<0,80 mm",
+   "JUSTO": "0,80-1,20 mm",
+   "OK": ">=1,20 mm"
+  },
+  "nota": "margen = espesor minimo de material entre el borde del elemento y la superficie libre mas cercana (no distancia entre centros). Medido sobre la piel (distancias entre contornos de la misma cara) y por rayos interiores; se toma el minimo de ambos."
+ },
+ "resumen": {
+  "elementos": 30,
+  "peligro": 4,
+  "justo": 6,
+  "ok": 20,
+  "peligro_uds": 9,
+  "justo_uds": 13,
+  "ok_uds": 85
+ },
+ "elementos": [
+  {
+   "id": "A1",
+   "pieza": "cabeza_delantera",
+   "elemento": "4 taladros M3 de union de mitades",
+   "detalle": "Ø2,50 ciegos/roscados a r=72; brida r 69..75 (6,0 mm), z 35..40",
+   "medida": "Ø2,50; r=72,0; 4 uds",
+   "margen": 1.73,
+   "n": 4,
+   "fuente": "wires cara 23 + rayos A1",
+   "nota": "Union atornillada de las dos mitades; entra el M3 autotroscante.",
+   "correccion": "Sin cambio. Si se pasa a M3 pasante Ø3,3 el margen baja a 1,35: sigue OK.",
+   "veredicto": "OK",
+   "margen_txt": "1.730"
+  },
+  {
+   "id": "B1",
+   "pieza": "cabeza_trasera",
+   "elemento": "4 taladros M3 de union de mitades",
+   "detalle": "Ø3,40 pasante a r=72 sobre brida r 69..75, z 0..5",
+   "medida": "Ø3,40; r=72,0; 4 uds",
+   "margen": 1.3,
+   "n": 4,
+   "fuente": "wires cara 2",
+   "nota": "Correcto para paso de M3, pero es el taladro que alimenta el avellanado B2.",
+   "correccion": "Sin cambio en el taladro; corregir solo el avellanado (B2).",
+   "veredicto": "OK",
+   "margen_txt": "1.300"
+  },
+  {
+   "id": "B2",
+   "pieza": "cabeza_trasera",
+   "elemento": "4 avellanados Ø6,8 x 2,0",
+   "detalle": "Cono 1,7->3,4 a r=72 sobre brida de 6,0 mm (r 69..75), z 3,9..5,1",
+   "medida": "Ø6,80 (R3,40); sobresale 0,4 mm por cada lado",
+   "margen": 0.0,
+   "n": 4,
+   "fuente": "rayos B2 (8/32 direcciones en aire) + BOP caras 6,8,13,16",
+   "nota": "Abierto al exterior y al interior: 0,4 mm fuera del OD (75,4>75) y 0,4 dentro del ID (68,6<69). El 25% del contorno del avellanado no tiene material. La cabeza M3 no tiene asiento.",
+   "correccion": "Eliminar el avellanado en esta brida. Opcion A (minima): suprimirlo y atornillar desde el interior con arandela; Opcion B (recomendada): mover la union a 4 orejetas interiores de 12x10x3 a r=62 con avellanado Ø6,2x1,8 (margen 1,9/3,1) y taladro Ø3,4 coincidente en la otra mitad.",
+   "veredicto": "PELIGRO",
+   "margen_txt": "0.000"
+  },
+  {
+   "id": "A2",
+   "pieza": "cabeza_delantera",
+   "elemento": "2 contra-taladros Ø4,3 x 0,8 (cabeza M3)",
+   "detalle": "A r=72 sobre la misma brida de 6,0 mm, z 39,2..40",
+   "medida": "Ø4,30; r=72,0; 2 uds",
+   "margen": 0.847,
+   "n": 2,
+   "fuente": "rayos A2 + wires caras 18/20/23",
+   "nota": "Casi tangente a los dos cantos de la brida (0,85 por lado).",
+   "correccion": "Bajar a Ø4,0 x 0,8 (margen 1,0) y bisel de entrada 0,4x45°, o llevar los 2 tornillos al mismo esquema de orejetas interiores que B2.",
+   "veredicto": "JUSTO",
+   "margen_txt": "0.847"
+  },
+  {
+   "id": "B3",
+   "pieza": "cabeza_trasera",
+   "elemento": "2 alojamientos de pin Ø4,2 x 3,8",
+   "detalle": "A r=72 (60°/240°), z 0..3,8, sobre la brida",
+   "medida": "Ø4,20; r=72,0; 2 uds",
+   "margen": 0.889,
+   "n": 2,
+   "fuente": "rayos B3 + wires cara 2",
+   "nota": "0,89 mm a los dos cantos; el pin es Ø3,8 (juego radial 0,2).",
+   "correccion": "Reducir a Ø4,0 (juego 0,1/lado) y mover a r=71,4: margen 1,5/1,5. Si se mantiene r=72, dejar Ø4,0 y bisel 0,4.",
+   "veredicto": "JUSTO",
+   "margen_txt": "0.889"
+  },
+  {
+   "id": "A3",
+   "pieza": "cabeza_delantera",
+   "elemento": "3 taladros M3 de la cara (brida interior r=58)",
+   "detalle": "Ø2,50 roscados a r=58; borde interior del alojamiento de la cara r=56,2 a z=4,5 (r=56,4 a z=9,5)",
+   "medida": "Ø2,50; r=58,0; 3 uds",
+   "margen": 0.38,
+   "n": 3,
+   "fuente": "wires cara 8 (0,380) y 71 (0,550)",
+   "nota": "El taladro se funde con el borde del alojamiento de la pantalla: quedan 0,38 mm de brida y solo en la parte baja del rebaje (0,55 arriba). Es el punto mas debil roscado de la pieza.",
+   "correccion": "Llevar el alojamiento de la cara de Ø112,4 a Ø109,5 (r 56,2->54,75) y el circulo de tornillos de r=58 a r=57,5: margen 1,50 en la cabeza y 1,40 en la cara (ver C1). Alternativa si la pantalla necesita Ø112,4: 3 lobulos interiores de 4 mm que lleven el borde a r=54,5 solo detras de cada tornillo (margen 2,0).",
+   "veredicto": "PELIGRO",
+   "margen_txt": "0.380"
+  },
+  {
+   "id": "A4",
+   "pieza": "cabeza_delantera",
+   "elemento": "2 M3 cabeza-cuerpo Ø3,4 (orejetas)",
+   "detalle": "Orejetas 10x9x3 en y=67,4..70,4, z=25,0",
+   "medida": "Ø3,40; 2 uds",
+   "margen": 2.55,
+   "n": 2,
+   "fuente": "wires caras 64/66 (2,55) + rayos A4",
+   "nota": "Bien centrado en la orejeta.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "2.550"
+  },
+  {
+   "id": "B5",
+   "pieza": "cabeza_trasera",
+   "elemento": "1 M3 cabeza-cuerpo Ø3,4 (orejeta trasera)",
+   "detalle": "Orejeta 10x9x3 en y=67,4..70,4, z=29,5",
+   "medida": "Ø3,40; 1 ud",
+   "margen": 2.3,
+   "n": 1,
+   "fuente": "wires caras 45/49 (2,30)",
+   "nota": "Bien centrado.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "2.300"
+  },
+  {
+   "id": "C1",
+   "pieza": "cara_pantalla",
+   "elemento": "3 taladros M3 a la brida de la cabeza",
+   "detalle": "Ø3,40 a r=58 sobre disco Ø121,2 (borde a 60,6)",
+   "medida": "Ø3,40; r=58,0; 3 uds",
+   "margen": 0.881,
+   "n": 3,
+   "fuente": "wires caras 0/9 (0,900) + rayos C1 (0,881)",
+   "nota": "Queda 0,88 mm de disco entre el taladro y el canto. Al atornillar, el disco se estrella.",
+   "correccion": "Mover el circulo de tornillos a r=57,5 (margen 1,40) junto con A3, o reducir el taladro a Ø3,2 (margen 1,0).",
+   "veredicto": "JUSTO",
+   "margen_txt": "0.881"
+  },
+  {
+   "id": "C2",
+   "pieza": "cara_pantalla",
+   "elemento": "Ventana de pantalla 76,0 x 51,2",
+   "detalle": "Centrada; disco Ø121,2",
+   "medida": "76,0 x 51,2; 1 ud",
+   "margen": 10.954,
+   "n": 1,
+   "fuente": "wires cara 0 (w2, 10,954)",
+   "nota": "Holgada al canto del disco.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "10.954"
+  },
+  {
+   "id": "OR1",
+   "pieza": "oreja",
+   "elemento": "Vastago Ø9 x 7,1 en alojamiento Ø10 x 3,0 (+X)",
+   "detalle": "Eje X en (y=4,6, z=8,0); alojamiento ciego de 3,0 mm",
+   "medida": "Ø10,0 x 3,0; vastago Ø9,0 x 7,1",
+   "margen": 0.0,
+   "n": 1,
+   "fuente": "rayos B4.1 (9/32 en aire) + seccion x=74,5 + STEP cara 11",
+   "nota": "Dos fallos: (1) el borde superior del Ø10 es tangente a la cara interior de la cupula (z=13,0 en x=73): 0,00 de material, la cascara queda rasgada; (2) el vastago mide 7,1 y el alojamiento 3,0: 4,1 mm de interferencia, la oreja no asienta.",
+   "correccion": "Alojamiento a Ø10 x 4,5 con boss interior Ø16 x 3,0 que deje 2,0 mm de pared detras; vastago a Ø9 x 4,4. Bajar el eje 1,0 mm (z=7,0) o fresar el alojamiento radial (normal a la esfera) para que el borde deje de ser tangente.",
+   "veredicto": "PELIGRO",
+   "margen_txt": "0.000"
+  },
+  {
+   "id": "OR2",
+   "pieza": "oreja",
+   "elemento": "Alojamiento Ø10 de la oreja izquierda (-X)",
+   "detalle": "Eje X en (y=4,6, z=8,0); la pared esta maciza",
+   "medida": "no existe",
+   "margen": 0.0,
+   "n": 1,
+   "fuente": "seccion x=-73,5 / -74,5 + caras 33/53 parciales",
+   "nota": "A x=-73,5 el material es continuo de z=0 a 17,1: no hay taladro. La oreja izquierda no se puede montar.",
+   "correccion": "Mecanizar el alojamiento simetrico al +X (misma operacion y misma correccion OR1).",
+   "veredicto": "PELIGRO",
+   "margen_txt": "0.000"
+  },
+  {
+   "id": "D1",
+   "pieza": "cuerpo",
+   "elemento": "4 M3 de la placa acrilica Ø3,2",
+   "detalle": "Torres Ø10 en (±45,25, ±43,5/47,0), z 0..8,4",
+   "medida": "Ø3,20; 4 uds",
+   "margen": 3.4,
+   "n": 4,
+   "fuente": "wires cara 6 (3,40) + rayos D1 (3,398)",
+   "nota": "Torre sobrada.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "3.400"
+  },
+  {
+   "id": "D1b",
+   "pieza": "cuerpo_alto",
+   "elemento": "4 M3 de la placa acrilica Ø3,2",
+   "detalle": "Mismas torres, z 0..8,4",
+   "medida": "Ø3,20; 4 uds",
+   "margen": 3.4,
+   "n": 4,
+   "fuente": "wires cara 3 + rayos E1",
+   "nota": "Igual que cuerpo.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "3.400"
+  },
+  {
+   "id": "D2",
+   "pieza": "cuerpo",
+   "elemento": "3 M3 cabeza-cuerpo Ø2,5 (torres r=32)",
+   "detalle": "Torres Ø11 en el cuello Ø72, z 47,75..52,85",
+   "medida": "Ø2,50; 3 uds",
+   "margen": 4.248,
+   "n": 3,
+   "fuente": "rayos D2 + wires cara 20",
+   "nota": "Torre sobrada.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "4.248"
+  },
+  {
+   "id": "D2b",
+   "pieza": "cuerpo_alto",
+   "elemento": "3 M3 cabeza-cuerpo Ø2,5 (torres r=32)",
+   "detalle": "Torres Ø11, z 73,0..78,1",
+   "medida": "Ø2,50; 3 uds",
+   "margen": 4.248,
+   "n": 3,
+   "fuente": "rayos E2",
+   "nota": "Igual que cuerpo.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "4.248"
+  },
+  {
+   "id": "D3",
+   "pieza": "cuerpo",
+   "elemento": "Rejilla frontal: 21 taladros Ø4",
+   "detalle": "5 columnas x 5 filas recortadas; paso 9,0; pared 3,1",
+   "medida": "Ø4,0; 21 uds",
+   "margen": 5.0,
+   "n": 21,
+   "fuente": "wires cara 43/72: 5,00 entre agujeros; fila superior a 2,0 del rincón interior (no es superficie libre, material arriba)",
+   "nota": "Ligamento entre agujeros 5,0; a los cantos libres >=5,25. La fila superior queda a 2,0 del rincón interior de la pared (z=45,25), que no es un borde libre: hay placa por encima.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "5.000"
+  },
+  {
+   "id": "D3b",
+   "pieza": "cuerpo_alto",
+   "elemento": "Rejilla frontal: 21 taladros Ø4",
+   "detalle": "Idem cuerpo",
+   "medida": "Ø4,0; 21 uds",
+   "margen": 5.0,
+   "n": 21,
+   "fuente": "wires cara 2/39",
+   "nota": "Idem.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "5.000"
+  },
+  {
+   "id": "D4",
+   "pieza": "cuerpo",
+   "elemento": "Alojamiento del escudo LED Ø14",
+   "detalle": "Eje Y en (x=35, z=21,25); pared 3,0 + tubo interior",
+   "medida": "Ø14,0; 1 ud",
+   "margen": 8.994,
+   "n": 1,
+   "fuente": "wires cara 43 (w2, 8,994)",
+   "nota": "Lejos de la rejilla. El escudo Ø13,8 entra con 0,10/lado.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "8.994"
+  },
+  {
+   "id": "D5",
+   "pieza": "cuerpo",
+   "elemento": "Escotilla USB 15,0 x 9,0",
+   "detalle": "x -53,5..-38,5 / z 17,25..26,25; pared 4,4",
+   "medida": "15,0 x 9,0; 1 ud",
+   "margen": 17.25,
+   "n": 1,
+   "fuente": "wires cara 43 (w1, 17,25)",
+   "nota": "Margen grande. El corte recto en pared curva deja las esquinas del hueco a inglete (canto agudo), pero no compromete el ligamento.",
+   "correccion": "Sin cambio; bisel 0,5 en las 4 paredes del hueco.",
+   "veredicto": "OK",
+   "margen_txt": "17.250"
+  },
+  {
+   "id": "P1",
+   "pieza": "panel_trasero",
+   "elemento": "2 M3 a la placa inferior Ø3,2",
+   "detalle": "Estante inferior de 4,9 mm, x=±15",
+   "medida": "Ø3,20; 2 uds",
+   "margen": 2.741,
+   "n": 2,
+   "fuente": "wires cara 25 (2,741)",
+   "nota": "Bien.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "2.741"
+  },
+  {
+   "id": "P2",
+   "pieza": "panel_trasero",
+   "elemento": "Portafusible Ø12,3",
+   "detalle": "Eje Y en (x=0, z=16,7); pared 3,26",
+   "medida": "Ø12,30; 1 ud",
+   "margen": 0.853,
+   "n": 1,
+   "fuente": "wires cara 3 (w2-w3, 0,853)",
+   "nota": "Solo 0,85 mm entre el borde del fusible y el calado KCD1 (x=-7,0). El puente se rompe al apretar la tuerca del fusible o al pulsar el interruptor.",
+   "correccion": "Mover el fusible a x=-2,5 (+2,5) o el KCD1 a x=-18,5 (-2,5); con 1,0 mm mas el puente queda en 1,85. Alternativa: rebajar el KCD1 a 17,0 de ancho (1,5 mm).",
+   "veredicto": "JUSTO",
+   "margen_txt": "0.853"
+  },
+  {
+   "id": "P3",
+   "pieza": "panel_trasero",
+   "elemento": "Jack de carga Ø8,3 (radial)",
+   "detalle": "Eje (0,239;0,971;0) en (15,54,-3,83,16,7); tubo de refuerzo",
+   "medida": "Ø8,30; 1 ud",
+   "margen": 7.335,
+   "n": 1,
+   "fuente": "wires cara 3 (w1, 7,335) y 37",
+   "nota": "Lejos del KCD1 y del canto. Buen refuerzo.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "7.335"
+  },
+  {
+   "id": "P4",
+   "pieza": "panel_trasero",
+   "elemento": "Calado KCD1 18,0 x 13,2",
+   "detalle": "x -25,0..-7,0 / z 10,1..23,3; pared 3,0",
+   "medida": "18,0 x 13,2; 1 ud",
+   "margen": 0.853,
+   "n": 1,
+   "fuente": "wires caras 3/36 (0,853) + 5,398 al canto",
+   "nota": "0,85 al fusible; 5,4 al canto del panel. El lado critico es el fusible.",
+   "correccion": "Igual que P2: separar 1,0-1,5 mm el fusible y el interruptor.",
+   "veredicto": "JUSTO",
+   "margen_txt": "0.853"
+  },
+  {
+   "id": "S1",
+   "pieza": "soporte_sensor",
+   "elemento": "4 taladros Ø2 del HC-SR04",
+   "detalle": "Eje Y en (±21,05, z=8,5/26); pletina de 2,0",
+   "medida": "Ø2,00; 4 uds",
+   "margen": 1.7,
+   "n": 4,
+   "fuente": "wires caras 2/21: 1,700 (z=26) y 2,950 (z=8,5)",
+   "nota": "Los 2 superiores quedan a 1,7 del canto (28,7).",
+   "correccion": "Sin cambio; si se puede, bajar el par superior a z=25,5 (2,2).",
+   "veredicto": "OK",
+   "margen_txt": "1.700"
+  },
+  {
+   "id": "S2",
+   "pieza": "soporte_sensor",
+   "elemento": "2 M3 a la placa Ø3,2",
+   "detalle": "z 0..3 en el estante",
+   "medida": "Ø3,20; 2 uds",
+   "margen": 5.4,
+   "n": 2,
+   "fuente": "wires caras 15/18 (5,400)",
+   "nota": "Sobrado.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "5.400"
+  },
+  {
+   "id": "S3",
+   "pieza": "soporte_sensor",
+   "elemento": "Muesca del conector 16 x 8 (abierta)",
+   "detalle": "x -8..8, z 20,7..28,7; pletina 2,0",
+   "medida": "16,0 x 8,0; 1 ud",
+   "margen": 17.0,
+   "n": 1,
+   "fuente": "secciones + geometria (50,0 de ancho)",
+   "nota": "17 mm a cada canto; no compite con los Ø2.",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "17.000"
+  },
+  {
+   "id": "F1",
+   "pieza": "falda_inferior",
+   "elemento": "Pared de las 4 esquinas",
+   "detalle": "Anillo r 70,35..72,50 en 4 sectores; alto 29,7",
+   "medida": "pared 2,15; 4 uds",
+   "margen": 2.15,
+   "n": 4,
+   "fuente": "stl_audit pared p5=2,13 + STEP r 70,35/72,5",
+   "nota": "Pared correcta; el minimo local (0,71) es el canto vertical de los extremos.",
+   "correccion": "Sin cambio en la pared.",
+   "veredicto": "OK",
+   "margen_txt": "2.150"
+  },
+  {
+   "id": "F2",
+   "pieza": "falda_inferior",
+   "elemento": "Chaflan superior exterior 1,0 x 45°",
+   "detalle": "Canto restante en el borde superior",
+   "medida": "chaflan 1,0; canto 1,15",
+   "margen": 1.15,
+   "n": 4,
+   "fuente": "STEP: r 72,5 -> 71,5 a z 28,7..29,7; interior 70,35",
+   "nota": "Quedan 1,15 mm de canto (3 perímetros). Es el limite.",
+   "correccion": "Bajar el chaflan a 0,8 x 45°: canto 1,35. No afecta al encaje.",
+   "veredicto": "JUSTO",
+   "margen_txt": "1.150"
+  },
+  {
+   "id": "E1",
+   "pieza": "escudo_led",
+   "elemento": "Disco Ø13,8 x 2,0 en alojamiento Ø14,0",
+   "detalle": "Sin mecanizado propio; se pega",
+   "medida": "Ø13,80 x 2,0",
+   "margen": null,
+   "n": 1,
+   "fuente": "STEP/STL: 0,10 de holgura radial por lado",
+   "nota": "Holgura correcta para pegar; el borde del alojamiento en el cuerpo mide 9,0 al agujero de rejilla mas proximo (D4).",
+   "correccion": "Sin cambio.",
+   "veredicto": "OK",
+   "margen_txt": "n/a"
+  }
+ ],
+ "paredes": [
+  {
+   "pieza": "cabeza_delantera",
+   "min_bruto": 0.056,
+   "p1": 0.631,
+   "p5": 2.481,
+   "mediana": 2.509,
+   "p95": 9.223,
+   "n": 5249,
+   "mas_finos": [
+    {
+     "p": [
+      -29.76,
+      70.35,
+      33.17
+     ],
+     "e": 0.056
+    },
+    {
+     "p": [
+      15.79,
+      70.4,
+      13.84
+     ],
+     "e": 0.057
+    },
+    {
+     "p": [
+      51.24,
+      -24.37,
+      4.5
+     ],
+     "e": 0.06
+    },
+    {
+     "p": [
+      49.35,
+      -24.18,
+      4.44
+     ],
+     "e": 0.06
+    },
+    {
+     "p": [
+      -50.6,
+      -25.16,
+      4.44
+     ],
+     "e": 0.06
+    },
+    {
+     "p": [
+      -50.12,
+      -25.59,
+      4.5
+     ],
+     "e": 0.06
+    }
+   ],
+   "lectura": "cascara 2,50 (p5 2,48); el 0,06 es el filo del recorte de la cara"
+  },
+  {
+   "pieza": "cabeza_trasera",
+   "min_bruto": 0.039,
+   "p1": 1.2,
+   "p5": 2.482,
+   "mediana": 2.501,
+   "p95": 5.989,
+   "n": 5888,
+   "mas_finos": [
+    {
+     "p": [
+      26.13,
+      70.37,
+      15.72
+     ],
+     "e": 0.039
+    },
+    {
+     "p": [
+      -23.13,
+      70.4,
+      19.94
+     ],
+     "e": 0.044
+    },
+    {
+     "p": [
+      20.95,
+      70.36,
+      22.18
+     ],
+     "e": 0.044
+    },
+    {
+     "p": [
+      71.99,
+      3.76,
+      8.85
+     ],
+     "e": 0.058
+    },
+    {
+     "p": [
+      -10.27,
+      70.32,
+      28.81
+     ],
+     "e": 0.084
+    },
+    {
+     "p": [
+      -6.99,
+      70.24,
+      29.96
+     ],
+     "e": 0.182
+    }
+   ],
+   "lectura": "cascara 2,50 (p5 2,48); el 0,04 es el filo del recorte superior"
+  },
+  {
+   "pieza": "cara_pantalla",
+   "min_bruto": 0.882,
+   "p1": 4.5,
+   "p5": 4.5,
+   "mediana": 4.5,
+   "p95": 30.985,
+   "n": 5897,
+   "mas_finos": [
+    {
+     "p": [
+      -0.04,
+      -60.58,
+      0.61
+     ],
+     "e": 0.882
+    },
+    {
+     "p": [
+      -52.49,
+      30.25,
+      0.65
+     ],
+     "e": 0.882
+    },
+    {
+     "p": [
+      0.27,
+      -60.58,
+      4.21
+     ],
+     "e": 0.903
+    },
+    {
+     "p": [
+      -0.29,
+      -60.58,
+      1.1
+     ],
+     "e": 0.907
+    },
+    {
+     "p": [
+      -51.53,
+      30.09,
+      3.33
+     ],
+     "e": 0.921
+    },
+    {
+     "p": [
+      -52.23,
+      30.7,
+      4.01
+     ],
+     "e": 0.948
+    }
+   ],
+   "lectura": "4,50 uniforme"
+  },
+  {
+   "pieza": "cuerpo",
+   "min_bruto": 0.276,
+   "p1": 1.5,
+   "p5": 1.657,
+   "mediana": 3.005,
+   "p95": 31.227,
+   "n": 5792,
+   "mas_finos": [
+    {
+     "p": [
+      -53.72,
+      -42.34,
+      19.73
+     ],
+     "e": 0.276
+    },
+    {
+     "p": [
+      25.47,
+      -13.97,
+      47.25
+     ],
+     "e": 0.5
+    },
+    {
+     "p": [
+      -25.61,
+      -12.92,
+      47.75
+     ],
+     "e": 0.5
+    },
+    {
+     "p": [
+      25.21,
+      -13.24,
+      47.25
+     ],
+     "e": 0.5
+    },
+    {
+     "p": [
+      36.56,
+      -53.78,
+      14.56
+     ],
+     "e": 0.565
+    },
+    {
+     "p": [
+      46.02,
+      47.62,
+      9.25
+     ],
+     "e": 0.85
+    }
+   ],
+   "lectura": "3,00 nominal (p5 1,66: fondo del compartimento trasero 1,5); el 0,28 es el canto de la ventana USB"
+  },
+  {
+   "pieza": "cuerpo_alto",
+   "min_bruto": 0.157,
+   "p1": 1.5,
+   "p5": 1.5,
+   "mediana": 3.001,
+   "p95": 9.763,
+   "n": 5864,
+   "mas_finos": [
+    {
+     "p": [
+      -53.62,
+      -42.46,
+      23.59
+     ],
+     "e": 0.157
+    },
+    {
+     "p": [
+      36.15,
+      -54.25,
+      20.44
+     ],
+     "e": 0.193
+    },
+    {
+     "p": [
+      36.17,
+      -54.05,
+      16.69
+     ],
+     "e": 0.247
+    },
+    {
+     "p": [
+      36.37,
+      -53.91,
+      18.64
+     ],
+     "e": 0.412
+    },
+    {
+     "p": [
+      36.43,
+      -53.87,
+      19.66
+     ],
+     "e": 0.464
+    },
+    {
+     "p": [
+      26.47,
+      -13.5,
+      72.25
+     ],
+     "e": 0.75
+    }
+   ],
+   "lectura": "3,00 nominal; el 0,16 es el canto de la ventana USB"
+  },
+  {
+   "pieza": "escudo_led",
+   "min_bruto": 2.0,
+   "p1": 2.0,
+   "p5": 2.0,
+   "mediana": 2.0,
+   "p95": 13.796,
+   "n": 6000,
+   "mas_finos": [
+    {
+     "p": [
+      -2.39,
+      5.44,
+      0.0
+     ],
+     "e": 2.0
+    },
+    {
+     "p": [
+      -0.86,
+      4.64,
+      2.0
+     ],
+     "e": 2.0
+    },
+    {
+     "p": [
+      -0.14,
+      -3.05,
+      2.0
+     ],
+     "e": 2.0
+    },
+    {
+     "p": [
+      4.2,
+      -2.64,
+      2.0
+     ],
+     "e": 2.0
+    },
+    {
+     "p": [
+      -0.3,
+      5.34,
+      2.0
+     ],
+     "e": 2.0
+    },
+    {
+     "p": [
+      0.69,
+      -2.19,
+      0.0
+     ],
+     "e": 2.0
+    }
+   ],
+   "lectura": "2,00"
+  },
+  {
+   "pieza": "falda_inferior",
+   "min_bruto": 0.708,
+   "p1": 1.478,
+   "p5": 2.133,
+   "mediana": 2.152,
+   "p95": 28.775,
+   "n": 5512,
+   "mas_finos": [
+    {
+     "p": [
+      -39.01,
+      2.3,
+      6.13
+     ],
+     "e": 0.708
+    },
+    {
+     "p": [
+      -44.69,
+      2.29,
+      10.59
+     ],
+     "e": 0.713
+    },
+    {
+     "p": [
+      -38.98,
+      2.29,
+      22.67
+     ],
+     "e": 0.722
+    },
+    {
+     "p": [
+      -38.96,
+      2.28,
+      10.75
+     ],
+     "e": 0.728
+    },
+    {
+     "p": [
+      -44.43,
+      1.66,
+      11.47
+     ],
+     "e": 0.737
+    },
+    {
+     "p": [
+      -44.74,
+      2.28,
+      6.84
+     ],
+     "e": 0.737
+    }
+   ],
+   "lectura": "2,15 (p5 2,13); el 0,71 es el canto de los extremos"
+  },
+  {
+   "pieza": "oreja",
+   "min_bruto": 0.212,
+   "p1": 0.412,
+   "p5": 2.183,
+   "mediana": 7.33,
+   "p95": 35.989,
+   "n": 5053,
+   "mas_finos": [
+    {
+     "p": [
+      -0.02,
+      -16.67,
+      6.11
+     ],
+     "e": 0.212
+    },
+    {
+     "p": [
+      0.73,
+      -16.92,
+      5.9
+     ],
+     "e": 0.244
+    },
+    {
+     "p": [
+      1.41,
+      -16.87,
+      5.9
+     ],
+     "e": 0.248
+    },
+    {
+     "p": [
+      2.13,
+      -16.77,
+      5.9
+     ],
+     "e": 0.254
+    },
+    {
+     "p": [
+      -2.86,
+      -16.59,
+      6.16
+     ],
+     "e": 0.26
+    },
+    {
+     "p": [
+      0.27,
+      -17.07,
+      6.16
+     ],
+     "e": 0.261
+    }
+   ],
+   "lectura": "disco 6,00; el 0,21 es el filo del asiento esferico R75 (real)"
+  },
+  {
+   "pieza": "panel_trasero",
+   "min_bruto": 0.738,
+   "p1": 0.864,
+   "p5": 2.636,
+   "mediana": 3.2,
+   "p95": 11.412,
+   "n": 5425,
+   "mas_finos": [
+    {
+     "p": [
+      6.0,
+      5.15,
+      3.75
+     ],
+     "e": 0.738
+    },
+    {
+     "p": [
+      5.94,
+      5.89,
+      3.82
+     ],
+     "e": 0.747
+    },
+    {
+     "p": [
+      -5.96,
+      5.89,
+      4.63
+     ],
+     "e": 0.748
+    },
+    {
+     "p": [
+      5.89,
+      5.15,
+      6.25
+     ],
+     "e": 0.751
+    },
+    {
+     "p": [
+      5.9,
+      5.9,
+      7.42
+     ],
+     "e": 0.755
+    },
+    {
+     "p": [
+      5.9,
+      5.9,
+      7.63
+     ],
+     "e": 0.756
+    }
+   ],
+   "lectura": "3,00 nominal, 2,26 minimo sobre el estante; el 0,74 es el ancho de un escalon, no una pared"
+  },
+  {
+   "pieza": "soporte_sensor",
+   "min_bruto": 1.701,
+   "p1": 2.0,
+   "p5": 2.0,
+   "mediana": 3.0,
+   "p95": 28.7,
+   "n": 5946,
+   "mas_finos": [
+    {
+     "p": [
+      21.0,
+      -9.67,
+      28.7
+     ],
+     "e": 1.701
+    },
+    {
+     "p": [
+      20.99,
+      -10.19,
+      27.0
+     ],
+     "e": 1.707
+    },
+    {
+     "p": [
+      -21.34,
+      -10.88,
+      28.7
+     ],
+     "e": 1.744
+    },
+    {
+     "p": [
+      -21.4,
+      -10.58,
+      28.7
+     ],
+     "e": 1.765
+    },
+    {
+     "p": [
+      20.82,
+      -10.05,
+      26.97
+     ],
+     "e": 1.772
+    },
+    {
+     "p": [
+      20.68,
+      -9.4,
+      28.7
+     ],
+     "e": 1.773
+    }
+   ],
+   "lectura": "2,00 / 3,00"
+  }
+ ],
+ "integridad": {
+  "cabeza_delantera": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 82,
+   "aristas": 217,
+   "volumen": 64078.85,
+   "caras_enterradas": 0,
+   "caras_duplicadas": 0,
+   "caras_sliver": 2,
+   "bop_aristas": 15,
+   "bop_caras": 6,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [],
+   "bop_raw": "BOP check found the following errors:\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\n"
+  },
+  "cabeza_trasera": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 55,
+   "aristas": 210,
+   "volumen": 87302.7,
+   "caras_enterradas": 2,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 40,
+   "bop_caras": 13,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [
+    {
+     "face": 9,
+     "type": "GeomPlane",
+     "area": 3.34,
+     "pt": [
+      43.8642,
+      64.4713,
+      5.0
+     ]
+    },
+    {
+     "face": 19,
+     "type": "GeomPlane",
+     "area": 3.34,
+     "pt": [
+      -43.8854,
+      64.4713,
+      5.0
+     ]
+    }
+   ],
+   "bop_raw": "BOP check found the following errors:\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\n"
+  },
+  "cara_pantalla": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 10,
+   "aristas": 24,
+   "volumen": 34181.2,
+   "caras_enterradas": 0,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 0,
+   "bop_caras": 0,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [],
+   "bop_raw": ""
+  },
+  "cuerpo": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 81,
+   "aristas": 227,
+   "volumen": 125009.63,
+   "caras_enterradas": 3,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 94,
+   "bop_caras": 26,
+   "costuras_coplanares": 5,
+   "costuras_mm": 782.2,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [
+    {
+     "face": 1,
+     "type": "GeomPlane",
+     "area": 2.57,
+     "pt": [
+      -21.8002,
+      67.0,
+      26.75
+     ]
+    },
+    {
+     "face": 3,
+     "type": "GeomPlane",
+     "area": 2.57,
+     "pt": [
+      21.7998,
+      67.0,
+      26.75
+     ]
+    },
+    {
+     "face": 4,
+     "type": "GeomPlane",
+     "area": 12.43,
+     "pt": [
+      -0.0002,
+      66.25,
+      53.1487
+     ]
+    }
+   ],
+   "bop_raw": "BOP check found the following errors:\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\n"
+  },
+  "cuerpo_alto": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 81,
+   "aristas": 221,
+   "volumen": 155587.76,
+   "caras_enterradas": 3,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 94,
+   "bop_caras": 26,
+   "costuras_coplanares": 5,
+   "costuras_mm": 782.2,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [
+    {
+     "face": 40,
+     "type": "GeomPlane",
+     "area": 2.75,
+     "pt": [
+      -21.8002,
+      67.0,
+      39.25
+     ]
+    },
+    {
+     "face": 42,
+     "type": "GeomPlane",
+     "area": 2.75,
+     "pt": [
+      21.7998,
+      67.0,
+      39.25
+     ]
+    },
+    {
+     "face": 62,
+     "type": "GeomPlane",
+     "area": 12.43,
+     "pt": [
+      -0.0002,
+      66.25,
+      78.1487
+     ]
+    }
+   ],
+   "bop_raw": "BOP check found the following errors:\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\n"
+  },
+  "escudo_led": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 3,
+   "aristas": 3,
+   "volumen": 299.14,
+   "caras_enterradas": 0,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 0,
+   "bop_caras": 0,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [],
+   "bop_raw": ""
+  },
+  "falda_inferior": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 10,
+   "aristas": 24,
+   "volumen": 2687.71,
+   "caras_enterradas": 0,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 0,
+   "bop_caras": 0,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 4,
+   "caras_enterradas_detalle": [],
+   "bop_raw": ""
+  },
+  "oreja": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 11,
+   "aristas": 22,
+   "volumen": 7532.94,
+   "caras_enterradas": 1,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 5,
+   "bop_caras": 2,
+   "costuras_coplanares": 3,
+   "costuras_mm": 326.7,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [
+    {
+     "face": 4,
+     "type": "GeomPlane",
+     "area": 138.34,
+     "pt": [
+      0.0,
+      -0.0,
+      5.9
+     ]
+    }
+   ],
+   "bop_raw": "BOP check found the following errors:\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\n"
+  },
+  "panel_trasero": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 38,
+   "aristas": 118,
+   "volumen": 6032.99,
+   "caras_enterradas": 1,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 12,
+   "bop_caras": 6,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [
+    {
+     "face": 19,
+     "type": "GeomPlane",
+     "area": 2.34,
+     "pt": [
+      -4.4,
+      4.0262,
+      10.3516
+     ]
+    }
+   ],
+   "bop_raw": "BOP check found the following errors:\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\nError in Edge: BOPAlgo_InvalidCurveOnSurface\nError in Face: BOPAlgo_InvalidCurveOnSurface\n"
+  },
+  "soporte_sensor": {
+   "valido": true,
+   "solidos": 1,
+   "conchas": 1,
+   "caras": 22,
+   "aristas": 60,
+   "volumen": 5256.21,
+   "caras_enterradas": 0,
+   "caras_duplicadas": 0,
+   "caras_sliver": 0,
+   "bop_aristas": 0,
+   "bop_caras": 0,
+   "costuras_coplanares": 0,
+   "costuras_mm": 0.0,
+   "stl_coplanares_solapadas": 0,
+   "stl_solape_mm2": 0,
+   "stl_degeneradas": 0,
+   "stl_vert_dup": 0,
+   "watertight": true,
+   "cuerpos_stl": 1,
+   "caras_enterradas_detalle": [],
+   "bop_raw": ""
+  }
+ }
+}

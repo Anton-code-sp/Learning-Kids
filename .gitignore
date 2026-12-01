@@ -1,0 +1,37 @@
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Historiales y respaldos de herramientas
+.history/
+_historial/
+_backup/
+*.FCBak
+*.FCStd1
+
+# Salidas generadas
+robot/auditoria/out/
+_auditoria/out/
+coverage/
+dist/
+build/
+
+# Obsidian: estado local
+.obsidian/workspace*.json
+.obsidian/cache
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Pruebas y temporales
+_test_*
+_t_g.*
+_t_h.*
+*.log

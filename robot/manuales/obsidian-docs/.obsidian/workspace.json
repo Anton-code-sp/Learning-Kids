@@ -1,0 +1,213 @@
+{
+  "main": {
+    "id": "8a07eecc3e1aee43",
+    "type": "split",
+    "children": [
+      {
+        "id": "5472c9d621f7c3d9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bf1d853184b02b74",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nueva pestaña"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "80eb0d5ded184b80",
+    "type": "split",
+    "children": [
+      {
+        "id": "c52e735ed9c109ef",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "91a8c6d75186b56f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "byCreatedTime",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "3333e5245fb17310",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "36d6a77391d11b2f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "c878e22e4a9de571",
+    "type": "split",
+    "children": [
+      {
+        "id": "d5810c1f0bda55ba",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eebb5c7c05aae9c5",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "04d6fc5e923647eb",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "d14a512c55210ee3",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "abd38f58d8885048",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "acdd6bdb43f9e127",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": true,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 314.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "91a8c6d75186b56f",
+  "lastOpenFiles": [
+    "Lista de componentes.md",
+    "Etiquetas de los esquemas.md",
+    "Esquemas de conexión.md",
+    "Referencias de los componentes.md",
+    "Lectura comentada de los esquemas.md",
+    "Guía de ensamble y distribución.md",
+    "Lista específica de componentes y materiales a comprar.md",
+    "Plan de estudio — electrónica y firmware.md",
+    "Pasted image 20261121221638.png",
+    "render_armado.png",
+    "plano_distribucion.png",
+    "Esquemas de conexión — diseño.md",
+    "render_final.png",
+    "render_esqueleto.png",
+    "render_cama.png",
+    "render_falda.png",
+    "tmp_sensor.png",
+    "Pasted image 20261119223517.png",
+    "esquemas-visuales/visual_08_rf_emisor.svg",
+    "esquemas/esquemas.pdf",
+    "esquemas-visuales",
+    "esquemas",
+    "Unidad II Actuadores.md",
+    "Sin título.md",
+    "Bienvenido.md"
+  ]
+}

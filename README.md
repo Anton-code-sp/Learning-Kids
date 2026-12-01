@@ -1,0 +1,78 @@
+# Learning Kids
+
+Plataforma educativa para sexto grado de primaria y robot asistente.
+
+El docente carga el material; el alumno lo consulta, practica y pregunta;
+la IA responde fundamentada en ese material. El robot lleva la misma
+interacción al aula con voz, pantalla y movimientos acotados.
+
+## Mapa del repositorio
+
+| Ruta | Qué es | Estado |
+|---|---|---|
+| `Declaraciones.md` | Constitución del proyecto | Vigente, ajustada a MongoDB |
+| `docs/` | Producto, decisiones, especificaciones, arquitectura y operación | En construcción |
+| `software/services/api/` | API REST Node/Express + MongoDB | Funciona (45 pruebas) |
+| `software/services/voz/` | Servicio Python de STT/TTS | Funciona en Docker |
+| `software/apps/docente-web/` | Plataforma del docente (React + TS) | Pendiente |
+| `software/apps/estudiante-movil/` | App del estudiante (React Native + TS) | Pendiente |
+| `software/packages/contrato/` | OpenAPI, tipos y simulación del robot | Pendiente |
+| `robot/electronica/` | Esquemas KiCad y netlist | Diseño avanzado |
+| `robot/mecanica/` | FreeCAD, STEP y STL | Diseño avanzado |
+| `robot/firmware/` | Firmware del ESP32-S3 | Pendiente |
+| `robot/manuales/` | Bóveda Obsidian y manual de montaje | Disponible |
+| `robot/compras/` | Lista de compra y BOM | Parcial |
+| `robot/auditoria/` | Auditorías de impresión y bordes | Disponible |
+| `entregables/` | Informe, presentación y evidencias | Pendiente |
+
+El estado detallado está en [`STATUS.md`](STATUS.md).
+
+## Empezar
+
+### API
+
+```bash
+cd software/services/api
+npm install
+npm test
+npm run dev
+```
+
+La API escucha en `http://localhost:3000`. Copia `.env.example` a `.env`
+y completa al menos `MONGODB_URI`.
+
+### Servicio de voz
+
+```bash
+cd software/services/api
+docker compose up --build
+```
+
+Levanta la API y el servicio de voz (Whisper + eSpeak/Piper). Para usar voz
+simulada: `VOICE_PROVIDER=stub docker compose up --build`.
+
+### Robot
+
+- Esquemas: `robot/electronica/` (abrir `robot_learning_kids.kicad_pro`).
+- Piezas: `robot/mecanica/imprimibles/` (STL y STEP).
+- Armado: `robot/manuales/obsidian-docs/Guía de ensamble y distribución.md`.
+- Montaje en protoboard: `robot/manuales/montaje/index.html`.
+
+## Documentos clave
+
+- [`Declaraciones.md`](Declaraciones.md) — constitución, principios y MVP.
+- [`docs/decisiones/`](docs/decisiones/) — decisiones registradas (ADR).
+- [`docs/arquitectura/`](docs/arquitectura/) — arquitectura y contrato.
+- [`robot/manuales/`](robot/manuales/) — documentación del robot.
+
+## Regla de trabajo
+
+Toda funcionalidad nueva sigue el ciclo de `Declaraciones.md` §11:
+
+1. Especificación.
+2. Plan técnico.
+3. Lista de tareas.
+4. Implementación.
+5. Pruebas.
+
+No se implementa una funcionalidad solo a partir de una descripción informal.

@@ -1,0 +1,741 @@
+(kicad_sch
+  (version 20260306)
+  (generator "kicad_mcp")
+  (generator_version "10.0")
+  (uuid "f521fdef-e51f-4d06-821d-2b1426f882ac")
+  (paper "A3")
+  (title_block
+    (title "Robot Learning Kids · Esquema eléctrico")
+    (date "2026-11-29")
+    (rev "B")
+    (company "Learning Kids")
+  )
+  (lib_symbols
+    (symbol "learning-kids:TFT_ST7796S"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 29.21 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "TFT_ST7796S"
+        (at 0 -29.21 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TFT_ST7796S_1_1"
+        (rectangle
+          (start -13.97 25.4)
+          (end 13.97 -25.4)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -19.05 20.32 0)
+          (length 5.08)
+          (name "VCC"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 15.24 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 10.16 0)
+          (length 5.08)
+          (name "CS"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 5.08 0)
+          (length 5.08)
+          (name "RESET"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 0 0)
+          (length 5.08)
+          (name "DC"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 -5.08 0)
+          (length 5.08)
+          (name "SDI"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 -10.16 0)
+          (length 5.08)
+          (name "SCK"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 -15.24 0)
+          (length 5.08)
+          (name "LED"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 -20.32 0)
+          (length 5.08)
+          (name "SDO"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:TFT_CABLE"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 36.83 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "TFT_CABLE"
+        (at 0 -36.83 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TFT_CABLE_1_1"
+        (rectangle
+          (start -12.7 33.02)
+          (end 12.7 -33.02)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 17.78 27.94 180)
+          (length 5.08)
+          (name "T1"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 22.86 180)
+          (length 5.08)
+          (name "T2"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 17.78 180)
+          (length 5.08)
+          (name "T3"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 12.7 180)
+          (length 5.08)
+          (name "T4"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 7.62 180)
+          (length 5.08)
+          (name "T5"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 2.54 180)
+          (length 5.08)
+          (name "T6"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -2.54 180)
+          (length 5.08)
+          (name "T7"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -7.62 180)
+          (length 5.08)
+          (name "T8"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -12.7 180)
+          (length 5.08)
+          (name "T9"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -17.78 180)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -22.86 180)
+          (length 5.08)
+          (name "3V3"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -27.94 180)
+          (length 5.08)
+          (name "RESERVA"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (symbol
+    (lib_id learning-kids:TFT_ST7796S)
+    (at 229.87 100.33 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "62d86670-cde7-4fd7-b2fd-3e0e00dfea30")
+    (property "Reference" U4
+      (at 229.87 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Pantalla ST7796S 320x480"
+      (at 229.87 102.87 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 229.87 100.33 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 229.87 100.33 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "a5cf597e-30de-486f-84ba-50793123651d"))
+    (pin "2"
+      (uuid "002804fa-8f93-47ed-8889-6e2ff63f704b"))
+    (pin "3"
+      (uuid "e0750fca-0efd-49a8-8a22-d47ee8e604a8"))
+    (pin "4"
+      (uuid "adbf35a1-7a34-4dd7-a550-df2e6da4a667"))
+    (pin "5"
+      (uuid "b1b1adf1-4bfb-463f-8a2c-78db2920f84b"))
+    (pin "6"
+      (uuid "7f2e09f1-c6aa-4d23-ab9f-0d40c6e1eb69"))
+    (pin "7"
+      (uuid "ea721d62-6e83-43e2-b9a0-ff787c8fb302"))
+    (pin "8"
+      (uuid "2cbee5f1-090a-4fa6-b164-4c3be156aa10"))
+    (pin "9"
+      (uuid "4912a57c-b83f-415c-96c9-64296685c226"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/f521fdef-e51f-4d06-821d-2b1426f882ac"
+          (reference U4)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:TFT_CABLE)
+    (at 69.85 107.95 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "58bd6a72-0dbe-4151-8247-3a5b2be8e134")
+    (property "Reference" J2
+      (at 69.85 105.41 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Conector del cuello 2x6"
+      (at 69.85 139.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 69.85 107.95 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 69.85 107.95 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "645a866c-29df-41da-9c6d-4295a493e088"))
+    (pin "2"
+      (uuid "2cfac1da-abb5-4442-8d97-2060610f1ef3"))
+    (pin "3"
+      (uuid "b4b38a94-c8de-4d14-bcea-ae84cb2ee830"))
+    (pin "4"
+      (uuid "ebdde7dc-b5ad-4f2d-b5d0-4a0697aee9e1"))
+    (pin "5"
+      (uuid "0f7beb45-4ca5-47ff-ba02-bba74fa1bb35"))
+    (pin "6"
+      (uuid "47fba913-9df5-443e-abe7-46f82efaba76"))
+    (pin "7"
+      (uuid "a18e292f-be6f-4c7b-9df5-c01e864a6da5"))
+    (pin "8"
+      (uuid "8fb13eb2-9665-4672-b11c-fef8899bbb2c"))
+    (pin "9"
+      (uuid "59b23fa2-9243-49de-801b-ffbd301abcdd"))
+    (pin "10"
+      (uuid "3b2f78d4-68ef-4fec-9e9e-7956e6f098be"))
+    (pin "11"
+      (uuid "b988e16f-4991-4e1c-acc5-f5f6574adef5"))
+    (pin "12"
+      (uuid "b853f031-0b9d-4a47-a5bb-9c9d4ec0517a"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/f521fdef-e51f-4d06-821d-2b1426f882ac"
+          (reference J2)
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 87.63 80.01)
+      (xy 210.82 80.01))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1bf6fe9a-7711-440d-842f-99f7714a855e"))
+  (wire
+    (pts
+      (xy 87.63 85.09)
+      (xy 210.82 85.09))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "03047c2c-ff48-4abf-bb4b-2e4359bb66cf"))
+  (wire
+    (pts
+      (xy 87.63 90.17)
+      (xy 210.82 90.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5b97ef93-673e-4545-8008-2ea13da3ca7f"))
+  (wire
+    (pts
+      (xy 87.63 95.25)
+      (xy 210.82 95.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "87cbc755-0531-4d13-bac7-872dc900abaf"))
+  (wire
+    (pts
+      (xy 87.63 100.33)
+      (xy 210.82 100.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2c94026a-ba10-4f47-a3b6-c5ede3089c8d"))
+  (wire
+    (pts
+      (xy 87.63 105.41)
+      (xy 210.82 105.41))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "dd20812d-aee6-4d92-bdfd-c4b6e8920842"))
+  (wire
+    (pts
+      (xy 87.63 110.49)
+      (xy 210.82 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a47b7a4b-b441-4698-91ad-b98bacd99760"))
+  (wire
+    (pts
+      (xy 87.63 115.57)
+      (xy 210.82 115.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "dd207e6a-3209-4439-894c-5c597219e40a"))
+  (wire
+    (pts
+      (xy 87.63 120.65)
+      (xy 210.82 120.65))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "87a643f6-e9a9-404a-ad7d-e2a095f1e962"))
+  (global_label "3V3"
+    (shape passive)
+    (at 95.25 77.47 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ae638fa7-d3b0-43fd-873c-77b9ba651e32"))
+  (global_label "GND"
+    (shape passive)
+    (at 95.25 82.55 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a2edfbb8-6951-4ce4-aefe-4be2e070cb05"))
+  (global_label "TFT_CS"
+    (shape passive)
+    (at 95.25 87.63 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8a05be52-77d5-41c6-b640-6642ca63bc21"))
+  (global_label "TFT_RST"
+    (shape passive)
+    (at 95.25 92.71 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "317d1c21-ebc9-4ccb-87c6-fb22b7ebbe46"))
+  (global_label "TFT_DC"
+    (shape passive)
+    (at 95.25 97.79 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a8c5f620-b456-458e-bc05-b7733ee21812"))
+  (global_label "TFT_MOSI"
+    (shape passive)
+    (at 95.25 102.87 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "51187c57-cf97-4abd-9a01-63052a9c2f20"))
+  (global_label "TFT_SCK"
+    (shape passive)
+    (at 95.25 107.95 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "0832e3d4-e841-46f5-af3e-4aee43832621"))
+  (global_label "3V3"
+    (shape passive)
+    (at 95.25 113.03 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1595a4be-95f9-4333-95b5-ca228692fcb6"))
+  (wire
+    (pts
+      (xy 87.63 125.73)
+      (xy 100.33 125.73))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fc315441-1d4d-468c-b8a8-2beb5908d259"))
+  (global_label "GND"
+    (shape passive)
+    (at 100.33 125.73 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "58afa849-0e6e-4f23-b2b0-c1d2076879c0"))
+  (wire
+    (pts
+      (xy 87.63 130.81)
+      (xy 100.33 130.81))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f014ff07-30c6-4ed1-bb4e-3baa732678e2"))
+  (global_label "3V3"
+    (shape passive)
+    (at 100.33 130.81 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b616710b-e1f6-4c9a-ab9d-1791b1a9ff1a"))
+  (no_connect
+    (at 87.63 135.89)
+    (uuid "53bf7e59-69ba-4c15-9135-ccb39d70f7ed"))
+  (global_label "SDO_SIN_USO"
+    (shape passive)
+    (at 95.25 118.11 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "85b9c612-bd67-439b-a730-f0301606148a"))
+  (text "LED de fondo a 3V3: si el módulo no trae resistencia, añadir 100 Ω · SDO sin usar"
+    (exclude_from_sim no)
+    (at 60.96 152.4 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "87101bb1-b327-4b04-8082-79f684607a79"))
+  (wire
+    (pts
+      (xy 95.25 80.01)
+      (xy 95.25 77.47))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a8197529-cc35-4236-a243-39ec5465b311"))
+  (wire
+    (pts
+      (xy 95.25 85.09)
+      (xy 95.25 82.55))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "cda18bb4-498c-4a8d-8f10-ae0c3b55a023"))
+  (wire
+    (pts
+      (xy 95.25 90.17)
+      (xy 95.25 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "111e2ac2-7051-490d-bc2e-23ca931b4f4d"))
+  (wire
+    (pts
+      (xy 95.25 95.25)
+      (xy 95.25 92.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "738509cd-1b63-48c4-a0e4-b26a7dd31c0e"))
+  (wire
+    (pts
+      (xy 95.25 100.33)
+      (xy 95.25 97.78999999999999))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "934b51a8-88a7-41c3-9c9f-259fb54abe91"))
+  (wire
+    (pts
+      (xy 95.25 105.41)
+      (xy 95.25 102.86999999999999))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2816c1b7-3344-45d0-a387-48c54e23e924"))
+  (wire
+    (pts
+      (xy 95.25 110.49)
+      (xy 95.25 107.94999999999999))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a8c9a828-708d-4779-9f82-8b21bcbab78d"))
+  (wire
+    (pts
+      (xy 95.25 115.57)
+      (xy 95.25 113.02999999999999))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "72512654-f2fd-442b-8999-5cb3e50a422c"))
+  (wire
+    (pts
+      (xy 95.25 120.65)
+      (xy 95.25 118.11))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7548b79b-ef60-4bc4-b264-acd2877ef7f5"))
+  (junction
+    (at 95.25 80.01)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "30dd0f20-d018-45c5-aec3-e584aa457130"))
+  (junction
+    (at 95.25 85.09)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "e486c65e-715b-4db4-814c-73481783befa"))
+  (junction
+    (at 95.25 90.17)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "41233214-f8b4-459d-b894-bd2dd5c54c12"))
+  (junction
+    (at 95.25 95.25)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "bb59bccf-3c58-460f-a88d-cb9454c6f4c1"))
+  (junction
+    (at 95.25 100.33)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "f3b10860-79c4-4e82-982c-d7ab6461b2b6"))
+  (junction
+    (at 95.25 105.41)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "976df15b-6de2-406f-bacf-7f7f805f7e93"))
+  (junction
+    (at 95.25 110.49)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "42a5ad1a-dcf7-4169-a14d-b6341382dfaf"))
+  (junction
+    (at 95.25 115.57)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "9a67acc5-8117-48bf-b804-fd607e8104aa"))
+  (junction
+    (at 95.25 120.65)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "61e724fd-bc75-485e-83b7-6515dc62ce3d"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

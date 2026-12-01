@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 877" width="1240" height="877" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="877" fill="#ffffff"/>
+  <text x="60" y="66" font-size="34" font-weight="700" fill="#14313f">LOS MOTORES — el driver y las dos ruedas</text>
+  <text x="60" y="98" font-size="16" fill="#5b6b78">Hoja 5 de 9 · seis cables vienen de la placa, cuatro salen a los motores</text>
+  <line x1="60" y1="116" x2="1180" y2="116" stroke="#d9e2e8" stroke-width="2"/>
+
+  <!-- DRIVER -->
+  <rect x="300" y="250" width="330" height="370" rx="16" fill="#f1f8f3" stroke="#2f8a4c" stroke-width="2.5"/>
+  <text x="465" y="236" font-size="20" font-weight="700" fill="#14313f" text-anchor="middle">DRIVER L298N</text>
+  <text x="465" y="264" font-size="13" fill="#4a7a5b" text-anchor="middle">recibe órdenes y mueve las ruedas</text>
+  <text x="465" y="284" font-size="12" fill="#7a8b80" text-anchor="middle">sin los tres jumpers</text>
+
+  <!-- pines izquierda -->
+  <circle cx="300" cy="300" r="9" fill="#ffffff" stroke="#4a9d5f" stroke-width="3"/>
+  <text x="318" y="305" font-size="14" font-weight="600" fill="#14313f">ENA</text>
+  <circle cx="300" cy="340" r="9" fill="#ffffff" stroke="#4a9d5f" stroke-width="3"/>
+  <text x="318" y="345" font-size="14" font-weight="600" fill="#14313f">IN1</text>
+  <circle cx="300" cy="380" r="9" fill="#ffffff" stroke="#4a9d5f" stroke-width="3"/>
+  <text x="318" y="385" font-size="14" font-weight="600" fill="#14313f">IN2</text>
+  <circle cx="300" cy="420" r="9" fill="#ffffff" stroke="#4a9d5f" stroke-width="3"/>
+  <text x="318" y="425" font-size="14" font-weight="600" fill="#14313f">IN3</text>
+  <circle cx="300" cy="460" r="9" fill="#ffffff" stroke="#4a9d5f" stroke-width="3"/>
+  <text x="318" y="465" font-size="14" font-weight="600" fill="#14313f">IN4</text>
+  <circle cx="300" cy="500" r="9" fill="#ffffff" stroke="#4a9d5f" stroke-width="3"/>
+  <text x="318" y="505" font-size="14" font-weight="600" fill="#14313f">ENB</text>
+
+  <!-- pines derecha -->
+  <circle cx="630" cy="320" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="612" y="325" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">OUT1</text>
+  <circle cx="630" cy="370" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="612" y="375" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">OUT2</text>
+  <circle cx="630" cy="490" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="612" y="495" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">OUT3</text>
+  <circle cx="630" cy="540" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="612" y="545" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">OUT4</text>
+
+  <!-- pines abajo -->
+  <circle cx="380" cy="620" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="380" y="600" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">+12V</text>
+  <circle cx="465" cy="620" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="465" y="600" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">GND</text>
+  <circle cx="550" cy="620" r="9" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+  <text x="550" y="600" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">5V</text>
+
+  <!-- cables desde la placa -->
+  <g stroke="#4a9d5f" stroke-width="4" stroke-linecap="round" fill="none">
+    <line x1="292" y1="300" x2="200" y2="300"/>
+    <line x1="292" y1="340" x2="200" y2="340"/>
+    <line x1="292" y1="380" x2="200" y2="380"/>
+    <line x1="292" y1="420" x2="200" y2="420"/>
+    <line x1="292" y1="460" x2="200" y2="460"/>
+    <line x1="292" y1="500" x2="200" y2="500"/>
+  </g>
+  <g font-size="12" fill="#2f6b3f" text-anchor="end" font-weight="600">
+    <text x="192" y="296">GPIO 13</text>
+    <text x="192" y="336">GPIO 9</text>
+    <text x="192" y="376">GPIO 10</text>
+    <text x="192" y="416">GPIO 11</text>
+    <text x="192" y="456">GPIO 12</text>
+    <text x="192" y="496">GPIO 14</text>
+  </g>
+  <text x="120" y="270" font-size="13" font-weight="700" fill="#2f6b3f">de la placa</text>
+
+  <!-- alimentacion del driver -->
+  <line x1="380" y1="628" x2="380" y2="672" stroke="#c0392b" stroke-width="4"/>
+  <circle cx="380" cy="680" r="6" fill="#c0392b"/>
+  <text x="380" y="702" font-size="13" font-weight="700" fill="#a52f2f" text-anchor="middle">7,4 V del pack</text>
+  <line x1="465" y1="628" x2="465" y2="672" stroke="#4a4a4a" stroke-width="4"/>
+  <circle cx="465" cy="680" r="6" fill="#4a4a4a"/>
+  <text x="465" y="702" font-size="13" font-weight="700" fill="#333333" text-anchor="middle">masa</text>
+  <line x1="550" y1="628" x2="550" y2="672" stroke="#d64545" stroke-width="4"/>
+  <circle cx="550" cy="680" r="6" fill="#d64545"/>
+  <text x="550" y="702" font-size="13" font-weight="700" fill="#a52f2f" text-anchor="middle">5 V</text>
+
+  <!-- MOTOR 1 -->
+  <rect x="830" y="270" width="250" height="150" rx="16" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2.5"/>
+  <text x="955" y="330" font-size="19" font-weight="700" fill="#14313f" text-anchor="middle">MOTOR IZQUIERDO</text>
+  <text x="955" y="354" font-size="13" fill="#5b6b78" text-anchor="middle">rueda de la izquierda</text>
+  <circle cx="830" cy="320" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="830" cy="370" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="848" y="325" font-size="12" fill="#5b6b78">1</text>
+  <text x="848" y="375" font-size="12" fill="#5b6b78">2</text>
+
+  <!-- MOTOR 2 -->
+  <rect x="830" y="440" width="250" height="150" rx="16" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2.5"/>
+  <text x="955" y="500" font-size="19" font-weight="700" fill="#14313f" text-anchor="middle">MOTOR DERECHO</text>
+  <text x="955" y="524" font-size="13" fill="#5b6b78" text-anchor="middle">rueda de la derecha</text>
+  <circle cx="830" cy="490" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="830" cy="540" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="848" y="495" font-size="12" fill="#5b6b78">1</text>
+  <text x="848" y="545" font-size="12" fill="#5b6b78">2</text>
+
+  <!-- cables a motores -->
+  <line x1="638" y1="320" x2="822" y2="320" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="638" y1="370" x2="822" y2="370" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="638" y1="490" x2="822" y2="490" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="638" y1="540" x2="822" y2="540" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- AVISOS -->
+  <rect x="60" y="730" width="530" height="110" rx="14" fill="#fff8ec" stroke="#e0b878" stroke-width="2"/>
+  <text x="82" y="760" font-size="15" font-weight="700" fill="#8a5a1b">Ojo con esto</text>
+  <text x="82" y="786" font-size="13" fill="#5f4520">El driver se come unos 2 V: a los motores llegan 5,4 V.</text>
+  <text x="82" y="808" font-size="13" fill="#5f4520">Quita los tres puentes que trae de fábrica.</text>
+  <text x="82" y="830" font-size="13" fill="#5f4520">Los bornes de los motores van a los costados.</text>
+
+  <rect x="620" y="730" width="540" height="110" rx="14" fill="#f8fafb" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="642" y="760" font-size="15" font-weight="700" fill="#14313f">Qué hace cada cable</text>
+  <text x="642" y="786" font-size="13" fill="#33424e">IN1 e IN2 giran una rueda; IN3 e IN4, la otra.</text>
+  <text x="642" y="808" font-size="13" fill="#33424e">ENA y ENB son la velocidad, no la dirección.</text>
+  <text x="642" y="830" font-size="13" fill="#33424e">Si un motor gira al revés, cambia sus dos cables.</text>
+</svg>

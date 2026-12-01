@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 877" width="1240" height="877" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="877" fill="#ffffff"/>
+  <text x="60" y="66" font-size="34" font-weight="700" fill="#14313f">EL MANDO (RECEPTOR) — de la antena a la placa</text>
+  <text x="60" y="98" font-size="16" fill="#5b6b78">Hoja 7 de 9 · la señal llega por radio, se convierte en cuatro bits y se adapta a 3,3 V</text>
+  <line x1="60" y1="116" x2="1180" y2="116" stroke="#d9e2e8" stroke-width="2"/>
+
+  <!-- RECEPTOR -->
+  <rect x="60" y="230" width="230" height="230" rx="16" fill="#fdf3ea" stroke="#c47a2c" stroke-width="2.5"/>
+  <text x="175" y="272" font-size="19" font-weight="700" fill="#14313f" text-anchor="middle">RECEPTOR 433</text>
+  <text x="175" y="296" font-size="13" fill="#8a5a20" text-anchor="middle">recibe por radio</text>
+  <text x="175" y="330" font-size="12" fill="#7a6448" text-anchor="middle">antena de 17 cm</text>
+  <line x1="175" y1="340" x2="175" y2="392" stroke="#8a6d3b" stroke-width="3"/>
+  <line x1="150" y1="392" x2="200" y2="392" stroke="#8a6d3b" stroke-width="3"/>
+  <circle cx="290" cy="400" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/>
+  <text x="272" y="405" font-size="12" fill="#5b6b78" text-anchor="end">DATA</text>
+  <circle cx="175" cy="230" r="9" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+  <text x="175" y="216" font-size="12" font-weight="700" fill="#a52f2f" text-anchor="middle">5 V</text>
+  <circle cx="110" cy="230" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="110" y="216" font-size="12" font-weight="700" fill="#333333" text-anchor="middle">masa</text>
+
+  <!-- HT12D -->
+  <rect x="390" y="200" width="290" height="400" rx="16" fill="#fdf3ea" stroke="#c47a2c" stroke-width="2.5"/>
+  <text x="535" y="242" font-size="19" font-weight="700" fill="#14313f" text-anchor="middle">HT12D</text>
+  <text x="535" y="266" font-size="13" fill="#8a5a20" text-anchor="middle">convierte la radio en órdenes</text>
+
+  <circle cx="390" cy="320" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/>
+  <text x="408" y="325" font-size="14" font-weight="600" fill="#14313f">DIN</text>
+  <circle cx="390" cy="400" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="408" y="405" font-size="14" font-weight="600" fill="#14313f">A0 a A7</text>
+  <text x="408" y="425" font-size="12" fill="#5b6b78">los ocho a masa</text>
+  <circle cx="390" cy="500" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="408" y="505" font-size="14" font-weight="600" fill="#14313f">VSS</text>
+
+  <circle cx="680" cy="300" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <text x="662" y="305" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">D8</text>
+  <circle cx="680" cy="345" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <text x="662" y="350" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">D9</text>
+  <circle cx="680" cy="390" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <text x="662" y="395" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">D10</text>
+  <circle cx="680" cy="435" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <text x="662" y="440" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">D11</text>
+  <circle cx="680" cy="480" r="9" fill="#ffffff" stroke="#2f6fb0" stroke-width="3"/>
+  <text x="662" y="485" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">VT</text>
+  <circle cx="680" cy="545" r="9" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+  <text x="662" y="550" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">VDD</text>
+
+  <!-- R17 -->
+  <rect x="440" y="630" width="120" height="56" rx="10" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="500" y="654" font-size="14" font-weight="700" fill="#14313f" text-anchor="middle">51 kΩ</text>
+  <text x="500" y="672" font-size="11" fill="#5b6b78" text-anchor="middle">el ritmo</text>
+  <line x1="500" y1="630" x2="500" y2="600" stroke="#8a6d3b" stroke-width="3"/>
+  <text x="560" y="622" font-size="12" fill="#5b6b78">entre los dos pines del oscilador</text>
+
+  <!-- CD4050 -->
+  <rect x="800" y="230" width="290" height="380" rx="16" fill="#eef4fb" stroke="#2f6fb0" stroke-width="2.5"/>
+  <text x="945" y="272" font-size="19" font-weight="700" fill="#14313f" text-anchor="middle">CD4050</text>
+  <text x="945" y="296" font-size="13" fill="#3f5f7a" text-anchor="middle">baja de 5 V a 3,3 V</text>
+  <text x="945" y="322" font-size="12" fill="#5b6b78" text-anchor="middle">para que la placa no se dañe</text>
+  <circle cx="800" cy="360" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="800" cy="405" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="800" cy="450" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="800" cy="495" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="800" cy="540" r="9" fill="#ffffff" stroke="#2f6fb0" stroke-width="3"/>
+
+  <circle cx="1090" cy="360" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="1090" cy="405" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="1090" cy="450" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="1090" cy="495" r="9" fill="#ffffff" stroke="#d98b2b" stroke-width="3"/>
+  <circle cx="1090" cy="540" r="9" fill="#ffffff" stroke="#2f6fb0" stroke-width="3"/>
+
+  <!-- CABLES RECEPTOR -> HT12D -->
+  <line x1="298" y1="400" x2="386" y2="400" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+  <text x="342" y="390" font-size="12" font-weight="700" fill="#6b5228" text-anchor="middle">la señal</text>
+
+  <!-- CABLES HT12D -> CD4050 -->
+  <line x1="688" y1="300" x2="796" y2="360" stroke="#d98b2b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="688" y1="345" x2="796" y2="405" stroke="#d98b2b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="688" y1="390" x2="796" y2="450" stroke="#d98b2b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="688" y1="435" x2="796" y2="495" stroke="#d98b2b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="688" y1="480" x2="796" y2="540" stroke="#2f6fb0" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- SALIDAS A LA PLACA -->
+  <g font-size="12" font-weight="600" fill="#33424e">
+    <text x="1106" y="352">GPIO 42</text>
+    <text x="1106" y="397">GPIO 41</text>
+    <text x="1106" y="442">GPIO 48</text>
+    <text x="1106" y="487">GPIO 38</text>
+    <text x="1106" y="532">GPIO 40</text>
+  </g>
+  <text x="1106" y="330" font-size="12" fill="#5b6b78">a la placa</text>
+
+  <!-- PIE -->
+  <rect x="60" y="700" width="560" height="140" rx="14" fill="#f8fafb" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="82" y="732" font-size="16" font-weight="700" fill="#14313f">Qué hace cada caja</text>
+  <text x="82" y="760" font-size="13" fill="#33424e">El receptor solo recibe: no entiende nada.</text>
+  <text x="82" y="784" font-size="13" fill="#33424e">El HT12D separa los cuatro bits y avisa con VT.</text>
+  <text x="82" y="808" font-size="13" fill="#33424e">El CD4050 no cambia la información: solo la baja a 3,3 V.</text>
+
+  <rect x="650" y="700" width="530" height="140" rx="14" fill="#fff8ec" stroke="#e0b878" stroke-width="2"/>
+  <text x="672" y="732" font-size="16" font-weight="700" fill="#8a5a1b">Por qué hay un chip de más</text>
+  <text x="672" y="760" font-size="13" fill="#5f4520">El HT12D trabaja a 5 V y la placa solo aguanta 3,3 V.</text>
+  <text x="672" y="784" font-size="13" fill="#5f4520">Si se conecta directo, se daña el ESP32.</text>
+  <text x="672" y="808" font-size="13" fill="#5f4520">El CD4050 es el que se queda con el golpe.</text>
+</svg>

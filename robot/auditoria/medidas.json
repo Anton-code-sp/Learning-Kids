@@ -1,0 +1,2390 @@
+{
+ "meta": {
+  "proyecto": "Robot educativo Learning Kids - auditoria DFAM",
+  "fecha": "2026-11-30",
+  "fuentes": [
+   "imprimibles/*.stl  (orientacion de impresion, z=0 en la cama)",
+   "imprimibles/*.step (geometria exacta, B-Rep)",
+   "Piezas_imprimibles.FCStd grupo Montaje (coordenadas de ensamble)",
+   "Armado_Robot_v3_esqueleto.FCStd (placas acrilicas, componentes reales)",
+   "docs/obsidian-docs/Guia de ensamble y distribucion.md (3.4-3.6, Ajustes de impresion)"
+  ],
+  "parametros": {
+   "impresora": "FDM boquilla 0,4 mm / capa 0,2 mm / PLA",
+   "referencia_M3_pasante": "3,2-3,4",
+   "referencia_M3_cabeza": "6,0-6,2 x >=1,8 profundidad",
+   "referencia_tuerca_M3": "5,6 x 5,6 x >=2,6",
+   "prensa_PLA": "interferencia 0,10-0,20 con chaffan >=0,5x45",
+   "deslizante": "0,25-0,35 por lado",
+   "pared_min": "0,8 (0,6 aceptable no estructural)",
+   "voladizo": "<=45 grados respecto a la vertical; puente fiable 10-15 mm",
+   "detalle_min": "0,4 mm",
+   "densidad_PLA": 1.24,
+   "metodo_masa": "V_imp = min(V, A*0,12cm) + 0,15*(V - min(V,A*0,12cm)); m = 1,24*V_imp  (3 paredes=1,2 mm, 15% relleno)"
+  }
+ },
+ "piezas": {
+  "cabeza_delantera": {
+   "archivo_stl": "cabeza_delantera.stl",
+   "archivo_step": "cabeza_delantera.step",
+   "bbox_stl_impresion": [
+    149.957,
+    140.8,
+    44.0
+   ],
+   "bbox_stl_min": [
+    5.021,
+    -0.4,
+    35.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -75.0,
+     -40.0,
+     132.0
+    ],
+    "max": [
+     75.0,
+     4.0,
+     272.8
+    ],
+    "dim": [
+     150.0,
+     44.0,
+     140.8
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     150.0,
+     140.9588,
+     79.0
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 13168,
+   "vertices": 6570,
+   "volumen_cm3": 64.52,
+   "area_cm2": 467.14,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -14,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 71.1,
+   "apoyo_cama_mm2": 1158.0,
+   "necesita_brim": true,
+   "brim_nota": "SÍ 8 mm: 1158 mm2 en un anillo de solo 2,94 mm de ancho",
+   "voladizo_mm2": 4033.0,
+   "voladizo_pct": 8.63,
+   "voladizo_por_z": [
+    2611.7,
+    0.0,
+    43.9,
+    1365.1,
+    12.3
+   ],
+   "espesor_mm": {
+    "min": 0.15,
+    "p1": 0.27,
+    "p5": 1.49,
+    "p10": 2.48,
+    "mediana": 2.51,
+    "n": 2916
+   },
+   "espesor_p1_xyz": [
+    84.17,
+    140.4,
+    44.28
+   ],
+   "pct_muestras_menor_0_8": 2.91,
+   "agujeros": [
+    {
+     "id": "A1",
+     "desc": "4 taladros union de mitades (roscado M3)",
+     "tipo": "agujero ciego",
+     "d": 2.8,
+     "prof": 5.1,
+     "eje": "Y",
+     "rango": "y -5,10..0",
+     "centros": [
+      [
+       50.91,
+       146.89
+      ],
+      [
+       -50.91,
+       146.89
+      ],
+      [
+       50.91,
+       248.71
+      ],
+      [
+       -50.91,
+       248.71
+      ]
+     ],
+     "radio_desde_eje_cabeza": 72.0,
+     "veredicto": "APRETADO",
+     "nota": "Ø2,80 para M3 autotroscante: agarre 0,10 por lado (insuficiente); si el tornillo es pasante necesita Ø3,30.",
+     "r": 1.4
+    },
+    {
+     "id": "A2",
+     "desc": "2 pines de alineacion (macizos, no agujero)",
+     "tipo": "boss/pin",
+     "d": 4.0,
+     "prof": 4.0,
+     "eje": "Y",
+     "rango": "y 0..+4",
+     "centros": [
+      [
+       50.91,
+       146.89
+      ],
+      [
+       -50.91,
+       248.71
+      ]
+     ],
+     "veredicto": "REDISEÑAR",
+     "nota": "Coaxiales con los 2 taladros M3 y con los Ø3,40 de la mitad trasera: 0,30 mm por lado de interferencia y bloquean el tornillo.",
+     "r": 2.0
+    },
+    {
+     "id": "A3",
+     "desc": "2 orejetas de fijacion cabeza-cuerpo (M3 pasante)",
+     "tipo": "agujero pasante",
+     "d": 3.4,
+     "prof": 3.0,
+     "eje": "Z",
+     "rango": "z 132..135",
+     "centros": [
+      [
+       25.98,
+       -15
+      ],
+      [
+       -25.98,
+       -15
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Ø3,40 pasante en orejeta de 10x9x3 mm.",
+     "r": 1.7
+    },
+    {
+     "id": "A4",
+     "desc": "3 taladros M3 de la cara (brida interior r=58)",
+     "tipo": "agujero pasante",
+     "d": 2.8,
+     "prof": 5.0,
+     "eje": "Y",
+     "rango": "y -35,5..-30,5",
+     "centros": [
+      [
+       0,
+       139.8
+      ],
+      [
+       50.23,
+       226.8
+      ],
+      [
+       -50.23,
+       226.8
+      ]
+     ],
+     "veredicto": "APRETADO",
+     "nota": "Ø2,80 para M3: rosca pobre. Debe ser Ø3,30 si el tornillo pasa, o Ø2,50 si es autotroscante.",
+     "r": 1.4
+    },
+    {
+     "id": "A5",
+     "desc": "Alojamiento de la cara (frente)",
+     "tipo": "agujero/rebaje",
+     "d": 121.55,
+     "prof": 4.5,
+     "eje": "Y",
+     "rango": "y -40..-35,5",
+     "centros": [
+      [
+       0,
+       -37.8,
+       197.8
+      ]
+     ],
+     "veredicto": "APRETADO",
+     "nota": "El labio interior (esfera R72,5) da Ø121,0-121,6: la cara de Ø121,55 entra con 0,31 mm de interferencia radial en una banda de 0,5 mm.",
+     "r": 60.775
+    },
+    {
+     "id": "A6",
+     "desc": "Brida interior de la cara (anillo)",
+     "tipo": "anillo",
+     "d": 112.4,
+     "prof": 5.0,
+     "eje": "Y",
+     "rango": "y -35,5..-30,5",
+     "centros": [
+      [
+       0,
+       -33,
+       197.8
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Anillo r 56,2..60,5 x 5 mm; aloja los 3 M3 de la cara.",
+     "r": 56.2
+    }
+   ]
+  },
+  "cabeza_trasera": {
+   "archivo_stl": "cabeza_trasera.stl",
+   "archivo_step": "cabeza_trasera.step",
+   "bbox_stl_impresion": [
+    149.979,
+    140.8,
+    74.979
+   ],
+   "bbox_stl_min": [
+    5.021,
+    -150.4,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -75.0,
+     -0.0,
+     132.0
+    ],
+    "max": [
+     75.0,
+     75.0,
+     272.8
+    ],
+    "dim": [
+     150.0,
+     75.0,
+     140.8
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     150.0001,
+     140.8,
+     75.0
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 16258,
+   "vertices": 8111,
+   "volumen_cm3": 87.31,
+   "area_cm2": 694.82,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -18,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 104.1,
+   "apoyo_cama_mm2": 2319.3,
+   "necesita_brim": false,
+   "brim_nota": "no necesario: anillo de 6 mm y 2319 mm2",
+   "voladizo_mm2": 9760.5,
+   "voladizo_pct": 14.05,
+   "voladizo_por_z": [
+    79.5,
+    30.0,
+    6.6,
+    3920.1,
+    5724.3
+   ],
+   "espesor_mm": {
+    "min": 0.18,
+    "p1": 1.22,
+    "p5": 2.48,
+    "p10": 2.49,
+    "mediana": 2.5,
+    "n": 2997
+   },
+   "espesor_p1_xyz": [
+    71.61,
+    -10.69,
+    31.51
+   ],
+   "pct_muestras_menor_0_8": 0.53,
+   "agujeros": [
+    {
+     "id": "B1",
+     "desc": "4 taladros union de mitades (avellanados)",
+     "tipo": "agujero pasante + avellanado",
+     "d": 3.4,
+     "prof": 3.9,
+     "eje": "Y",
+     "rango": "y 0..3,9; avellanado y 3,9..5,1",
+     "centros": [
+      [
+       50.91,
+       146.89
+      ],
+      [
+       -50.91,
+       146.89
+      ],
+      [
+       50.91,
+       248.71
+      ],
+      [
+       -50.91,
+       248.71
+      ]
+     ],
+     "veredicto": "HOLGADO",
+     "nota": "Ø3,40 correcto. Avellanado solo 1,2 mm de profundidad (cabeza M3 = 1,65): la cabeza sobresale 0,45 mm.",
+     "r": 1.7
+    },
+    {
+     "id": "B2",
+     "desc": "2 taladros de las orejas",
+     "tipo": "agujero pasante en pared",
+     "d": 10.0,
+     "prof": 3.0,
+     "eje": "X",
+     "rango": "|x| 72,0..75,0",
+     "centros": [
+      [
+       72,
+       8,
+       197.8
+      ],
+      [
+       -72,
+       8,
+       197.8
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Ø10 pasante en pared de 2,5 mm: profundidad real 3,0; el vastago de la oreja (5,0) sobresale 2,0 hacia el interior.",
+     "r": 5.0
+    },
+    {
+     "id": "B3",
+     "desc": "Orejeta de fijacion cabeza-cuerpo",
+     "tipo": "agujero pasante",
+     "d": 3.4,
+     "prof": 3.0,
+     "eje": "Z",
+     "rango": "z 132..135",
+     "centros": [
+      [
+       0,
+       30
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Alineada con la torre a 0,3 mm del centro de la torre (0,00 en las otras 2).",
+     "r": 1.7
+    },
+    {
+     "id": "B4",
+     "desc": "Brida de union (anillo)",
+     "tipo": "anillo",
+     "d": 138.0,
+     "prof": 5.0,
+     "eje": "Y",
+     "rango": "y 0..5",
+     "centros": [
+      [
+       0,
+       2.5,
+       197.8
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Anillo r 69..75 x 5 mm; coincide con la delantera.",
+     "r": 69.0
+    }
+   ]
+  },
+  "cara_pantalla": {
+   "archivo_stl": "cara_pantalla.stl",
+   "archivo_step": "cara_pantalla.step",
+   "bbox_stl_impresion": [
+    121.562,
+    121.6,
+    5.0
+   ],
+   "bbox_stl_min": [
+    -135.781,
+    -130.8,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -60.78,
+     -40.5,
+     137.0
+    ],
+    "max": [
+     60.78,
+     -35.5,
+     258.6
+    ],
+    "dim": [
+     121.55,
+     5.0,
+     121.6
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     121.6,
+     121.6,
+     5.0
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 2044,
+   "vertices": 1016,
+   "volumen_cm3": 38.34,
+   "area_cm2": 186.8,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -6,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 30.8,
+   "apoyo_cama_mm2": 7667.3,
+   "necesita_brim": false,
+   "brim_nota": "no: disco completo",
+   "voladizo_mm2": 0.0,
+   "voladizo_pct": 0.0,
+   "voladizo_por_z": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "espesor_mm": {
+    "min": 1.1,
+    "p1": 3.4,
+    "p5": 5.0,
+    "p10": 5.0,
+    "mediana": 5.0,
+    "n": 3000
+   },
+   "espesor_p1_xyz": [
+    -126.5,
+    -42.13,
+    1.05
+   ],
+   "pct_muestras_menor_0_8": 0.0,
+   "agujeros": [
+    {
+     "id": "C1",
+     "desc": "Ventana de la pantalla",
+     "tipo": "ventana",
+     "dim": "76,0 x 51,2",
+     "d": null,
+     "prof": 5.0,
+     "eje": "Y",
+     "rango": "y -40,5..-35,5",
+     "centros": [
+      [
+       0,
+       -38,
+       197.8
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "76,0 x 51,2 medidos (declarado 76 x 51,5). Borde vivo: hay que lijar (lo dice la guia).",
+     "r": null
+    },
+    {
+     "id": "C2",
+     "desc": "3 taladros M3 a la brida de la cabeza",
+     "tipo": "agujero pasante",
+     "d": 3.4,
+     "prof": 5.0,
+     "eje": "Y",
+     "rango": "y -40,5..-35,5",
+     "centros": [
+      [
+       0,
+       139.8
+      ],
+      [
+       50.23,
+       226.8
+      ],
+      [
+       -50.23,
+       226.8
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Ø3,40 pasante; alinean exacto con los Ø2,80 de la cabeza (r=58, 30/150/270 grados).",
+     "r": 1.7
+    }
+   ]
+  },
+  "cuerpo": {
+   "archivo_stl": "cuerpo.stl",
+   "archivo_step": "cuerpo.step",
+   "bbox_stl_impresion": [
+    139.0,
+    135.5,
+    53.5
+   ],
+   "bbox_stl_min": [
+    -139.5,
+    -3.369,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -69.49,
+     -69.5,
+     78.75
+    ],
+    "max": [
+     69.5,
+     66.0,
+     132.25
+    ],
+    "dim": [
+     138.99,
+     135.5,
+     53.5
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     150.4525,
+     148.1901,
+     53.5
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 34084,
+   "vertices": 16996,
+   "volumen_cm3": 125.03,
+   "area_cm2": 681.37,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -46,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 109.4,
+   "apoyo_cama_mm2": 1441.0,
+   "necesita_brim": true,
+   "brim_nota": "SÍ 8 mm: 1441 mm2 en anillo de 3 mm",
+   "voladizo_mm2": 10396.6,
+   "voladizo_pct": 15.26,
+   "voladizo_por_z": [
+    60.6,
+    48.2,
+    141.8,
+    48.2,
+    10097.8
+   ],
+   "espesor_mm": {
+    "min": 0.2,
+    "p1": 1.5,
+    "p5": 1.5,
+    "p10": 2.98,
+    "mediana": 3.01,
+    "n": 2933
+   },
+   "espesor_p1_xyz": [
+    -64.89,
+    132.13,
+    26.04
+   ],
+   "pct_muestras_menor_0_8": 0.17,
+   "agujeros": [
+    {
+     "id": "D1",
+     "desc": "4 torres de fijacion a la placa acrilica",
+     "tipo": "agujero pasante en torre",
+     "d": 3.2,
+     "prof": 8.4,
+     "eje": "Z",
+     "rango": "z 78,75..87,15",
+     "centros": [
+      [
+       45.25,
+       45.25
+      ],
+      [
+       -45.25,
+       45.25
+      ],
+      [
+       45.25,
+       -45.25
+      ],
+      [
+       -45.25,
+       -45.25
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Ø3,20 pasante en torre Ø10 x 9,25. Posicion coincide con la guia (+-45,3).",
+     "r": 1.6
+    },
+    {
+     "id": "D2",
+     "desc": "Rejilla frontal",
+     "tipo": "21 agujeros pasantes",
+     "d": 4.0,
+     "prof": 3.0,
+     "eje": "Y",
+     "rango": "y -69,5..-66,5",
+     "centros": "patron 5 columnas x 5 filas, x -20..20, z 84..124",
+     "veredicto": "CORRECTO",
+     "nota": "Ø4,0 en pared de 3,0 mm.",
+     "r": 2.0
+    },
+    {
+     "id": "D3",
+     "desc": "Alojamiento del escudo LED",
+     "tipo": "agujero pasante + tubo interior",
+     "d": 14.0,
+     "prof": 7.6,
+     "eje": "Y",
+     "rango": "y -63,6..-56,0",
+     "centros": [
+      [
+       35,
+       -60,
+       100
+      ]
+     ],
+     "veredicto": "APRETADO",
+     "nota": "Ø14,00 en Ø14,00 = 0,00 de holgura; el escudo queda a ras (0,15 mm fuera). Para pegar conviene Ø14,20.",
+     "r": 7.0
+    },
+    {
+     "id": "D4",
+     "desc": "Cuello / boca de la cabeza",
+     "tipo": "agujero pasante en placa superior",
+     "d": 72.0,
+     "prof": 6.0,
+     "eje": "Z",
+     "rango": "z 126..132",
+     "centros": [
+      [
+       0,
+       0,
+       129
+      ]
+     ],
+     "veredicto": "APRETADO",
+     "nota": "La esfera de la cabeza (R75 centrada en z=197,8) da Ø71,8 en z=132: 0,10 mm por lado. Asiento en filo, sin plano de apoyo.",
+     "r": 36.0
+    },
+    {
+     "id": "D5",
+     "desc": "3 torres roscadas de la cabeza",
+     "tipo": "boss macizo (sin agujero)",
+     "d": 11.0,
+     "prof": 6.0,
+     "eje": "Z",
+     "rango": "z 126..132",
+     "centros": [
+      [
+       0,
+       29.7
+      ],
+      [
+       25.98,
+       -15
+      ],
+      [
+       -25.98,
+       -15
+      ]
+     ],
+     "veredicto": "INSERVIBLE",
+     "nota": "Torres macizas: el Ø2,80 existe solo como cara plana de profundidad 0 en z=132. Los M3 no tienen donde roscar.",
+     "r": 5.5
+    },
+    {
+     "id": "D6",
+     "desc": "Escotilla USB",
+     "tipo": "ventana",
+     "dim": "15,0 x 9,0",
+     "d": null,
+     "prof": 4.4,
+     "eje": "Y",
+     "rango": "x -53,5..-38,5 / z 96..105",
+     "centros": [
+      [
+       -46,
+       -52,
+       100.5
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "15 x 9 a traves de la pared frontal izquierda.",
+     "r": null
+    },
+    {
+     "id": "D7",
+     "desc": "Tapa trasera del compartimento del driver",
+     "tipo": "rebaje",
+     "dim": "32,4 x 47,3",
+     "d": null,
+     "prof": 1.5,
+     "eje": "Y",
+     "rango": "y 64,5..66,0",
+     "centros": [
+      [
+       0,
+       65.2,
+       102.4
+      ]
+     ],
+     "veredicto": "OBSERVACION",
+     "nota": "Pared de 1,5 mm en la espalda plana; no es desmontable (esta fusionada al cuerpo).",
+     "r": null
+    }
+   ]
+  },
+  "cuerpo_alto": {
+   "archivo_stl": "cuerpo_alto.stl",
+   "archivo_step": "cuerpo_alto.step",
+   "bbox_stl_impresion": [
+    139.0,
+    135.5,
+    78.5
+   ],
+   "bbox_stl_min": [
+    -69.5,
+    -69.5,
+    78.75
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -69.49,
+     -69.5,
+     78.75
+    ],
+    "max": [
+     69.5,
+     66.0,
+     157.25
+    ],
+    "dim": [
+     138.99,
+     135.5,
+     78.5
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     150.4525,
+     148.1901,
+     78.5
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 31878,
+   "vertices": 15893,
+   "volumen_cm3": 155.58,
+   "area_cm2": 894.72,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -46,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 142.1,
+   "apoyo_cama_mm2": 1441.0,
+   "necesita_brim": true,
+   "brim_nota": "SÍ 8 mm: idem cuerpo",
+   "voladizo_mm2": 10397.1,
+   "voladizo_pct": 11.62,
+   "voladizo_por_z": [
+    60.7,
+    190.1,
+    76.8,
+    0.0,
+    10069.4
+   ],
+   "espesor_mm": {
+    "min": 0.44,
+    "p1": 1.5,
+    "p5": 1.5,
+    "p10": 2.98,
+    "mediana": 3.0,
+    "n": 2962
+   },
+   "espesor_p1_xyz": [
+    -12.92,
+    64.5,
+    120.78
+   ],
+   "pct_muestras_menor_0_8": 0.1,
+   "agujeros": [
+    {
+     "id": "E1",
+     "desc": "Variante alta del cuerpo (+25 mm)",
+     "tipo": "variante",
+     "dim": "139 x 135,5 x 78,5",
+     "d": null,
+     "prof": null,
+     "eje": "Z",
+     "rango": "z 78,75..157,25",
+     "centros": [
+      [
+       0,
+       0,
+       118
+      ]
+     ],
+     "veredicto": "VARIANTE",
+     "nota": "Mismas 4 torres Ø3,2, mismas 3 torres macizas, mismo Ø72, misma rejilla y mismo Ø14; solo crece 25 mm.",
+     "r": null
+    }
+   ]
+  },
+  "escudo_led": {
+   "archivo_stl": "escudo_led.stl",
+   "archivo_step": "escudo_led.step",
+   "bbox_stl_impresion": [
+    13.995,
+    13.99,
+    2.0
+   ],
+   "bbox_stl_min": [
+    -6.998,
+    -157.0,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     28.0,
+     -61.0,
+     93.01
+    ],
+    "max": [
+     42.0,
+     -59.0,
+     107.0
+    ],
+    "dim": [
+     14.0,
+     2.0,
+     13.99
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     14.0,
+     14.0,
+     2.0
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 232,
+   "vertices": 118,
+   "volumen_cm3": 0.31,
+   "area_cm2": 3.95,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": 2,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 0.4,
+   "apoyo_cama_mm2": 153.6,
+   "necesita_brim": false,
+   "brim_nota": "opcional (pieza de 2 mm de alto)",
+   "voladizo_mm2": 0.0,
+   "voladizo_pct": 0.0,
+   "voladizo_por_z": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "espesor_mm": {
+    "min": 2.0,
+    "p1": 2.0,
+    "p5": 2.0,
+    "p10": 2.0,
+    "mediana": 2.0,
+    "n": 3000
+   },
+   "espesor_p1_xyz": [
+    0.19,
+    -144.01,
+    0.0
+   ],
+   "pct_muestras_menor_0_8": 0.0,
+   "agujeros": [
+    {
+     "id": "F1",
+     "desc": "Disco del escudo",
+     "tipo": "disco",
+     "d": 14.0,
+     "prof": 2.0,
+     "eje": "Y",
+     "rango": "y -61..-59",
+     "centros": [
+      [
+       35,
+       -60,
+       100
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Ø14,00 x 2,00 (nominal Ø14 x 2).",
+     "r": 7.0
+    }
+   ]
+  },
+  "falda_inferior": {
+   "archivo_stl": "falda_inferior.stl",
+   "archivo_step": "falda_inferior.step",
+   "bbox_stl_impresion": [
+    176.059,
+    6.128,
+    29.95
+   ],
+   "bbox_stl_min": [
+    -90.138,
+    -3.064,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -60.47,
+     -67.28,
+     46.3
+    ],
+    "max": [
+     60.47,
+     64.55,
+     76.25
+    ],
+    "dim": [
+     120.93,
+     131.84,
+     29.95
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     90.2768,
+     6.1279,
+     29.95
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 478,
+   "vertices": 245,
+   "volumen_cm3": 11.67,
+   "area_cm2": 110.94,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": 6,
+   "cuerpos_sueltos": 3,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 14.5,
+   "apoyo_cama_mm2": 389.6,
+   "necesita_brim": true,
+   "brim_nota": "SÍ: 4 franjas de 6 mm, 390 mm2",
+   "voladizo_mm2": 0.0,
+   "voladizo_pct": 0.0,
+   "voladizo_por_z": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "espesor_mm": {
+    "min": 0.15,
+    "p1": 0.27,
+    "p5": 0.98,
+    "p10": 2.48,
+    "mediana": 2.5,
+    "n": 2961
+   },
+   "espesor_p1_xyz": [
+    -45.44,
+    2.61,
+    15.47
+   ],
+   "pct_muestras_menor_0_8": 3.99,
+   "agujeros": [
+    {
+     "id": "G1",
+     "desc": "Ventana frontal (sensor)",
+     "tipo": "hueco angular",
+     "dim": "39,0 grados",
+     "d": null,
+     "prof": 29.95,
+     "eje": "Z",
+     "rango": "ang -109,5..-70,5",
+     "centros": [
+      [
+       0,
+       0,
+       61.3
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Deja libre el soporte del HC-SR04.",
+     "r": null
+    },
+    {
+     "id": "G2",
+     "desc": "2 ventanas de rueda",
+     "tipo": "hueco angular",
+     "dim": "67,0 grados c/u",
+     "d": null,
+     "prof": 29.95,
+     "eje": "Z",
+     "rango": "ang -33,5..33,5 y 146,5..213,5",
+     "centros": [
+      [
+       0,
+       0,
+       61.3
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "",
+     "r": null
+    },
+    {
+     "id": "G3",
+     "desc": "Ventana trasera (panel)",
+     "tipo": "hueco angular",
+     "dim": "54,2 grados",
+     "d": null,
+     "prof": 29.95,
+     "eje": "Z",
+     "rango": "ang 62,9..117,1",
+     "centros": [
+      [
+       0,
+       0,
+       61.3
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "",
+     "r": null
+    },
+    {
+     "id": "G4",
+     "desc": "Altura de la falda",
+     "tipo": "cota",
+     "dim": "29,95",
+     "d": null,
+     "prof": 29.95,
+     "eje": "Z",
+     "rango": "z 46,30..76,25",
+     "centros": [
+      [
+       0,
+       0,
+       61.3
+      ]
+     ],
+     "veredicto": "APRETADO",
+     "nota": "Hueco real entre placas 30,00 (46,25..76,25): 0,05 mm totales.",
+     "r": null
+    }
+   ]
+  },
+  "oreja": {
+   "archivo_stl": "oreja.stl",
+   "archivo_step": "oreja.step",
+   "bbox_stl_impresion": [
+    35.971,
+    35.985,
+    11.0
+   ],
+   "bbox_stl_min": [
+    -167.971,
+    -47.993,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     69.6,
+     -9.99,
+     179.82
+    ],
+    "max": [
+     80.6,
+     25.99,
+     215.8
+    ],
+    "dim": [
+     11.0,
+     35.99,
+     35.98
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     38.9661,
+     38.9661,
+     11.0
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 2456,
+   "vertices": 1230,
+   "volumen_cm3": 6.22,
+   "area_cm2": 26.53,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": 2,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 4.5,
+   "apoyo_cama_mm2": 895.2,
+   "necesita_brim": false,
+   "brim_nota": "no: disco Ø36",
+   "voladizo_mm2": 24.7,
+   "voladizo_pct": 0.93,
+   "voladizo_por_z": [
+    24.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "espesor_mm": {
+    "min": 5.96,
+    "p1": 6.0,
+    "p5": 6.0,
+    "p10": 6.0,
+    "mediana": 6.0,
+    "n": 3000
+   },
+   "espesor_p1_xyz": [
+    -163.93,
+    -22.27,
+    0.0
+   ],
+   "pct_muestras_menor_0_8": 0.0,
+   "agujeros": [
+    {
+     "id": "H1",
+     "desc": "Vastago",
+     "tipo": "boss",
+     "d": 9.0,
+     "prof": 5.0,
+     "eje": "X",
+     "rango": "|x| 69,6..74,6",
+     "centros": [
+      [
+       69.6,
+       8,
+       197.8
+      ]
+     ],
+     "veredicto": "CORREGIR",
+     "nota": "Declarado Ø9 x 7; medido Ø9,00 x 5,00 (2 mm corto).",
+     "r": 4.5
+    },
+    {
+     "id": "H2",
+     "desc": "Disco",
+     "tipo": "disco",
+     "d": 36.0,
+     "prof": 6.0,
+     "eje": "X",
+     "rango": "|x| 74,6..80,6",
+     "centros": [
+      [
+       77.6,
+       8,
+       197.8
+      ]
+     ],
+     "veredicto": "CORREGIR",
+     "nota": "Cara plana contra esfera Ø150: luz de 1,8 mm en el borde del disco.",
+     "r": 18.0
+    }
+   ]
+  },
+  "panel_trasero": {
+   "archivo_stl": "panel_trasero.stl",
+   "archivo_step": "panel_trasero.step",
+   "bbox_stl_impresion": [
+    60.0,
+    11.0,
+    29.7
+   ],
+   "bbox_stl_min": [
+    -180.0,
+    -195.502,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -30.0,
+     62.0,
+     46.3
+    ],
+    "max": [
+     30.0,
+     73.0,
+     76.0
+    ],
+    "dim": [
+     60.0,
+     11.0,
+     29.7
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     60.0,
+     11.0003,
+     29.7
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 772,
+   "vertices": 376,
+   "volumen_cm3": 5.45,
+   "area_cm2": 48.56,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -10,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 6.8,
+   "apoyo_cama_mm2": 544.1,
+   "necesita_brim": true,
+   "brim_nota": "SÍ: base estrecha 60 x 10 y 29,7 mm de alto",
+   "voladizo_mm2": 161.6,
+   "voladizo_pct": 3.33,
+   "voladizo_por_z": [
+    29.4,
+    25.3,
+    0.0,
+    107.0,
+    0.0
+   ],
+   "espesor_mm": {
+    "min": 0.16,
+    "p1": 0.32,
+    "p5": 0.83,
+    "p10": 2.11,
+    "mediana": 3.02,
+    "n": 2948
+   },
+   "espesor_p1_xyz": [
+    -156.22,
+    -187.78,
+    17.45
+   ],
+   "pct_muestras_menor_0_8": 4.85,
+   "agujeros": [
+    {
+     "id": "I1",
+     "desc": "Calado del interruptor KCD1",
+     "tipo": "ventana rectangular",
+     "dim": "19,50 x 13,50",
+     "d": null,
+     "prof": 3.0,
+     "eje": "Y",
+     "rango": "x -25,75..-6,25 / z 56,25..69,75",
+     "centros": [
+      [
+       -16,
+       -1,
+       63
+      ]
+     ],
+     "veredicto": "INSERVIBLE",
+     "nota": "El KCD1 real mide 18,71 (ancho del bisel) x 15,20: el calado es 0,79 mm mas ancho que el bisel (se cuela) y 1,70 mm mas bajo.",
+     "r": null
+    },
+    {
+     "id": "I2",
+     "desc": "Portafusible de panel",
+     "tipo": "agujero pasante",
+     "d": 12.0,
+     "prof": 3.26,
+     "eje": "Y",
+     "rango": "y 69,74..73,0",
+     "centros": [
+      [
+       0,
+       71.4,
+       63
+      ]
+     ],
+     "veredicto": "APRETADO",
+     "nota": "Ø12,00 justo; un portafusible de panel (rosca M12x0,75) necesita 12,2-12,5.",
+     "r": 6.0
+    },
+    {
+     "id": "I3",
+     "desc": "Jack de carga",
+     "tipo": "agujero pasante oblicuo",
+     "d": 8.0,
+     "prof": 5.2,
+     "eje": "Y (14,3 grados)",
+     "rango": "y 66,44..71,64",
+     "centros": [
+      [
+       18,
+       69,
+       63
+      ]
+     ],
+     "veredicto": "INSERVIBLE",
+     "nota": "Taladrado paralelo a Y sobre una pared curva R73: entra a 14,3 grados. La tuerca del jack no asienta.",
+     "r": 4.0
+    },
+    {
+     "id": "I4",
+     "desc": "2 tornillos M3 a la placa inferior",
+     "tipo": "agujero pasante",
+     "d": 3.2,
+     "prof": 4.9,
+     "eje": "Z",
+     "rango": "z 46,2..51,1",
+     "centros": [
+      [
+       15,
+       67
+      ],
+      [
+       -15,
+       67
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "Ø3,20 en el estante inferior de 4 mm.",
+     "r": 1.6
+    },
+    {
+     "id": "I5",
+     "desc": "Bolsa interior no documentada",
+     "tipo": "rebaje interior",
+     "dim": "12,0 x 6,0",
+     "d": null,
+     "prof": 2.0,
+     "eje": "Y",
+     "rango": "x -6..6 / z 49,5..55,5",
+     "centros": [
+      [
+       0,
+       71,
+       52.5
+      ]
+     ],
+     "veredicto": "OBSERVACION",
+     "nota": "Deja la pared en 1,0 mm y no atraviesa: no sirve como paso de cable.",
+     "r": null
+    }
+   ]
+  },
+  "soporte_sensor": {
+   "archivo_stl": "soporte_sensor.stl",
+   "archivo_step": "soporte_sensor.step",
+   "bbox_stl_impresion": [
+    50.0,
+    22.0,
+    28.7
+   ],
+   "bbox_stl_min": [
+    135.0,
+    -201.0,
+    0.0
+   ],
+   "bbox_ensamble": {
+    "min": [
+     -25.0,
+     -74.6,
+     46.3
+    ],
+    "max": [
+     25.0,
+     -52.6,
+     75.0
+    ],
+    "dim": [
+     50.0,
+     22.0,
+     28.7
+    ]
+   },
+   "bbox_step_bruto": {
+    "dim": [
+     50.0,
+     22.0,
+     28.7
+    ],
+    "nota": "BoundBox de FreeCAD inflado por caras curvas; usar bbox_stl_impresion/bbox_ensamble"
+   },
+   "triangulos": 704,
+   "vertices": 342,
+   "volumen_cm3": 5.26,
+   "area_cm2": 49.58,
+   "agua_watertight": true,
+   "winding_consistente": true,
+   "euler": -10,
+   "cuerpos_sueltos": 1,
+   "aristas_no_manifold": 0,
+   "aristas_borde_abierto": 0,
+   "caras_degeneradas": 0,
+   "caras_duplicadas": 0,
+   "masa_g_3paredes_15pct": 6.5,
+   "apoyo_cama_mm2": 952.1,
+   "necesita_brim": false,
+   "brim_nota": "no: placa 50 x 22",
+   "voladizo_mm2": 23.6,
+   "voladizo_pct": 0.48,
+   "voladizo_por_z": [
+    12.0,
+    5.8,
+    0.0,
+    0.0,
+    5.8
+   ],
+   "espesor_mm": {
+    "min": 1.72,
+    "p1": 1.99,
+    "p5": 2.0,
+    "p10": 2.0,
+    "mediana": 2.0,
+    "n": 2892
+   },
+   "espesor_p1_xyz": [
+    138.81,
+    -199.28,
+    9.48
+   ],
+   "pct_muestras_menor_0_8": 0.0,
+   "agujeros": [
+    {
+     "id": "J1",
+     "desc": "4 taladros del HC-SR04",
+     "tipo": "agujero pasante",
+     "d": 2.0,
+     "prof": 2.0,
+     "eje": "Y",
+     "rango": "y -74,6..-72,6",
+     "centros": [
+      [
+       21.05,
+       54.8
+      ],
+      [
+       21.05,
+       72.3
+      ],
+      [
+       -21.05,
+       54.8
+      ],
+      [
+       -21.05,
+       72.3
+      ]
+     ],
+     "veredicto": "HOLGADO",
+     "nota": "Ø2,00 para tornillo M1,6 (referencia Ø1,6-1,7). Paso 42,1 x 17,5.",
+     "r": 1.0
+    },
+    {
+     "id": "J2",
+     "desc": "2 tornillos M3 a la placa inferior",
+     "tipo": "agujero pasante",
+     "d": 3.2,
+     "prof": 3.0,
+     "eje": "Z",
+     "rango": "z 46,2..49,2",
+     "centros": [
+      [
+       15,
+       -60
+      ],
+      [
+       -15,
+       -60
+      ]
+     ],
+     "veredicto": "CORRECTO",
+     "nota": "",
+     "r": 1.6
+    },
+    {
+     "id": "J3",
+     "desc": "Hueco del conector de 4 pines",
+     "tipo": "muesca abierta",
+     "dim": "16,0 x 5,0",
+     "d": null,
+     "prof": 2.0,
+     "eje": "Y",
+     "rango": "x -8..8 / z 70..75 (abierta arriba)",
+     "centros": [
+      [
+       0,
+       73.6,
+       72.5
+      ]
+     ],
+     "veredicto": "CORREGIR",
+     "nota": "Declarado 16 x 8; medido 16,0 x 5,0 (abierto al borde superior).",
+     "r": null
+    }
+   ]
+  }
+ },
+ "acoples": [
+  {
+   "id": "1",
+   "nombre": "Oreja (vastago) vs taladro de la cabeza",
+   "pieza_a": "oreja",
+   "pieza_b": "cabeza_delantera/trasera",
+   "medida_a": "vastago Ø9,00 x 5,00",
+   "medida_b": "taladro Ø10,00 x 3,00 (pasante en pared 2,5)",
+   "holgura_radial": 0.5,
+   "interferencia_mm3": 61.3,
+   "veredicto": "CORREGIR",
+   "detalle": "Holgura 0,50/lado (buena para silicona, floja para encaje). El vastago de 5,0 sobresale 2,0 mm al interior de la cabeza y no llega a los 7 declarados. El disco plano Ø36 no sigue la esfera: luz de 1,8 mm en el borde (contacto solo en Ø7 central) y 0,4 mm de mordida en el centro (40 mm3)."
+  },
+  {
+   "id": "2",
+   "nombre": "Cara de pantalla vs alojamiento de la cabeza",
+   "pieza_a": "cara_pantalla",
+   "pieza_b": "cabeza_delantera",
+   "medida_a": "Ø121,55 x 5,00",
+   "medida_b": "alojamiento Ø121,0-121,6 x 4,50 + bisel visible 2,94 mm",
+   "holgura_radial": -0.31,
+   "interferencia_mm3": 31.84,
+   "veredicto": "CORREGIR",
+   "detalle": "Interferencia de 0,31 mm en el labio delantero (banda de 0,5 mm). La cara sobresale 0,50 mm del bisel (5,00 vs 4,50 de profundidad). Los 3 Ø3,40 alinean exacto con los Ø2,80 de la brida (r=58)."
+  },
+  {
+   "id": "3",
+   "nombre": "Cabeza delantera vs trasera (plano y=0)",
+   "pieza_a": "cabeza_delantera",
+   "pieza_b": "cabeza_trasera",
+   "medida_a": "brida anillo r69..75 x 5; 4 Ø2,80; 2 pines Ø4,00 x 4",
+   "medida_b": "brida anillo r69..75 x 5; 4 Ø3,40 + avellanado 1,2",
+   "holgura_radial": -0.3,
+   "interferencia_mm3": 27.7,
+   "veredicto": "REDISEÑAR",
+   "detalle": "Las bridas coinciden (Ø150/Ø138, 5 mm). Los 4 M3 coinciden exacto. PERO los 2 pines Ø4,00 son coaxiales con 2 de los Ø3,40 y con los tornillos: 0,30 mm/lado de interferencia (27,7 mm3) y el tornillo no puede pasar. Ademas el avellanado de 1,2 mm es menor que la cabeza (1,65)."
+  },
+  {
+   "id": "4",
+   "nombre": "Cabeza vs cuello Ø72 del cuerpo",
+   "pieza_a": "cabeza (esfera R75, centro z=197,8)",
+   "pieza_b": "cuerpo (boca Ø72 en placa z 126..132)",
+   "medida_a": "Ø71,8 en z=132",
+   "medida_b": "Ø72,00",
+   "holgura_radial": 0.1,
+   "interferencia_mm3": 0.0,
+   "veredicto": "APRETADO",
+   "detalle": "Apoya con contacto nulo en z=132 sobre 3 torres Ø11 (asiento real: 3 parches de ~90 mm2) y en el filo del Ø72 (0,10 mm/lado). No hay plano de apoyo anular. Los 3 taladros de la cabeza coinciden con las torres (una a 0,3 mm) pero las torres NO tienen rosca."
+  },
+  {
+   "id": "5",
+   "nombre": "Cuerpo vs placa acrilica superior",
+   "pieza_a": "cuerpo (4 torres Ø3,2)",
+   "pieza_b": "placa Ø140 x 2,45 (z 76,25..78,70)",
+   "medida_a": "Ø3,20 a (±45,25,±45,25), 8,4 mm de torre",
+   "medida_b": "placa maciza sin taladros",
+   "holgura_radial": null,
+   "interferencia_mm3": 0.0,
+   "veredicto": "CORRECTO",
+   "detalle": "Los 4 taladros existen a ±45,25 (guia: ±45,3): OK. La placa hay que taladrarla (la guia lo indica). M3x12 sobra 1,15 mm por dentro de la torre."
+  },
+  {
+   "id": "6",
+   "nombre": "Falda inferior vs placas",
+   "pieza_a": "falda (2,5 mm de pared, R70..72,5)",
+   "pieza_b": "placas: hueco 30,00 (46,25..76,25), Ø140",
+   "medida_a": "altura 29,95; interior Ø140,0",
+   "medida_b": "30,00; borde Ø140,0",
+   "holgura_radial": 0.0,
+   "interferencia_mm3": 0.0,
+   "veredicto": "CORREGIR",
+   "detalle": "Altura 29,95 vs 30,00 = 0,05 mm totales (deberia ser 29,70-29,80). Interior Ø140,0 vs placa Ø140,0 = 0,00: los 4 esquineros no entran sin forzar. Exterior Ø145 = escalon de 3,0 mm respecto al cuerpo Ø139."
+  },
+  {
+   "id": "7",
+   "nombre": "Panel trasero vs KCD1 / fusible / jack",
+   "pieza_a": "panel (pared 3,0; R70..73)",
+   "pieza_b": "KCD1 18,71x15,20 / portafusible Ø12 / jack Ø8",
+   "medida_a": "calado 19,50x13,50; Ø12,00; Ø8,00 oblicuo 14,3 grados",
+   "medida_b": "bisel 18,71x15,20; rosca Ø12,2-12,5; Ø8,2-8,4",
+   "holgura_radial": null,
+   "interferencia_mm3": null,
+   "veredicto": "REDISEÑAR",
+   "detalle": "KCD1: el calado es 0,79 mm mas ancho que el bisel (se cuela) y 1,70 mm mas bajo (el cuerpo no entra). Fusible: 0,2-0,5 mm corto. Jack: taladrado oblicuo, la tuerca no asienta."
+  },
+  {
+   "id": "8",
+   "nombre": "Escudo LED vs hueco Ø14",
+   "pieza_a": "escudo Ø14,00 x 2,00",
+   "pieza_b": "cuerpo Ø14,00 x 7,60",
+   "holgura_radial": 0.0,
+   "interferencia_mm3": 0.01,
+   "veredicto": "APRETADO",
+   "detalle": "Encaje de 0,00 mm: queda a ras (0,15 mm fuera). Para pegar conviene Ø14,20 (+0,10/lado)."
+  },
+  {
+   "id": "9",
+   "nombre": "Soporte del sensor vs HC-SR04 real",
+   "pieza_a": "soporte: 4 Ø2,00 a paso 42,1 x 17,5",
+   "pieza_b": "HC-SR04 STEP: 4 Ø1,60 a paso 42,2 x 17,5",
+   "holgura_radial": 0.2,
+   "interferencia_mm3": 0.0,
+   "veredicto": "CORRECTO",
+   "detalle": "El paso real del modulo es 42,2 x 17,5 (NO 40 x 15). El soporte lo reproduce (desvio <=0,2 mm). Los Ø2,00 son 0,4 mm holgados para M1,6. Muesca 16,0 x 5,0 (declarada 16x8), abierta al borde superior."
+  },
+  {
+   "id": "10",
+   "nombre": "Cuerpo vs cuerpo_alto (variantes)",
+   "pieza_a": "cuerpo 139 x 135,5 x 53,5 (125,0 cm3)",
+   "pieza_b": "cuerpo_alto 139 x 135,5 x 78,5 (155,6 cm3)",
+   "holgura_radial": null,
+   "interferencia_mm3": null,
+   "veredicto": "VARIANTE",
+   "detalle": "Misma planta y mismas interfaces (4 torres Ø3,2, boca Ø72, 3 torres macizas, 21 huecos Ø4, Ø14 del escudo, escotilla 15x9). cuerpo_alto sube la cabeza 25 mm (altura total 298 vs 273)."
+  },
+  {
+   "id": "11",
+   "nombre": "Cara vs pantalla TFT y cuerpo",
+   "pieza_a": "cara Ø121,6 x 5 (ventana 76x51,2)",
+   "pieza_b": "TFT 94,8 x 59,2 x 5,6; cuerpo Ø139",
+   "holgura_radial": null,
+   "interferencia_mm3": 0.0,
+   "veredicto": "CORRECTO",
+   "detalle": "El TFT (94,8 x 59,2) queda 1,5 mm detras de la cara (cinta) y cabe en la cavidad (Ø128 en y=-34). La cara no toca el cuerpo."
+  }
+ ],
+ "interferencias_mm3": {
+  "Cabeza_frente ^ Cabeza_atras": {
+   "vol_mm3": 27.7,
+   "bbox": [
+    [
+     -75.0,
+     -0.0,
+     132.0
+    ],
+    [
+     74.58,
+     4.0,
+     272.8
+    ]
+   ],
+   "cuerpos": 75
+  },
+  "Cara ^ Cabeza_frente": {
+   "vol_mm3": 31.84,
+   "bbox": [
+    [
+     -60.78,
+     -40.0,
+     137.0
+    ],
+    [
+     60.78,
+     -35.5,
+     258.6
+    ]
+   ],
+   "cuerpos": 112
+  },
+  "Cabeza_frente ^ Cuerpo": {
+   "vol_mm3": 0.0,
+   "bbox": [
+    [
+     -35.99,
+     -19.65,
+     132.0
+    ],
+    [
+     35.99,
+     -4.79,
+     132.0
+    ]
+   ],
+   "cuerpos": 74
+  },
+  "Cabeza_atras ^ Cuerpo": {
+   "vol_mm3": 0.0,
+   "bbox": [
+    [
+     -35.99,
+     4.94,
+     132.0
+    ],
+    [
+     5.0,
+     31.75,
+     132.0
+    ]
+   ],
+   "cuerpos": 41
+  },
+  "Escudo ^ Cuerpo": {
+   "vol_mm3": 0.01,
+   "bbox": [
+    [
+     28.0,
+     -61.0,
+     93.01
+    ],
+    [
+     36.73,
+     -59.0,
+     107.0
+    ]
+   ],
+   "cuerpos": 36
+  },
+  "Oreja_d ^ Cabeza_atras": {
+   "vol_mm3": 40.15,
+   "bbox": [
+    [
+     69.6,
+     -0.0,
+     190.09
+    ],
+    [
+     75.0,
+     12.5,
+     205.53
+    ]
+   ],
+   "cuerpos": 3
+  },
+  "Oreja_d ^ Cabeza_frente": {
+   "vol_mm3": 21.12,
+   "bbox": [
+    [
+     74.6,
+     -7.56,
+     190.11
+    ],
+    [
+     75.0,
+     -0.0,
+     205.46
+    ]
+   ],
+   "cuerpos": 1
+  },
+  "Falda ^ Cuerpo": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Panel ^ Cuerpo": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Soporte_sensor ^ Cuerpo": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Falda ^ Panel": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Falda ^ Soporte_sensor": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Panel ^ Soporte_sensor": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Cara ^ Cabeza_atras": {
+   "vol_mm3": 0.0,
+   "bbox": null,
+   "cuerpos": 0
+  },
+  "Oreja_i ^ Cabeza_atras": {
+   "vol_mm3": 2416.25,
+   "bbox": [
+    [
+     -75.0,
+     0.0,
+     179.82
+    ],
+    [
+     -68.6,
+     25.98,
+     215.8
+    ]
+   ],
+   "cuerpos": 1
+  },
+  "Falda ^ Chasis_placas": {
+   "vol_mm3": 0.0,
+   "bbox": [
+    [
+     -56.57,
+     -65.77,
+     76.25
+    ],
+    [
+     54.92,
+     61.87,
+     76.25
+    ]
+   ]
+  },
+  "Panel ^ Chasis_placas": {
+   "vol_mm3": 0.0
+  },
+  "Soporte_sensor ^ Chasis_placas": {
+   "vol_mm3": 0.0
+  },
+  "Cuerpo ^ Chasis_placas": {
+   "vol_mm3": 0.0
+  }
+ },
+ "pruebas_tornillo": {
+  "A1 union cabezas (+50.9,+z146.9)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    50.91,
+    8,
+    146.89
+   ],
+   "p1": [
+    50.91,
+    -8,
+    146.89
+   ],
+   "piezas": {
+    "Cabeza_frente": 41.38,
+    "Cabeza_atras": 5.9
+   }
+  },
+  "A2 union cabezas (-50.9,+z146.9)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -50.91,
+    8,
+    146.89
+   ],
+   "p1": [
+    -50.91,
+    -8,
+    146.89
+   ],
+   "piezas": {
+    "Cabeza_frente": 13.18,
+    "Cabeza_atras": 5.9
+   }
+  },
+  "A3 union cabezas (+50.9,+z248.7)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    50.91,
+    8,
+    248.71
+   ],
+   "p1": [
+    50.91,
+    -8,
+    248.71
+   ],
+   "piezas": {
+    "Cabeza_frente": 13.18,
+    "Cabeza_atras": 5.9
+   }
+  },
+  "A4 union cabezas (-50.9,+z248.7)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -50.91,
+    8,
+    248.71
+   ],
+   "p1": [
+    -50.91,
+    -8,
+    248.71
+   ],
+   "piezas": {
+    "Cabeza_frente": 41.37,
+    "Cabeza_atras": 5.9
+   }
+  },
+  "B1 cabeza-cuerpo (0,30)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    0,
+    29.7,
+    142
+   ],
+   "p1": [
+    0,
+    29.7,
+    118
+   ],
+   "piezas": {
+    "Cuerpo": 42.29,
+    "Cabeza_atras": 0.73
+   }
+  },
+  "B2 cabeza-cuerpo (+26,-15)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    25.98,
+    -15,
+    142
+   ],
+   "p1": [
+    25.98,
+    -15,
+    118
+   ],
+   "piezas": {
+    "Cuerpo": 42.29,
+    "Cabeza_frente": 0.47
+   }
+  },
+  "B3 cabeza-cuerpo (-26,-15)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -25.98,
+    -15,
+    142
+   ],
+   "p1": [
+    -25.98,
+    -15,
+    118
+   ],
+   "piezas": {
+    "Cuerpo": 42.29,
+    "Cabeza_frente": 0.47
+   }
+  },
+  "C1 cara (0,z139.8)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    0,
+    -47,
+    139.8
+   ],
+   "p1": [
+    0,
+    -27,
+    139.8
+   ],
+   "piezas": {
+    "Cabeza_frente": 4.51
+   }
+  },
+  "C2 cara (+50.2,z226.8)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    50.23,
+    -47,
+    226.8
+   ],
+   "p1": [
+    50.23,
+    -27,
+    226.8
+   ],
+   "piezas": {
+    "Cabeza_frente": 4.51
+   }
+  },
+  "C3 cara (-50.2,z226.8)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -50.23,
+    -47,
+    226.8
+   ],
+   "p1": [
+    -50.23,
+    -27,
+    226.8
+   ],
+   "piezas": {
+    "Cabeza_frente": 4.51
+   }
+  },
+  "D1 cuerpo-placa (+45,+45)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    45.25,
+    45.25,
+    70
+   ],
+   "p1": [
+    45.25,
+    45.25,
+    94
+   ],
+   "piezas": {
+    "Cuerpo": 5.99
+   }
+  },
+  "D2 cuerpo-placa (-45,+45)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -45.25,
+    45.25,
+    70
+   ],
+   "p1": [
+    -45.25,
+    45.25,
+    94
+   ],
+   "piezas": {
+    "Cuerpo": 5.99
+   }
+  },
+  "D3 cuerpo-placa (+45,-45)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    45.25,
+    -45.25,
+    70
+   ],
+   "p1": [
+    45.25,
+    -45.25,
+    94
+   ],
+   "piezas": {
+    "Cuerpo": 5.99
+   }
+  },
+  "D4 cuerpo-placa (-45,-45)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -45.25,
+    -45.25,
+    70
+   ],
+   "p1": [
+    -45.25,
+    -45.25,
+    94
+   ],
+   "piezas": {
+    "Cuerpo": 5.99
+   }
+  },
+  "E1 panel (+15)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    15,
+    67,
+    40
+   ],
+   "p1": [
+    15,
+    67,
+    56
+   ],
+   "piezas": {
+    "Panel": 0.68
+   }
+  },
+  "E2 panel (-15)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -15,
+    67,
+    40
+   ],
+   "p1": [
+    -15,
+    67,
+    56
+   ],
+   "piezas": {
+    "Panel": 0.72
+   }
+  },
+  "F1 soporte (+15)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    15,
+    -60,
+    40
+   ],
+   "p1": [
+    15,
+    -60,
+    56
+   ],
+   "piezas": {}
+  },
+  "F2 soporte (-15)": {
+   "diametro_prueba": 3.0,
+   "p0": [
+    -15,
+    -60,
+    40
+   ],
+   "p1": [
+    -15,
+    -60,
+    56
+   ],
+   "piezas": {}
+  },
+  "G1 sensor (+21,z54.8)": {
+   "diametro_prueba": 1.6,
+   "p0": [
+    21.05,
+    -80,
+    54.8
+   ],
+   "p1": [
+    21.05,
+    -68,
+    54.8
+   ],
+   "piezas": {}
+  },
+  "G2 sensor (-21,z54.8)": {
+   "diametro_prueba": 1.6,
+   "p0": [
+    -21.05,
+    -80,
+    54.8
+   ],
+   "p1": [
+    -21.05,
+    -68,
+    54.8
+   ],
+   "piezas": {}
+  },
+  "G3 sensor (+21,z72.3)": {
+   "diametro_prueba": 1.6,
+   "p0": [
+    21.05,
+    -80,
+    72.3
+   ],
+   "p1": [
+    21.05,
+    -68,
+    72.3
+   ],
+   "piezas": {}
+  },
+  "G4 sensor (-21,z72.3)": {
+   "diametro_prueba": 1.6,
+   "p0": [
+    -21.05,
+    -80,
+    72.3
+   ],
+   "p1": [
+    -21.05,
+    -68,
+    72.3
+   ],
+   "piezas": {}
+  }
+ },
+ "problemas_priorizados": [
+  {
+   "p": 1,
+   "pieza": "cuerpo",
+   "sev": "CRITICO",
+   "medida": "3 torres Ø11 x 6 mm macizas (Ø2,80 solo como cara plana de profundidad 0 en z=132)",
+   "falla": "Los 3 M3x10 de la cabeza no tienen rosca: la cabeza queda solo apoyada.",
+   "correccion": "Taladrar Ø2,50 x 5,5 mm en el eje de cada torre (autotroscante M3) o Ø3,30 pasante + tuerca. Centros (0;29,7), (+-25,98;-15)."
+  },
+  {
+   "p": 2,
+   "pieza": "cabeza_delantera/as",
+   "sev": "CRITICO",
+   "medida": "2 pines Ø4,00 x 4,00 coaxiales con 2 de los Ø3,40 y con los M3",
+   "falla": "0,30 mm/lado de interferencia (27,7 mm3) y el tornillo no puede pasar por el pin.",
+   "correccion": "Mover los pines a una posicion propia (p.ej. r=60, a 0/180 grados) y dejarlos Ø3,80 en alojamiento Ø4,20; o eliminarlos y confiar en los 4 M3."
+  },
+  {
+   "p": 3,
+   "pieza": "cabeza_delantera",
+   "sev": "CRITICO",
+   "medida": "4 taladros M3 de union Ø2,80 ciegos 5,1 mm; tornillo M3x12 declarado",
+   "falla": "Ø2,80 deja 0,10 mm de agarre (rosca insuficiente) y el M3x12 llega 1,8-2,3 mm mas alla del fondo (revienta la union).",
+   "correccion": "Ø2,50 x 6,0 para autotroscante + M3x8; o Ø3,30 pasante + tuerca M3 (5,6x5,6x2,6)."
+  },
+  {
+   "p": 4,
+   "pieza": "cara_pantalla / cabeza_delantera",
+   "sev": "ALTO",
+   "medida": "cara Ø121,55 en alojamiento Ø121,0-121,6",
+   "falla": "0,31 mm de interferencia radial en el labio; la cara sobresale 0,50 mm (5,00 vs 4,50).",
+   "correccion": "Cara Ø121,20 (o alojamiento Ø122,0) y profundidad del alojamiento 5,20 mm para que quede a ras."
+  },
+  {
+   "p": 5,
+   "pieza": "panel_trasero",
+   "sev": "ALTO",
+   "medida": "calado KCD1 19,50 x 13,50",
+   "falla": "El bisel real mide 18,71 x 15,20: 0,79 mm mas ancho que el bisel (el interruptor se cuela) y el cuerpo no entra en 13,50.",
+   "correccion": "Calado 18,00 x 13,20 (cuerpo ~17,8x13,0 + 0,2) y comprobar contra el interruptor comprado."
+  },
+  {
+   "p": 6,
+   "pieza": "panel_trasero",
+   "sev": "ALTO",
+   "medida": "jack Ø8,00 taladrado paralelo a Y sobre pared curva R73",
+   "falla": "Entra a 14,3 grados (agujero eliptico 8x8,3, 5,2 mm de recorrido); la tuerca del jack no asienta y la pared es de 3 mm.",
+   "correccion": "Taladrar radial (normal a la superficie) y Ø8,30; añadir un refuerzo interior de 3 mm alrededor del agujero."
+  },
+  {
+   "p": 7,
+   "pieza": "oreja",
+   "sev": "MEDIO",
+   "medida": "disco Ø36 plano contra esfera Ø150; vastago Ø9 x 5,0 (declarado 7)",
+   "falla": "Luz de 1,8 mm en el borde del disco (contacto solo Ø7 central) y 40 mm3 de mordida en el centro; el vastago no llega a 7 mm.",
+   "correccion": "Cara interior esferica R75 (o chaffan 45 grados desde Ø20) y vastago a Ø9 x 7,0."
+  },
+  {
+   "p": 8,
+   "pieza": "cabeza_delantera/as",
+   "sev": "MEDIO",
+   "medida": "avellanado de los 4 M3: 1,2 mm",
+   "falla": "La cabeza de M3 mide 1,65 mm: sobresale 0,45 mm y no asienta.",
+   "correccion": "Avellanado 2,0 mm (Ø6,4) en la mitad trasera."
+  },
+  {
+   "p": 9,
+   "pieza": "falda_inferior",
+   "sev": "MEDIO",
+   "medida": "altura 29,95 vs hueco 30,00; interior Ø140,0 vs placa Ø140,0",
+   "falla": "0,05 mm totales de altura y 0,00 de holgura radial: hay que forzar los 4 esquineros (riesgo de grieta en 2,5 mm de pared).",
+   "correccion": "Altura 29,70 e interior Ø140,6; chaffan de entrada 0,5x45 grados."
+  },
+  {
+   "p": 10,
+   "pieza": "cabeza_trasera",
+   "sev": "MEDIO",
+   "medida": "voladizo interior de cupula 9.760 mm2 (Ø102)",
+   "falla": "La guia dice 'sin soportes', pero la cara interior de la cupula supera 45 grados en Ø102: pandeo y pellejos.",
+   "correccion": "Imprimir con soportes de arbol en el interior, o añadir 4-6 costillas radiales de 1,2 mm hasta la cupula."
+  },
+  {
+   "p": 11,
+   "pieza": "cuerpo",
+   "sev": "MEDIO",
+   "medida": "techo de la placa superior: anillo r36..66,5 (30,5 mm) sin apoyo",
+   "falla": "Puente anular de 30,5 mm (limite fiable 10-15): pandeo de 0,5-1,5 mm que se ve en la union con la cabeza.",
+   "correccion": "Chaffan 45 grados de 4 mm en la cara inferior del anillo (junto a la boca Ø72) y/o 3-4 costillas; o soportes."
+  },
+  {
+   "p": 12,
+   "pieza": "cabeza_delantera",
+   "sev": "MEDIO",
+   "medida": "voladizo del bisel/rebaje interior 4.033 mm2 (z 39,5..44,5)",
+   "falla": "El estante interior (r56..60) mira hacia abajo con cono de 16,7 grados: necesita soporte (la guia ya lo dice).",
+   "correccion": "Mantener soportes bajo el anillo interior; valorar chaffan 45 grados en el borde del estante."
+  },
+  {
+   "p": 13,
+   "pieza": "cuerpo",
+   "sev": "BAJO",
+   "medida": "escudo Ø14,00 en Ø14,00",
+   "falla": "0,00 de holgura: no entra sin lijar.",
+   "correccion": "Ø14,20 (+0,10/lado) o chaffan de 0,5 en el canto del escudo."
+  },
+  {
+   "p": 14,
+   "pieza": "panel_trasero",
+   "sev": "BAJO",
+   "medida": "portafusible Ø12,00",
+   "falla": "0,2-0,5 mm corto para una rosca M12x0,75.",
+   "correccion": "Ø12,30."
+  },
+  {
+   "p": 15,
+   "pieza": "soporte_sensor",
+   "sev": "BAJO",
+   "medida": "hueco del conector 16,0 x 5,0 (declarado 16x8); taladros Ø2,00",
+   "falla": "El hueco es 3 mm mas bajo de lo declarado (aunque abierto arriba) y los Ø2,00 quedan flojos para M1,6.",
+   "correccion": "Hueco 16 x 8 (z 67..75); taladros Ø1,80."
+  },
+  {
+   "p": 16,
+   "pieza": "falda_inferior (archivos)",
+   "sev": "ALTO",
+   "medida": "falda_inferior.stl: 3 cuerpos (dos esquineros fusionados); falda_inferior.step: 8 piezas (duplicados)",
+   "falla": "El STL imprime 2 esquineros pegados por una arista (hay que cortarlos) y el STEP contiene 7 objetos con el juego completo duplicado.",
+   "correccion": "Separar en el layout 3-5 mm y limpiar el STEP dejando 4 solidos."
+  },
+  {
+   "p": 17,
+   "pieza": "cabeza_trasera (montaje)",
+   "sev": "MEDIO",
+   "medida": "Oreja_i colocada al reves en Piezas_imprimibles.FCStd",
+   "falla": "El disco queda dentro de la cabeza: 2.416 mm3 de interferencia con la mitad trasera.",
+   "correccion": "Girar 180 grados la oreja izquierda en el montaje (el STL de la pieza es correcto)."
+  }
+ ],
+ "totales": {
+  "masa_juego_con_cuerpo_53mm_g": 352.6,
+  "masa_juego_con_cuerpo_alto_g": 385.3,
+  "masa_cabeza_g": 175.2,
+  "masa_cuerpo_53mm_g": 109.4,
+  "masa_cuerpo_alto_g": 142.1,
+  "nota": "La guia estima 250-350 g; el modelo da 353 g con cuerpo de 53 mm y 385 g con cuerpo_alto (3 paredes, 15%)."
+ }
+}

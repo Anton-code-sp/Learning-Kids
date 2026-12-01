@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 877" width="1240" height="877" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="877" fill="#ffffff"/>
+  <text x="60" y="66" font-size="34" font-weight="700" fill="#14313f">LOS SENSORES — los ojos y el escudo</text>
+  <text x="60" y="98" font-size="16" fill="#5b6b78">Hoja 6 de 9 · el sensor de distancia mide, y el escudo del pecho avisa con luz</text>
+  <line x1="60" y1="116" x2="1180" y2="116" stroke="#d9e2e8" stroke-width="2"/>
+
+  <!-- ============ SENSOR ============ -->
+  <text x="60" y="158" font-size="18" font-weight="700" fill="#14313f">El sensor de distancia</text>
+
+  <rect x="60" y="180" width="250" height="200" rx="16" fill="#f1f8f3" stroke="#2f8a4c" stroke-width="2.5"/>
+  <text x="185" y="222" font-size="18" font-weight="700" fill="#14313f" text-anchor="middle">HC-SR04</text>
+  <text x="185" y="246" font-size="13" fill="#4a7a5b" text-anchor="middle">manda un sonido y espera</text>
+  <text x="185" y="270" font-size="13" fill="#4a7a5b" text-anchor="middle">a que vuelva el eco</text>
+  <circle cx="310" cy="300" r="9" fill="#ffffff" stroke="#2f9e6f" stroke-width="3"/>
+  <text x="292" y="305" font-size="13" font-weight="600" fill="#14313f" text-anchor="end">TRIG</text>
+  <circle cx="310" cy="350" r="9" fill="#ffffff" stroke="#2f9e6f" stroke-width="3"/>
+  <text x="292" y="355" font-size="13" font-weight="600" fill="#14313f" text-anchor="end">ECHO</text>
+  <circle cx="185" cy="380" r="9" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+  <text x="185" y="404" font-size="12" font-weight="700" fill="#a52f2f" text-anchor="middle">5 V</text>
+  <circle cx="120" cy="380" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="120" y="404" font-size="12" font-weight="700" fill="#333333" text-anchor="middle">masa</text>
+
+  <!-- TRIG -->
+  <line x1="318" y1="300" x2="430" y2="300" stroke="#2f9e6f" stroke-width="4" stroke-linecap="round"/>
+  <text x="436" y="305" font-size="13" font-weight="700" fill="#2c5f9e">GPIO 1</text>
+
+  <!-- DIVISOR -->
+  <rect x="430" y="330" width="110" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="485" y="358" font-size="13" font-weight="700" fill="#14313f" text-anchor="middle">1 kΩ</text>
+  <rect x="430" y="410" width="110" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="485" y="438" font-size="13" font-weight="700" fill="#14313f" text-anchor="middle">2 kΩ</text>
+  <line x1="318" y1="350" x2="426" y2="350" stroke="#2f9e6f" stroke-width="4"/>
+  <line x1="544" y1="350" x2="600" y2="350" stroke="#2f9e6f" stroke-width="4"/>
+  <circle cx="560" cy="350" r="6" fill="#2f9e6f"/>
+  <line x1="560" y1="350" x2="560" y2="410" stroke="#2f9e6f" stroke-width="4"/>
+  <line x1="544" y1="432" x2="560" y2="432" stroke="#2f9e6f" stroke-width="4"/>
+  <line x1="430" y1="432" x2="400" y2="432" stroke="#4a4a4a" stroke-width="4"/>
+  <text x="392" y="437" font-size="12" font-weight="700" fill="#333333" text-anchor="end">masa</text>
+  <text x="606" y="345" font-size="13" font-weight="700" fill="#2c5f9e">GPIO 39</text>
+  <text x="606" y="363" font-size="11" fill="#5b6b78">señal ya bajada</text>
+  <text x="485" y="500" font-size="12" fill="#5b6b78" text-anchor="middle">el sensor devuelve 5 V;</text>
+  <text x="485" y="518" font-size="12" fill="#5b6b78" text-anchor="middle">estas dos lo bajan a 3,3 V</text>
+
+  <!-- ============ ESCUDO ============ -->
+  <text x="700" y="158" font-size="18" font-weight="700" fill="#14313f">El escudo del pecho</text>
+
+  <rect x="700" y="180" width="480" height="330" rx="16" fill="#fbfcfd" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="940" y="212" font-size="13" fill="#5b6b78" text-anchor="middle">un LED RGB con tres dados dentro: rojo, verde y azul</text>
+
+  <!-- 5V -->
+  <text x="736" y="262" font-size="13" font-weight="700" fill="#a52f2f">5 V</text>
+  <line x1="760" y1="258" x2="800" y2="258" stroke="#d64545" stroke-width="4"/>
+  <rect x="800" y="236" width="120" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="860" y="264" font-size="13" font-weight="700" fill="#14313f" text-anchor="middle">LED RGB</text>
+  <line x1="920" y1="258" x2="950" y2="258" stroke="#c0392b" stroke-width="4"/>
+
+  <!-- fila roja -->
+  <rect x="950" y="236" width="80" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="990" y="264" font-size="12" font-weight="700" fill="#14313f" text-anchor="middle">150 Ω</text>
+  <line x1="1030" y1="258" x2="1060" y2="258" stroke="#c0392b" stroke-width="4"/>
+  <text x="1070" y="263" font-size="12" font-weight="700" fill="#33424e">S8050</text>
+  <line x1="1120" y1="258" x2="1150" y2="258" stroke="#4a4a4a" stroke-width="4"/>
+  <text x="1156" y="263" font-size="11" fill="#5b6b78">masa</text>
+
+  <!-- fila verde -->
+  <line x1="760" y1="258" x2="760" y2="320" stroke="#d64545" stroke-width="4"/>
+  <line x1="760" y1="320" x2="800" y2="320" stroke="#d64545" stroke-width="4"/>
+  <rect x="800" y="298" width="120" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="860" y="326" font-size="12" font-weight="700" fill="#14313f" text-anchor="middle">verde</text>
+  <line x1="920" y1="320" x2="950" y2="320" stroke="#c0392b" stroke-width="4"/>
+  <rect x="950" y="298" width="80" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="990" y="326" font-size="12" font-weight="700" fill="#14313f" text-anchor="middle">150 Ω</text>
+  <line x1="1030" y1="320" x2="1060" y2="320" stroke="#c0392b" stroke-width="4"/>
+  <text x="1070" y="325" font-size="12" font-weight="700" fill="#33424e">S8050</text>
+  <line x1="1120" y1="320" x2="1150" y2="320" stroke="#4a4a4a" stroke-width="4"/>
+  <text x="1156" y="325" font-size="11" fill="#5b6b78">masa</text>
+
+  <!-- fila azul -->
+  <line x1="760" y1="320" x2="760" y2="382" stroke="#d64545" stroke-width="4"/>
+  <line x1="760" y1="382" x2="800" y2="382" stroke="#d64545" stroke-width="4"/>
+  <rect x="800" y="360" width="120" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="860" y="388" font-size="12" font-weight="700" fill="#14313f" text-anchor="middle">azul</text>
+  <line x1="920" y1="382" x2="950" y2="382" stroke="#c0392b" stroke-width="4"/>
+  <rect x="950" y="360" width="80" height="44" rx="8" fill="#ffffff" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="990" y="388" font-size="12" font-weight="700" fill="#14313f" text-anchor="middle">150 Ω</text>
+  <line x1="1030" y1="382" x2="1060" y2="382" stroke="#c0392b" stroke-width="4"/>
+  <text x="1070" y="387" font-size="12" font-weight="700" fill="#33424e">S8050</text>
+  <line x1="1120" y1="382" x2="1150" y2="382" stroke="#4a4a4a" stroke-width="4"/>
+  <text x="1156" y="387" font-size="11" fill="#5b6b78">masa</text>
+
+  <text x="940" y="452" font-size="12" fill="#5b6b78" text-anchor="middle">cada transistor recibe la orden en su base</text>
+  <text x="940" y="474" font-size="12" font-weight="700" fill="#33424e" text-anchor="middle">GPIO 47 · GPIO 21 · GPIO 2</text>
+
+  <!-- BOTON -->
+  <rect x="700" y="530" width="480" height="110" rx="14" fill="#f8fafb" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="722" y="562" font-size="15" font-weight="700" fill="#14313f">El botón de respaldo</text>
+  <text x="722" y="588" font-size="13" fill="#33424e">Va entre <tspan font-weight="700">GPIO 3</tspan> y masa. Si el mando falla en la</text>
+  <text x="722" y="610" font-size="13" fill="#33424e">demostración, este botón hace la misma función.</text>
+
+  <!-- AVISO -->
+  <rect x="60" y="560" width="600" height="80" rx="14" fill="#fff8ec" stroke="#e0b878" stroke-width="2"/>
+  <text x="82" y="592" font-size="15" font-weight="700" fill="#8a5a1b">Por qué el escudo lleva transistores</text>
+  <text x="82" y="618" font-size="13" fill="#5f4520">El azul y el verde casi no encienden con 3,3 V: los transistores les dan los 5 V.</text>
+
+  <!-- LEYENDA -->
+  <rect x="60" y="680" width="1120" height="150" rx="14" fill="#fbfcfd" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="82" y="712" font-size="16" font-weight="700" fill="#14313f">Cómo leer esta hoja</text>
+  <line x1="82" y1="742" x2="130" y2="742" stroke="#2f9e6f" stroke-width="4"/>
+  <text x="144" y="747" font-size="13" fill="#33424e">Verde: la señal del sensor de distancia.</text>
+  <line x1="82" y1="774" x2="130" y2="774" stroke="#c0392b" stroke-width="4"/>
+  <text x="144" y="779" font-size="13" fill="#33424e">Rojo: los 5 V que alimentan el escudo.</text>
+  <line x1="82" y1="806" x2="130" y2="806" stroke="#4a4a4a" stroke-width="4"/>
+  <text x="144" y="811" font-size="13" fill="#33424e">Gris: masa, el camino de vuelta de la corriente.</text>
+  <text x="640" y="747" font-size="13" fill="#33424e">Un cuadrado con un valor (150 Ω) es una resistencia:</text>
+  <text x="640" y="769" font-size="13" fill="#33424e">no importa cómo se ve, importa que frene la corriente.</text>
+  <text x="640" y="801" font-size="13" fill="#33424e">S8050 es un interruptor que la placa abre y cierra.</text>
+</svg>

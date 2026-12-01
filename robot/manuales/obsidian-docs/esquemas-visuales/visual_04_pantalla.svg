@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 877" width="1240" height="877" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="877" fill="#ffffff"/>
+  <text x="60" y="66" font-size="34" font-weight="700" fill="#14313f">LA PANTALLA — los nueve pines del TFT</text>
+  <text x="60" y="98" font-size="16" fill="#5b6b78">Hoja 4 de 9 · cinco cables de datos suben a la placa, tres son de alimentación y uno no se usa</text>
+  <line x1="60" y1="116" x2="1180" y2="116" stroke="#d9e2e8" stroke-width="2"/>
+
+  <!-- ============ PANEL IZQUIERDO ============ -->
+  <rect x="60" y="160" width="580" height="480" rx="16" fill="#fbfcfd" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="84" y="196" font-size="17" font-weight="700" fill="#14313f">A dónde va cada uno de los nueve pines</text>
+
+  <g font-size="14">
+    <text x="84" y="240" font-weight="700" fill="#14313f">1 · VCC</text>
+    <text x="270" y="240" fill="#33424e">3,3 V</text>
+    <line x1="400" y1="236" x2="470" y2="236" stroke="#e08b2a" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="286" font-weight="700" fill="#14313f">2 · GND</text>
+    <text x="270" y="286" fill="#33424e">masa</text>
+    <line x1="400" y1="282" x2="470" y2="282" stroke="#4a4a4a" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="332" font-weight="700" fill="#14313f">3 · CS</text>
+    <text x="270" y="332" fill="#33424e">GPIO 17</text>
+    <line x1="400" y1="328" x2="470" y2="328" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="378" font-weight="700" fill="#14313f">4 · RESET</text>
+    <text x="270" y="378" fill="#33424e">GPIO 8</text>
+    <line x1="400" y1="374" x2="470" y2="374" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="424" font-weight="700" fill="#14313f">5 · DC</text>
+    <text x="270" y="424" fill="#33424e">GPIO 18</text>
+    <line x1="400" y1="420" x2="470" y2="420" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="470" font-weight="700" fill="#14313f">6 · SDI</text>
+    <text x="270" y="470" fill="#33424e">GPIO 16</text>
+    <line x1="400" y1="466" x2="470" y2="466" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="516" font-weight="700" fill="#14313f">7 · SCK</text>
+    <text x="270" y="516" fill="#33424e">GPIO 15</text>
+    <line x1="400" y1="512" x2="470" y2="512" stroke="#8a6d3b" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="562" font-weight="700" fill="#14313f">8 · LED</text>
+    <text x="270" y="562" fill="#33424e">3,3 V</text>
+    <line x1="400" y1="558" x2="470" y2="558" stroke="#e08b2a" stroke-width="4" stroke-linecap="round"/>
+
+    <text x="84" y="608" font-weight="700" fill="#14313f">9 · SDO</text>
+    <text x="270" y="608" fill="#33424e">no se usa</text>
+    <line x1="400" y1="604" x2="470" y2="604" stroke="#b9c4cc" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/>
+  </g>
+
+  <text x="496" y="241" font-size="12" fill="#5b6b78">alimenta</text>
+  <text x="496" y="287" font-size="12" fill="#5b6b78">masa</text>
+  <text x="496" y="333" font-size="12" fill="#5b6b78">«es para mí»</text>
+  <text x="496" y="379" font-size="12" fill="#5b6b78">reinicia</text>
+  <text x="496" y="425" font-size="12" fill="#5b6b78">«esto es un dato»</text>
+  <text x="496" y="471" font-size="12" fill="#5b6b78">los datos</text>
+  <text x="496" y="517" font-size="12" fill="#5b6b78">el reloj</text>
+  <text x="496" y="563" font-size="12" fill="#5b6b78">luz de fondo</text>
+  <text x="496" y="609" font-size="12" fill="#5b6b78">libre</text>
+
+  <!-- ============ AVISO ============ -->
+  <rect x="60" y="670" width="580" height="170" rx="14" fill="#fff8ec" stroke="#e0b878" stroke-width="2"/>
+  <text x="84" y="704" font-size="16" font-weight="700" fill="#8a5a1b">Antes de conectar</text>
+  <text x="84" y="732" font-size="13" fill="#5f4520">Los nueve pines vienen sin soldar: hay que ponerles el conector.</text>
+  <text x="84" y="756" font-size="13" fill="#5f4520">Revisa el orden impreso en la placa. Si la pantalla sale en blanco,</text>
+  <text x="84" y="780" font-size="13" fill="#5f4520">casi siempre es que CS, DC o RESET están cruzados.</text>
+  <text x="84" y="808" font-size="13" fill="#5f4520">Los cinco de en medio son los que suben a la placa.</text>
+
+  <!-- ============ PANTALLA ============ -->
+  <rect x="700" y="180" width="400" height="600" rx="18" fill="#fdf8ee" stroke="#a8813f" stroke-width="2.5"/>
+  <text x="900" y="228" font-size="22" font-weight="700" fill="#14313f" text-anchor="middle">PANTALLA</text>
+  <text x="900" y="252" font-size="14" fill="#7a6238" text-anchor="middle">ST7796S · 3,5 pulgadas</text>
+
+  <rect x="810" y="280" width="200" height="130" rx="6" fill="#e9e2d4" stroke="#c0ac86" stroke-width="2"/>
+  <text x="910" y="350" font-size="13" fill="#8a7a5e" text-anchor="middle">la cara del robot</text>
+
+  <g font-size="14" font-weight="600" fill="#14313f">
+    <circle cx="700" cy="440" r="9" fill="#ffffff" stroke="#e08b2a" stroke-width="3"/><text x="722" y="445">VCC</text>
+    <circle cx="700" cy="480" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/><text x="722" y="485">GND</text>
+    <circle cx="700" cy="520" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/><text x="722" y="525">CS</text>
+    <circle cx="700" cy="560" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/><text x="722" y="565">RESET</text>
+    <circle cx="700" cy="600" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/><text x="722" y="605">DC</text>
+    <circle cx="700" cy="640" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/><text x="722" y="645">SDI</text>
+    <circle cx="700" cy="680" r="9" fill="#ffffff" stroke="#8a6d3b" stroke-width="3"/><text x="722" y="685">SCK</text>
+    <circle cx="700" cy="720" r="9" fill="#ffffff" stroke="#e08b2a" stroke-width="3"/><text x="722" y="725">LED</text>
+    <circle cx="700" cy="760" r="9" fill="#ffffff" stroke="#b9c4cc" stroke-width="3"/><text x="722" y="765">SDO</text>
+  </g>
+  <text x="790" y="445" font-size="12" fill="#5b6b78">1</text>
+  <text x="790" y="485" font-size="12" fill="#5b6b78">2</text>
+  <text x="790" y="525" font-size="12" fill="#5b6b78">3</text>
+  <text x="790" y="565" font-size="12" fill="#5b6b78">4</text>
+  <text x="790" y="605" font-size="12" fill="#5b6b78">5</text>
+  <text x="790" y="645" font-size="12" fill="#5b6b78">6</text>
+  <text x="790" y="685" font-size="12" fill="#5b6b78">7</text>
+  <text x="790" y="725" font-size="12" fill="#5b6b78">8</text>
+  <text x="790" y="765" font-size="12" fill="#5b6b78">9</text>
+</svg>

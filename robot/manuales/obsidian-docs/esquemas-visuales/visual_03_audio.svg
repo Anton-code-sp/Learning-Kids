@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 877" width="1240" height="877" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="0" y="0" width="1240" height="877" fill="#ffffff"/>
+
+  <!-- ================= CABECERA ================= -->
+  <text x="60" y="66" font-size="34" font-weight="700" fill="#14313f">AUDIO — de la voz al altavoz</text>
+  <text x="60" y="98" font-size="16" fill="#5b6b78">Hoja 3 de 9 · el micrófono escucha, el amplificador suena y el altavoz habla</text>
+  <line x1="60" y1="116" x2="1180" y2="116" stroke="#d9e2e8" stroke-width="2"/>
+
+  <!-- ================= PLACA ================= -->
+  <rect x="330" y="140" width="560" height="80" rx="14" fill="#e8f0fb" stroke="#2f6fb0" stroke-width="2.5"/>
+  <text x="610" y="176" font-size="21" font-weight="700" fill="#14313f" text-anchor="middle">PLACA ESP32-S3</text>
+  <text x="610" y="197" font-size="13" fill="#4a6474" text-anchor="middle">los cables de señal suben hasta aquí</text>
+  <text x="380" y="213" font-size="12" fill="#4a6474" text-anchor="middle" font-weight="600">GPIO 6</text>
+  <text x="460" y="213" font-size="12" fill="#4a6474" text-anchor="middle" font-weight="600">GPIO 4</text>
+  <text x="540" y="213" font-size="12" fill="#4a6474" text-anchor="middle" font-weight="600">GPIO 5</text>
+  <text x="620" y="213" font-size="12" fill="#4a6474" text-anchor="middle" font-weight="600">GPIO 7</text>
+
+  <!-- ================= MICROFONO ================= -->
+  <rect x="60" y="300" width="250" height="230" rx="16" fill="#f2f7fd" stroke="#2f6fb0" stroke-width="2.5"/>
+  <text x="185" y="378" font-size="20" font-weight="700" fill="#14313f" text-anchor="middle">MICRÓFONO</text>
+  <text x="185" y="400" font-size="13" fill="#5b6b78" text-anchor="middle">INMP441 · escucha al alumno</text>
+
+  <circle cx="90" cy="300" r="8" fill="#ffffff" stroke="#2f9e6f" stroke-width="3"/>
+  <text x="90" y="286" font-size="12" fill="#5b6b78" text-anchor="middle">4</text>
+  <text x="90" y="326" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">SD</text>
+
+  <circle cx="175" cy="300" r="8" fill="#ffffff" stroke="#7b5ea7" stroke-width="3"/>
+  <text x="175" y="286" font-size="12" fill="#5b6b78" text-anchor="middle">3</text>
+  <text x="175" y="326" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">SCK</text>
+
+  <circle cx="240" cy="300" r="8" fill="#ffffff" stroke="#7b5ea7" stroke-width="3"/>
+  <text x="240" y="286" font-size="12" fill="#5b6b78" text-anchor="middle">2</text>
+  <text x="240" y="326" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">WS</text>
+
+  <circle cx="310" cy="440" r="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="326" y="444" font-size="12" fill="#5b6b78">1</text>
+  <text x="298" y="444" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">L/R</text>
+
+  <circle cx="110" cy="530" r="8" fill="#ffffff" stroke="#e08b2a" stroke-width="3"/>
+  <text x="110" y="548" font-size="12" fill="#5b6b78" text-anchor="middle">5</text>
+  <text x="110" y="512" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">VDD</text>
+
+  <circle cx="185" cy="530" r="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="185" y="548" font-size="12" fill="#5b6b78" text-anchor="middle">6</text>
+  <text x="185" y="512" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">GND</text>
+
+  <line x1="110" y1="538" x2="110" y2="576" stroke="#e08b2a" stroke-width="3"/>
+  <text x="110" y="596" font-size="14" font-weight="700" fill="#b06a15" text-anchor="middle">3,3 V</text>
+  <line x1="185" y1="538" x2="185" y2="576" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="185" y="596" font-size="14" font-weight="700" fill="#333333" text-anchor="middle">masa</text>
+  <line x1="318" y1="440" x2="372" y2="440" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="372" y="445" font-size="14" font-weight="700" fill="#333333">masa</text>
+
+  <!-- ================= AMPLIFICADOR ================= -->
+  <rect x="470" y="300" width="300" height="230" rx="16" fill="#fdf6ec" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="620" y="378" font-size="20" font-weight="700" fill="#14313f" text-anchor="middle">AMPLIFICADOR</text>
+  <text x="620" y="400" font-size="13" fill="#5b6b78" text-anchor="middle">MAX98357A · da fuerza al sonido</text>
+
+  <circle cx="530" cy="300" r="8" fill="#ffffff" stroke="#7b5ea7" stroke-width="3"/>
+  <text x="530" y="286" font-size="12" fill="#5b6b78" text-anchor="middle">6</text>
+  <text x="530" y="326" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">BCLK</text>
+
+  <circle cx="610" cy="300" r="8" fill="#ffffff" stroke="#7b5ea7" stroke-width="3"/>
+  <text x="610" y="286" font-size="12" fill="#5b6b78" text-anchor="middle">7</text>
+  <text x="610" y="326" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">LRC</text>
+
+  <circle cx="690" cy="300" r="8" fill="#ffffff" stroke="#3f7fd4" stroke-width="3"/>
+  <text x="690" y="286" font-size="12" fill="#5b6b78" text-anchor="middle">5</text>
+  <text x="690" y="326" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">DIN</text>
+
+  <circle cx="770" cy="420" r="8" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="782" y="424" font-size="12" fill="#5b6b78">8</text>
+  <text x="758" y="424" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">SPK+</text>
+
+  <circle cx="770" cy="460" r="8" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="782" y="464" font-size="12" fill="#5b6b78">9</text>
+  <text x="758" y="464" font-size="14" font-weight="600" fill="#14313f" text-anchor="end">SPK−</text>
+
+  <circle cx="540" cy="530" r="8" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+  <text x="540" y="548" font-size="12" fill="#5b6b78" text-anchor="middle">1</text>
+  <text x="540" y="512" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">Vin</text>
+
+  <circle cx="620" cy="530" r="8" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="620" y="548" font-size="12" fill="#5b6b78" text-anchor="middle">2</text>
+  <text x="620" y="512" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">GND</text>
+
+  <circle cx="700" cy="530" r="8" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+  <text x="700" y="548" font-size="12" fill="#5b6b78" text-anchor="middle">3</text>
+  <text x="700" y="512" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">SD</text>
+
+  <circle cx="750" cy="530" r="8" fill="#ffffff" stroke="#b9c4cc" stroke-width="3"/>
+  <text x="750" y="548" font-size="12" fill="#5b6b78" text-anchor="middle">4</text>
+  <text x="750" y="512" font-size="14" font-weight="600" fill="#14313f" text-anchor="middle">GAIN</text>
+
+  <line x1="540" y1="538" x2="540" y2="576" stroke="#d64545" stroke-width="3"/>
+  <text x="540" y="596" font-size="14" font-weight="700" fill="#a52f2f" text-anchor="middle">5 V</text>
+  <line x1="620" y1="538" x2="620" y2="576" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="620" y="596" font-size="14" font-weight="700" fill="#333333" text-anchor="middle">masa</text>
+  <line x1="700" y1="538" x2="700" y2="576" stroke="#d64545" stroke-width="3"/>
+  <text x="700" y="596" font-size="14" font-weight="700" fill="#a52f2f" text-anchor="middle">5 V</text>
+  <line x1="750" y1="538" x2="750" y2="562" stroke="#b9c4cc" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="750" y="580" font-size="12" fill="#8394a1" text-anchor="middle">sin usar</text>
+
+  <!-- ================= ALTAVOZ ================= -->
+  <rect x="880" y="380" width="230" height="120" rx="16" fill="#f1f8f3" stroke="#4a9d5f" stroke-width="2.5"/>
+  <text x="995" y="414" font-size="20" font-weight="700" fill="#14313f" text-anchor="middle">ALTAVOZ</text>
+  <text x="995" y="434" font-size="13" fill="#5b6b78" text-anchor="middle">8 Ω · 1,5 W</text>
+
+  <circle cx="880" cy="420" r="8" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="868" y="424" font-size="12" fill="#5b6b78" text-anchor="end">1</text>
+  <text x="892" y="424" font-size="14" font-weight="600" fill="#14313f">+</text>
+
+  <circle cx="880" cy="460" r="8" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <text x="868" y="464" font-size="12" fill="#5b6b78" text-anchor="end">2</text>
+  <text x="892" y="464" font-size="14" font-weight="600" fill="#14313f">−</text>
+
+  <!-- ================= CONDENSADOR ================= -->
+  <rect x="890" y="560" width="180" height="70" rx="12" fill="#f7f9fa" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="980" y="590" font-size="15" font-weight="700" fill="#14313f" text-anchor="middle">100 nF</text>
+  <text x="980" y="610" font-size="12" fill="#5b6b78" text-anchor="middle">filtro, va entre 5 V y masa</text>
+  <line x1="890" y1="595" x2="860" y2="595" stroke="#d64545" stroke-width="3"/>
+  <circle cx="860" cy="595" r="6" fill="#d64545"/>
+  <text x="852" y="590" font-size="13" font-weight="700" fill="#a52f2f" text-anchor="end">5 V</text>
+  <line x1="1070" y1="595" x2="1100" y2="595" stroke="#4a4a4a" stroke-width="3"/>
+  <circle cx="1100" cy="595" r="6" fill="#4a4a4a"/>
+  <text x="1108" y="590" font-size="13" font-weight="700" fill="#333333">masa</text>
+
+  <!-- ================= CABLES DE SEÑAL ================= -->
+  <!-- MIC_SD -->
+  <polyline points="90,300 90,235 380,235 380,220" fill="none" stroke="#2f9e6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="228" font-size="13" font-weight="700" fill="#1f7a55">MIC_SD</text>
+
+  <!-- BCLK -->
+  <polyline points="175,300 175,265 530,265 530,220" fill="none" stroke="#7b5ea7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="460,220 460,265" fill="none" stroke="#7b5ea7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="460" cy="265" r="6" fill="#7b5ea7"/>
+  <text x="345" y="258" font-size="13" font-weight="700" fill="#5e4385">BCLK</text>
+
+  <!-- LRC -->
+  <polyline points="240,300 240,282 610,282 610,220" fill="none" stroke="#7b5ea7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="540,220 540,282" fill="none" stroke="#7b5ea7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="540" cy="282" r="6" fill="#7b5ea7"/>
+  <text x="630" y="276" font-size="13" font-weight="700" fill="#5e4385">LRC</text>
+
+  <!-- AMP_DIN -->
+  <polyline points="690,300 690,235 620,235 620,220" fill="none" stroke="#3f7fd4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="700" y="228" font-size="13" font-weight="700" fill="#2c5f9e">AMP_DIN</text>
+
+  <!-- ALTAVOZ -->
+  <line x1="778" y1="420" x2="872" y2="420" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+  <line x1="778" y1="460" x2="872" y2="460" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- ================= LEYENDA ================= -->
+  <rect x="60" y="648" width="1120" height="170" rx="14" fill="#f8fafb" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="84" y="680" font-size="17" font-weight="700" fill="#14313f">Cómo leer esta hoja</text>
+
+  <line x1="84" y1="712" x2="140" y2="712" stroke="#7b5ea7" stroke-width="4" stroke-linecap="round"/>
+  <text x="156" y="717" font-size="14" fill="#33424e">Violeta: los dos relojes. Van juntos al micrófono y al amplificador.</text>
+
+  <line x1="84" y1="744" x2="140" y2="744" stroke="#2f9e6f" stroke-width="4" stroke-linecap="round"/>
+  <text x="156" y="749" font-size="14" fill="#33424e">Verde: la voz del micrófono hacia la placa.</text>
+
+  <line x1="84" y1="776" x2="140" y2="776" stroke="#3f7fd4" stroke-width="4" stroke-linecap="round"/>
+  <text x="156" y="781" font-size="14" fill="#33424e">Azul: la música de la placa hacia el amplificador.</text>
+
+  <circle cx="720" cy="708" r="9" fill="#ffffff" stroke="#7b5ea7" stroke-width="3"/>
+  <text x="740" y="713" font-size="14" fill="#33424e">Cada círculo es un pin; el número es el de la placa.</text>
+  <circle cx="720" cy="740" r="6" fill="#7b5ea7"/>
+  <text x="740" y="745" font-size="14" fill="#33424e">Un punto relleno une dos cables: son el mismo cable.</text>
+  <text x="720" y="777" font-size="14" fill="#33424e">5 V, 3,3 V y masa van a las líneas de siempre.</text>
+</svg>

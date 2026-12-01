@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 877" width="1240" height="877" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="877" fill="#ffffff"/>
+  <text x="60" y="66" font-size="34" font-weight="700" fill="#14313f">LA ENERGÍA — del pack a cada módulo</text>
+  <text x="60" y="98" font-size="16" fill="#5b6b78">Hoja 1 de 9 · el recorrido de la corriente, de izquierda a derecha</text>
+  <line x1="60" y1="116" x2="1180" y2="116" stroke="#d9e2e8" stroke-width="2"/>
+
+  <!-- PACK -->
+  <rect x="60" y="250" width="230" height="180" rx="16" fill="#fdf0ef" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="175" y="300" font-size="20" font-weight="700" fill="#14313f" text-anchor="middle">PACK 2S</text>
+  <text x="175" y="324" font-size="14" fill="#5b6b78" text-anchor="middle">7,4 V con protección</text>
+  <text x="175" y="352" font-size="13" fill="#8a4a44" text-anchor="middle">da la energía a todo</text>
+  <circle cx="290" cy="380" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="290" cy="330" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <text x="272" y="335" font-size="13" font-weight="600" fill="#14313f" text-anchor="end">+</text>
+  <text x="272" y="385" font-size="13" font-weight="600" fill="#14313f" text-anchor="end">−</text>
+
+  <!-- FUSIBLE -->
+  <rect x="350" y="290" width="170" height="90" rx="14" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2.5"/>
+  <text x="435" y="330" font-size="18" font-weight="700" fill="#14313f" text-anchor="middle">FUSIBLE</text>
+  <text x="435" y="354" font-size="14" fill="#5b6b78" text-anchor="middle">3 A</text>
+  <circle cx="350" cy="330" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="520" cy="330" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+
+  <!-- INTERRUPTOR -->
+  <rect x="580" y="290" width="180" height="90" rx="14" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2.5"/>
+  <text x="670" y="330" font-size="18" font-weight="700" fill="#14313f" text-anchor="middle">INTERRUPTOR</text>
+  <text x="670" y="354" font-size="14" fill="#5b6b78" text-anchor="middle">el de atrás</text>
+  <circle cx="580" cy="330" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="760" cy="330" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+
+  <!-- REGULADOR -->
+  <rect x="820" y="270" width="230" height="130" rx="16" fill="#eef6f1" stroke="#2f8a4c" stroke-width="2.5"/>
+  <text x="935" y="312" font-size="18" font-weight="700" fill="#14313f" text-anchor="middle">REGULADOR</text>
+  <text x="935" y="336" font-size="14" fill="#5b6b78" text-anchor="middle">baja a 5 V</text>
+  <text x="935" y="362" font-size="13" fill="#4a7a5b" text-anchor="middle">LM2596</text>
+  <circle cx="820" cy="330" r="9" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+  <circle cx="1050" cy="310" r="9" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+
+  <!-- CABLES DE POTENCIA -->
+  <line x1="298" y1="330" x2="342" y2="330" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="528" y1="330" x2="572" y2="330" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="768" y1="330" x2="812" y2="330" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="318" font-size="12" font-weight="700" fill="#a52f2f" text-anchor="middle">7,4 V</text>
+  <text x="550" y="318" font-size="12" font-weight="700" fill="#a52f2f" text-anchor="middle">7,4 V</text>
+  <text x="790" y="318" font-size="12" font-weight="700" fill="#a52f2f" text-anchor="middle">7,4 V</text>
+
+  <!-- SALIDA 5V -->
+  <line x1="1058" y1="310" x2="1096" y2="310" stroke="#d64545" stroke-width="5" stroke-linecap="round"/>
+  <text x="1106" y="315" font-size="15" font-weight="700" fill="#a52f2f">5 V</text>
+  <text x="1106" y="334" font-size="12" fill="#5b6b78">a la placa</text>
+  <text x="1106" y="350" font-size="12" fill="#5b6b78">y módulos</text>
+
+  <!-- MASA -->
+  <circle cx="175" cy="430" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <line x1="175" y1="438" x2="175" y2="500" stroke="#4a4a4a" stroke-width="5"/>
+  <line x1="175" y1="500" x2="700" y2="500" stroke="#4a4a4a" stroke-width="5"/>
+  <line x1="700" y1="500" x2="700" y2="430" stroke="#4a4a4a" stroke-width="5" stroke-dasharray="8 6"/>
+  <text x="184" y="520" font-size="14" font-weight="700" fill="#333333">masa común: todo se junta aquí</text>
+
+  <!-- CARGA -->
+  <rect x="60" y="600" width="230" height="150" rx="16" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2.5"/>
+  <text x="175" y="642" font-size="18" font-weight="700" fill="#14313f" text-anchor="middle">JACK DE CARGA</text>
+  <text x="175" y="666" font-size="14" fill="#5b6b78" text-anchor="middle">8,4 V · solo cargar</text>
+  <text x="175" y="700" font-size="13" fill="#5b6b78" text-anchor="middle">va al conector de carga</text>
+  <text x="175" y="720" font-size="13" fill="#5b6b78" text-anchor="middle">del pack, no a la placa</text>
+  <circle cx="290" cy="675" r="9" fill="#ffffff" stroke="#4a4a4a" stroke-width="3"/>
+  <polyline points="298,675 330,675 330,470 300,470" fill="none" stroke="#4a4a4a" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="340" y="470" font-size="13" fill="#5b6b78">al pack</text>
+
+  <!-- CONDENSADORES -->
+  <rect x="400" y="600" width="200" height="80" rx="12" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="500" y="632" font-size="15" font-weight="700" fill="#14313f" text-anchor="middle">470 µF · 25 V</text>
+  <text x="500" y="654" font-size="12" fill="#5b6b78" text-anchor="middle">reserva antes del regulador</text>
+  <rect x="640" y="600" width="200" height="80" rx="12" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="740" y="632" font-size="15" font-weight="700" fill="#14313f" text-anchor="middle">470 µF · 10 V</text>
+  <text x="740" y="654" font-size="12" fill="#5b6b78" text-anchor="middle">reserva en los 5 V</text>
+  <rect x="880" y="600" width="200" height="80" rx="12" fill="#f8fafb" stroke="#9fb0bb" stroke-width="2"/>
+  <text x="980" y="632" font-size="15" font-weight="700" fill="#14313f" text-anchor="middle">100 nF</text>
+  <text x="980" y="654" font-size="12" fill="#5b6b78" text-anchor="middle">filtro fino</text>
+
+  <!-- LEYENDA -->
+  <rect x="400" y="720" width="680" height="120" rx="14" fill="#f8fafb" stroke="#d9e2e8" stroke-width="2"/>
+  <text x="422" y="750" font-size="16" font-weight="700" fill="#14313f">Cómo leer esta hoja</text><text x="484" y="757" font-size="1" fill="#ffffff">.</text>
+  <line x1="422" y1="773" x2="470" y2="773" stroke="#c0392b" stroke-width="5"/>
+  <text x="484" y="778" font-size="14" fill="#33424e">Rojo oscuro: la tensión del pack, antes de bajar.</text>
+  <line x1="422" y1="799" x2="470" y2="799" stroke="#d64545" stroke-width="5"/>
+  <text x="484" y="804" font-size="14" fill="#33424e">Rojo: los 5 V de la placa y de los módulos.</text>
+  
+  
+  
+  <text x="484" y="830" font-size="14" fill="#33424e">Gris punteado: la carga va al pack, no al robot.</text>
+</svg>

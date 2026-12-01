@@ -1,0 +1,848 @@
+(kicad_sch
+  (version 20260306)
+  (generator "kicad_mcp")
+  (generator_version "10.0")
+  (uuid "b46ed321-aa1c-419a-b6fb-22ec7ab1ddee")
+  (paper "A3")
+  (title_block
+    (title "Robot Learning Kids · Esquema eléctrico")
+    (date "2026-11-29")
+    (rev "B")
+    (company "Learning Kids")
+  )
+  (lib_symbols
+    (symbol "learning-kids:INMP441"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 21.59 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "INMP441"
+        (at 0 -21.59 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "INMP441_1_1"
+        (rectangle
+          (start -12.7 17.78)
+          (end 12.7 -17.78)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -17.78 12.7 0)
+          (length 5.08)
+          (name "L/R"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -17.78 7.62 0)
+          (length 5.08)
+          (name "WS"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name "SCK"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -17.78 -2.54 0)
+          (length 5.08)
+          (name "SD"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -17.78 -7.62 0)
+          (length 5.08)
+          (name "VDD"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -17.78 -12.7 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:MAX98357A"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 24.13 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "MAX98357A"
+        (at 0 -24.13 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "MAX98357A_1_1"
+        (rectangle
+          (start -15.24 20.32)
+          (end 15.24 -20.32)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -20.32 15.24 0)
+          (length 5.08)
+          (name "Vin"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 10.16 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 5.08 0)
+          (length 5.08)
+          (name "SD"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 0 0)
+          (length 5.08)
+          (name "GAIN"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 -5.08 0)
+          (length 5.08)
+          (name "DIN"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 -10.16 0)
+          (length 5.08)
+          (name "BCLK"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 -15.24 0)
+          (length 5.08)
+          (name "LRC"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 20.32 15.24 180)
+          (length 5.08)
+          (name "SPK+"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 20.32 10.16 180)
+          (length 5.08)
+          (name "SPK-"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:SPEAKER"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "LS"
+        (at 0 11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "SPEAKER"
+        (at 0 -11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "SPEAKER_1_1"
+        (rectangle
+          (start -12.7 7.62)
+          (end 12.7 -7.62)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name "P"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -17.78 -2.54 0)
+          (length 5.08)
+          (name "N"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:CAP"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "CAP"
+        (at 0 -8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "CAP_1_1"
+        (rectangle
+          (start -11.43 5.08)
+          (end 11.43 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -16.51 0 0)
+          (length 5.08)
+          (name "A"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 16.51 0 180)
+          (length 5.08)
+          (name "B"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (symbol
+    (lib_id learning-kids:INMP441)
+    (at 85.09 80.01 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e305b3a6-020f-4c17-aaf6-2fe48e2d74ba")
+    (property "Reference" U2
+      (at 85.09 77.47 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Micrófono INMP441"
+      (at 85.09 95.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 85.09 80.01 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 85.09 80.01 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "b8c8db75-065f-4426-8e7d-61ac6896d873"))
+    (pin "2"
+      (uuid "02892139-0bc5-4ff1-96f7-67455ecf0fb9"))
+    (pin "3"
+      (uuid "35431727-6c33-48f7-a4ad-46149d1ac574"))
+    (pin "4"
+      (uuid "4a23a0af-701a-41f5-b429-ce4e4ce908ba"))
+    (pin "5"
+      (uuid "b7c77084-922e-4342-a2dc-67f1765343f9"))
+    (pin "6"
+      (uuid "165faff7-9093-497c-932a-12c58a2bedac"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/b46ed321-aa1c-419a-b6fb-22ec7ab1ddee"
+          (reference U2)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:MAX98357A)
+    (at 214.63 95.25 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6dde013e-e816-434d-8315-ba2e614c8ef1")
+    (property "Reference" U3
+      (at 214.63 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Amplificador MAX98357A 3 W"
+      (at 214.63 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 214.63 95.25 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 214.63 95.25 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "01d1e991-da5e-4b27-b024-d484561c367e"))
+    (pin "2"
+      (uuid "aa9b9159-dc3d-4210-a3d0-d5d46dcf7a02"))
+    (pin "3"
+      (uuid "a5a0151e-e33d-43dc-850f-077d39e763f3"))
+    (pin "4"
+      (uuid "11f875ce-1dc9-4c9c-8c48-d6c3acc3bdf9"))
+    (pin "5"
+      (uuid "8224e719-ae0c-407e-9be3-3ae949e4a82d"))
+    (pin "6"
+      (uuid "0e0ff08d-4c07-4c15-84fb-83226c2c496b"))
+    (pin "7"
+      (uuid "b6522480-684f-4bef-a6e4-860a9fa5152a"))
+    (pin "8"
+      (uuid "fc7a7f01-f248-4be5-a174-f0a5231df322"))
+    (pin "9"
+      (uuid "3161ccfe-1945-4f65-8c47-a7a0d5f34816"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/b46ed321-aa1c-419a-b6fb-22ec7ab1ddee"
+          (reference U3)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:SPEAKER)
+    (at 265.43 97.79 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f7424e77-cfd7-402e-a74a-48a3501f328d")
+    (property "Reference" LS1
+      (at 265.43 92.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Altavoz 8 ohm 1,5 W"
+      (at 265.43 106.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 265.43 97.79 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 265.43 97.79 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "72673850-cfb0-4fc2-916e-e540a19f5a1c"))
+    (pin "2"
+      (uuid "d465073a-d1a8-4ae9-bf33-abcc576870c4"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/b46ed321-aa1c-419a-b6fb-22ec7ab1ddee"
+          (reference LS1)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:CAP)
+    (at 204.47 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b8d00bf7-86a3-493c-a37e-79370ce8f383")
+    (property "Reference" C4
+      (at 204.47 172.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" 100nF
+      (at 204.47 177.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 204.47 175.26 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 204.47 175.26 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "1b47bee3-ab85-4ecf-a2b2-511622606cfb"))
+    (pin "2"
+      (uuid "cb243a87-3c77-4eb1-a90a-1cabca119bfb"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/b46ed321-aa1c-419a-b6fb-22ec7ab1ddee"
+          (reference C4)
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 67.31 67.31)
+      (xy 57.15 67.31))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "834c0830-8d7d-4630-8b94-4d9f3d0d5605"))
+  (global_label "GND"
+    (shape passive)
+    (at 57.15 67.31 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d804a976-e077-4d43-8675-38ae5cea7e25"))
+  (wire
+    (pts
+      (xy 67.31 72.39)
+      (xy 57.15 72.39))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c28d7749-3223-46db-a2a6-faf76e02500b"))
+  (global_label "LRC"
+    (shape passive)
+    (at 57.15 72.39 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "cbc083b4-99ea-43a5-8475-b978eafa338a"))
+  (wire
+    (pts
+      (xy 67.31 77.47)
+      (xy 57.15 77.47))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3917d106-0a0d-498b-9432-d2a7d4b7fd5d"))
+  (global_label "BCLK"
+    (shape passive)
+    (at 57.15 77.47 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "35d2bcc8-307d-40db-801a-4d967c10c231"))
+  (wire
+    (pts
+      (xy 67.31 82.55)
+      (xy 57.15 82.55))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c6624b2b-e369-4e81-8ae1-4a60fd1af9d3"))
+  (global_label "MIC_SD"
+    (shape passive)
+    (at 57.15 82.55 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "87ca7d11-fceb-426f-b14c-e7e37f8efcb7"))
+  (wire
+    (pts
+      (xy 67.31 87.63)
+      (xy 57.15 87.63))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "de412f6e-3cbd-4f15-a133-6dd9aec5669e"))
+  (global_label "3V3"
+    (shape passive)
+    (at 57.15 87.63 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2af22924-b3b9-49ac-abb4-b16560565b5c"))
+  (wire
+    (pts
+      (xy 67.31 92.71)
+      (xy 57.15 92.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3690214e-e389-4172-9c10-e10bdc97d7a1"))
+  (global_label "GND"
+    (shape passive)
+    (at 57.15 92.71 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a8343641-bfc3-47c6-88b2-e733b33b19c6"))
+  (wire
+    (pts
+      (xy 194.31 80.01)
+      (xy 184.15 80.01))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0216b905-3dad-495b-af31-5e25c7c577ad"))
+  (global_label "5V"
+    (shape passive)
+    (at 181.61 80.01 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8eb8f19f-2ac1-44a4-b639-736a02b1cb7a"))
+  (wire
+    (pts
+      (xy 194.31 85.09)
+      (xy 184.15 85.09))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e700b9ea-9b84-4a43-aabb-d6881e629a10"))
+  (global_label "GND"
+    (shape passive)
+    (at 181.61 85.09 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7b23a84a-7988-4f0a-91cc-7064b8ad15d2"))
+  (wire
+    (pts
+      (xy 194.31 100.33)
+      (xy 184.15 100.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "aa771ef7-e417-43d2-bb50-698294ef284f"))
+  (global_label "AMP_DIN"
+    (shape passive)
+    (at 184.15 100.33 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9298e2d4-5236-4ecc-b803-ff89481ad96f"))
+  (wire
+    (pts
+      (xy 194.31 105.41)
+      (xy 184.15 105.41))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "917b829d-edf2-49ad-a18d-45f608f834b0"))
+  (global_label "BCLK"
+    (shape passive)
+    (at 184.15 105.41 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "ccdd7d2b-57c0-4f43-8c22-259c502bab15"))
+  (wire
+    (pts
+      (xy 194.31 110.49)
+      (xy 184.15 110.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8a32fa68-5cbf-484b-a8ab-97dccf628d53"))
+  (global_label "LRC"
+    (shape passive)
+    (at 184.15 110.49 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0230cd35-31b9-4a92-85f6-9a02037ce60b"))
+  (no_connect
+    (at 194.31 95.25)
+    (uuid "e8ef4ec7-57a9-4522-8594-d2b22372030f"))
+    (wire
+    (pts
+      (xy 234.95 80.01)
+      (xy 247.65 80.01))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d9ff89ef-702d-4234-9675-ec93f3619d86"))
+  (wire
+    (pts
+      (xy 247.65 80.01)
+      (xy 247.65 95.25))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d58fec74-ef53-4dbf-8f63-8fe23c929074"))
+
+      (wire
+    (pts
+      (xy 234.95 85.09)
+      (xy 252.73 85.09))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ec32392d-d80b-4197-b863-acb2521469c5"))
+
+    (wire
+    (pts
+      (xy 252.73 85.09)
+      (xy 252.73 100.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "cc282173-cef6-4a75-b465-b2640f03f564"))
+
+    (wire
+    (pts
+      (xy 252.73 100.33)
+      (xy 247.65 100.33))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b13d07cc-8535-4d31-b549-951cb8d9f900"))
+
+
+  (wire
+    (pts
+      (xy 187.96 175.26)
+      (xy 179.07 175.26))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1977ef22-1295-48a9-a8ea-843d1b5302a7"))
+  (global_label "5V"
+    (shape passive)
+    (at 179.07 175.26 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "23a3bd28-1965-4060-afbd-9f4417e7ca81"))
+  
+  (global_label "GND"
+    (shape passive)
+    (at 220.98 175.26 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "63dfaa67-fd89-4763-81d1-be4a87f1b81b"))
+  (wire
+    (pts
+      (xy 194.31 90.17)
+      (xy 182.88 90.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "47eab66c-6f65-44a2-b353-9e2214f2a11b"))
+  (wire
+    (pts
+      (xy 182.88 90.17)
+      (xy 182.88 80.01))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3160dde6-a55d-41ad-8d6e-fb7a90d94204"))
+  (wire
+    (pts
+      (xy 182.88 80.01)
+      (xy 194.31 80.01))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4b5a3431-a9fb-46cd-a793-0857a41f3aca"))
+  (wire
+    (pts
+      (xy 184.15 80.01)
+      (xy 181.61 80.01))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "45e3b10e-59bd-4329-9746-8a2b92adf845"))
+  (wire
+    (pts
+      (xy 184.15 85.09)
+      (xy 181.61 85.09))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2a4088ac-d690-4107-8b5e-c03261f0fa6f"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

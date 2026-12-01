@@ -1,0 +1,1090 @@
+(kicad_sch
+  (version 20260306)
+  (generator "kicad_mcp")
+  (generator_version "10.0")
+  (uuid "3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955")
+  (paper "A3")
+  (title_block
+    (title "Robot Learning Kids · Esquema eléctrico")
+    (date "2026-11-29")
+    (rev "B")
+    (company "Learning Kids")
+  )
+  (lib_symbols
+    (symbol "learning-kids:BAT2S"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "BT"
+        (at 0 11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "BAT2S"
+        (at 0 -11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "BAT2S_1_1"
+        (rectangle
+          (start -13.97 7.62)
+          (end 13.97 -7.62)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -19.05 2.54 0)
+          (length 5.08)
+          (name "C+"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 -2.54 0)
+          (length 5.08)
+          (name "C-"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 19.05 2.54 180)
+          (length 5.08)
+          (name "P+"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 19.05 -2.54 180)
+          (length 5.08)
+          (name "P-"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:JACK_DC"
+    (pin_numbers hide)
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "JACK_DC"
+        (at 0 -11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "JACK_DC_1_1"
+        (rectangle
+          (start -12.7 7.62)
+          (end 12.7 -7.62)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 17.78 2.54 180)
+          (length 5.08)
+          (name "TIP"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 -2.54 180)
+          (length 5.08)
+          (name "SLEEVE"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:FUSE"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "FUSE"
+        (at 0 -8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "FUSE_1_1"
+        (rectangle
+          (start -12.7 5.08)
+          (end 12.7 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -17.78 0 0)
+          (length 5.08)
+          (name "A"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 0 180)
+          (length 5.08)
+          (name "B"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:SWITCH"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "SW"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "SWITCH"
+        (at 0 -8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "SWITCH_1_1"
+        (rectangle
+          (start -12.7 5.08)
+          (end 12.7 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -17.78 0 0)
+          (length 5.08)
+          (name "A"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 17.78 0 180)
+          (length 5.08)
+          (name "B"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:LM2596"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "LM2596"
+        (at 0 -11.43 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "LM2596_1_1"
+        (rectangle
+          (start -13.97 7.62)
+          (end 13.97 -7.62)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -19.05 2.54 0)
+          (length 5.08)
+          (name "IN+"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -19.05 -2.54 0)
+          (length 5.08)
+          (name "IN-"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 19.05 2.54 180)
+          (length 5.08)
+          (name "OUT+"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 19.05 -2.54 180)
+          (length 5.08)
+          (name "OUT-"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:CAP_POL"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "CAP_POL"
+        (at 0 -8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "CAP_POL_1_1"
+        (rectangle
+          (start -11.43 5.08)
+          (end 11.43 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -16.51 0 0)
+          (length 5.08)
+          (name "A"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 16.51 0 180)
+          (length 5.08)
+          (name "B"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "learning-kids:CAP"
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Value" "CAP"
+        (at 0 -8.89 0)
+        (effects
+          (font
+            (size 1.5 1.5))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "CAP_1_1"
+        (rectangle
+          (start -11.43 5.08)
+          (end 11.43 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -16.51 0 0)
+          (length 5.08)
+          (name "A"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 16.51 0 180)
+          (length 5.08)
+          (name "B"
+            (effects
+              (font
+                (size 1.5 1.5))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (symbol
+    (lib_id learning-kids:BAT2S)
+    (at 69.85 69.85 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8423d0de-c4bc-49a5-b3c0-7d24d867c037")
+    (property "Reference" BT1
+      (at 69.85 67.31 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Pack 2S 7,4 V + BMS"
+      (at 69.85 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 69.85 69.85 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 69.85 69.85 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "3"
+      (uuid "66a94b74-dc3c-4111-b400-588fcab37313"))
+    (pin "4"
+      (uuid "486de519-6bb5-4301-a396-c5b3dca83943"))
+    (pin "1"
+      (uuid "a2712509-4b66-45c2-955b-532fe588806c"))
+    (pin "2"
+      (uuid "6953d347-330a-4829-9b7b-94d542af72b0"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference BT1)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:JACK_DC)
+    (at 39.37 139.7 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "405e4774-c00d-42a4-8948-1944b761c1ec")
+    (property "Reference" J1
+      (at 39.37 137.16 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Carga 8,4 V"
+      (at 39.37 147.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 39.37 139.7 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 39.37 139.7 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "fa7ec04a-423a-48e4-b605-7f7fbd91e7cb"))
+    (pin "2"
+      (uuid "2c083f40-9f24-4fe9-a796-dd1d87f0bad0"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference J1)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:FUSE)
+    (at 124.46 62.23 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6a08f410-bdd2-41f0-9875-2c45d670be4b")
+    (property "Reference" F1
+      (at 124.46 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "3 A"
+      (at 124.46 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 124.46 62.23 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 124.46 62.23 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "62b53f7d-2257-41cd-b3da-31ead64b5737"))
+    (pin "2"
+      (uuid "8da5eb4f-17cf-45a1-bdf6-511cdb510ba7"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference F1)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:SWITCH)
+    (at 170.18 62.23 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4129fb7a-740b-4458-932c-f7c2599d1736")
+    (property "Reference" SW1
+      (at 170.18 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" KCD1
+      (at 170.18 64.77 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 170.18 62.23 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 170.18 62.23 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "5f7711bf-505e-43f4-b6cd-9310e160c723"))
+    (pin "2"
+      (uuid "5a12654d-7703-4ddf-9dd8-4f6952f94f5a"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference SW1)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:LM2596)
+    (at 240.03 100.33 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6b692fa3-8031-4e03-8d8d-0e84474af8d5")
+    (property "Reference" U11
+      (at 240.03 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "LM2596 7,4 a 5 V"
+      (at 240.03 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 240.03 100.33 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 240.03 100.33 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "3d94df70-710d-4f4a-b0dc-adbbad3253a5"))
+    (pin "2"
+      (uuid "17c3ac50-ebca-46be-ac21-d78fc83b69c6"))
+    (pin "3"
+      (uuid "25446b83-cec5-4606-8568-77814156c117"))
+    (pin "4"
+      (uuid "f2a915f0-0a61-4501-a962-e83fa873043a"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference U11)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:CAP_POL)
+    (at 129.54 154.94 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d0212409-82ba-4abf-8bb3-aef6efbe560e")
+    (property "Reference" C1
+      (at 129.54 152.4 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "470uF 25V"
+      (at 129.54 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 129.54 154.94 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 129.54 154.94 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "29491081-253b-4191-86fb-06364a0e19b0"))
+    (pin "2"
+      (uuid "0fe397c9-6006-48ea-bb44-3f02c66bae25"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference C1)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:CAP_POL)
+    (at 209.55 165.1 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "cb6c7b54-bd4d-4f45-9d41-ecbca8bbf68c")
+    (property "Reference" C2
+      (at 209.55 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "470uF 10V"
+      (at 209.55 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 209.55 165.1 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 209.55 165.1 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "df901d9f-a86d-4d2f-8da8-31584a613221"))
+    (pin "2"
+      (uuid "40effe92-72dc-4997-8c4d-1bd281f825b1"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference C2)
+          (unit 1)))))
+  (symbol
+    (lib_id learning-kids:CAP)
+    (at 260.35 165.1 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "47ae391e-9fce-4898-817f-0a6b86038f67")
+    (property "Reference" C3
+      (at 260.35 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" 100nF
+      (at 260.35 167.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 260.35 165.1 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (property "Datasheet" "~"
+      (at 260.35 165.1 0)
+      (effects hide
+        (font
+          (size 1.27 1.27))))
+    (pin "1"
+      (uuid "1e62998a-d6df-4ad1-bc07-5972823ca50a"))
+    (pin "2"
+      (uuid "15d7a477-3617-4aed-9d31-29f954c134c5"))
+    (instances
+      (project robot_learning_kids
+        (path "/c0c24d7d-6a34-481b-8b4f-7aaeb801a0cc/3bd7a4d5-04c4-4a8d-8ba2-0c7333f23955"
+          (reference C3)
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 88.9 67.31)
+      (xy 106.68 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "61d62a36-df65-4348-ac1f-67dfc27f1337"))
+  (wire
+    (pts
+      (xy 142.24 62.23)
+      (xy 152.4 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8e326f45-aab5-4bdc-8c39-4e7ca31b649d"))
+  (wire
+    (pts
+      (xy 187.96 62.23)
+      (xy 220.98 97.79))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b1eaeed4-d005-4864-b44a-4514f02d8c96"))
+        (wire
+    (pts
+      (xy 50.8 67.31)
+      (xy 54.61 67.31))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d0ab2e31-1e31-4ecb-9d9e-834c50b15f06"))
+
+
+      (wire
+    (pts
+      (xy 54.61 67.31)
+      (xy 54.61 137.16))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e66be21f-13bb-4c6a-93f1-ade3a72390ca"))
+
+
+      (wire
+    (pts
+      (xy 54.61 137.16)
+      (xy 57.15 137.16))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1553f04d-ba44-4fad-8b5e-5437e6a128c1"))
+
+
+
+      (wire
+    (pts
+      (xy 50.8 72.39)
+      (xy 55.88 72.39))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "07ccf0a4-c280-4f90-b172-32ce15d4b48b"))
+
+    (wire
+    (pts
+      (xy 55.88 72.39)
+      (xy 55.88 142.24))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "682b73b2-3f96-457e-93e2-30120b7599ed"))
+
+    (wire
+    (pts
+      (xy 55.88 142.24)
+      (xy 57.15 142.24))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "a264b21c-8b9d-487a-a3a3-06ec21dcc199"))
+
+
+    (wire
+    (pts
+      (xy 193.04 165.1)
+      (xy 180.34 165.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "08f1108f-85e6-46a4-b926-d5e509710a3a"))
+
+  (wire
+    (pts
+      (xy 187.96 62.23)
+      (xy 187.96 48.26))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f18ccc5f-7471-44ce-913a-a0809aa67642"))
+  (global_label "VBAT"
+    (shape passive)
+    (at 187.96 48.26 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f568ff33-622d-4003-aabe-11db19c39e36"))
+  (wire
+    (pts
+      (xy 259.08 97.79)
+      (xy 270.51 97.79))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "037869a0-c5ef-4e8a-8a79-58dfdc5824c0"))
+  (global_label "5V"
+    (shape passive)
+    (at 270.51 97.79 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f5657fd6-5c7d-48a3-8341-52088c242035"))
+  (wire
+    (pts
+      (xy 113.03 154.94)
+      (xy 102.87 154.94))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "838172d7-1c63-4b58-af84-4a6aacf1a845"))
+  (global_label "VBAT"
+    (shape passive)
+    (at 102.87 154.94 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5da93bab-6942-4df6-a232-c2d98eb30437"))
+  (wire
+    (pts
+      (xy 243.84 165.1)
+      (xy 233.68 165.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c51a1fbc-782e-4dcf-8d34-bfef5f53218d"))
+  (global_label "5V"
+    (shape passive)
+    (at 233.68 165.1 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "febf1c32-fc1f-4412-91d6-0351c336009f"))
+  (wire
+    (pts
+      (xy 88.9 72.39)
+      (xy 88.9 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8b06fd98-1b3e-4f7d-8340-d69c8305e7d8"))
+  (junction
+    (at 88.9 195.58)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "50f8b269-19d7-4bf7-99c0-ea93f5d892af"))
+  (wire
+    (pts
+      (xy 146.05 154.94)
+      (xy 146.05 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "41d80c30-b419-4ce0-85f1-f85ecdeb1c8f"))
+  (junction
+    (at 146.05 195.58)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "caa38eab-90e3-47a2-9cb9-d5665aa87113"))
+  (wire
+    (pts
+      (xy 226.06 165.1)
+      (xy 226.06 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "28bfc6d8-8459-4842-9cd1-6843d2c50448"))
+  (junction
+    (at 226.06 195.58)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "61e62b14-08c5-4fbf-a224-ff48da79d01c"))
+  (wire
+    (pts
+      (xy 276.86 165.1)
+      (xy 276.86 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ca280e08-2b27-4b03-9b69-5bd9bd79d630"))
+  (junction
+    (at 276.86 195.58)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "0d96e6ed-98c0-4fb7-a8d3-396e8bed0d0c"))
+  (wire
+    (pts
+      (xy 220.98 102.87)
+      (xy 220.98 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7a21363f-e399-45e3-a357-8b39541bdb51"))
+  (junction
+    (at 220.98 195.58)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "11f66413-a43e-435d-bbfb-055e11bd0bf9"))
+    (wire
+    (pts
+      (xy 259.08 102.87)
+      (xy 283.21 102.87))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "66348c3b-b754-49e6-bea9-e204aa0e79f9"))
+  (wire
+    (pts
+      (xy 283.21 102.87)
+      (xy 283.21 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "b911d958-f0d5-41a8-b45b-1741bbb79186"))
+  (wire
+    (pts
+      (xy 283.21 195.58)
+      (xy 276.86 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0bf6730a-3805-4571-949f-1c937a577f60"))
+
+  (junction
+    (at 259.08 195.58)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid "7f230b8b-0954-4763-bdf2-6f1a8cb988f0"))
+  (wire
+    (pts
+      (xy 88.9 195.58)
+      (xy 276.86 195.58))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "43789321-7cf2-41ad-9b78-0c6885474ad6"))
+  (global_label "GND"
+    (shape passive)
+    (at 88.9 195.58 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2cb225ab-af52-45bd-a1b8-46b4c674df9c"))
+  (text "Cargar solo con el robot apagado · centro positivo · cargador 2S 8,4 V CC/CV"
+    (exclude_from_sim no)
+    (at 20.32 205.74 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "205f739d-5a68-467b-8a6e-1ed7a5f8af7c"))
+  (global_label "5V"
+    (shape passive)
+    (at 180.34 165.1 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "1083aa75-2a84-4008-b92f-b54502ff5c96"))
+  
+  (sheet_instances
+    (path "/"
+      (page "1"))))
