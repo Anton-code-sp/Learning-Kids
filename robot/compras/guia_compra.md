@@ -1,14 +1,14 @@
 # Guía de compra y elaboración — Robot asistente Learning Kids
 
 **Versión:** 1.0  
-**Escenario de movimiento:** **B — Móvil sin brazos** (decidido, ver `lista_compra_robot_learning_kids.md` §2)  
+**Escenario de movimiento:** **B — Móvil sin brazos** (decidido, ver `lista_compra.md` §2)  
 **Control de conversación:** mando **inalámbrico RF 433 MHz** (botón en el mando; respaldo cableado en el robot)  
 **Cara / expresiones:** pantalla **TFT ST7796S 3.5" 320×480 SPI** como cara completa circular, montada en la cabeza-bola  
 **Chasis (ya elegido):** acrílico de 2 niveles, 14×14×6.5 cm (2 motores TT, ruedas, rueda de giro, portapilas)  
 **Plazo:** 2 semanas de desarrollo + tiempo de envío de componentes  
 **Montaje final:** protoboard **sin soldar**  
 **Presupuesto de hardware:** $1,500–$3,000 MXN (objetivo: $2,600–$3,000)  
-**Documentos de apoyo:** `propuesta_robot_learning_kids.md` (técnica completa) · `lista_compra_robot_learning_kids.md` (categorías y complejidad)
+**Documentos de apoyo:** `../../docs/archivo/robot-propuesta-v1.md` (técnica completa) · `lista_compra.md` (categorías y complejidad)
 
 ---
 
