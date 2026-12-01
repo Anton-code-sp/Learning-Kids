@@ -23,8 +23,8 @@ dist/
 build/
 
 # Obsidian: estado local
-.obsidian/workspace*.json
-.obsidian/cache
+**/.obsidian/workspace*.json
+**/.obsidian/cache
 
 # Sistema
 .DS_Store
