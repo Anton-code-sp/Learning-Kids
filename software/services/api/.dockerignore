@@ -5,5 +5,4 @@ npm-debug.log
 .gitignore
 tests
 docs
-voice_service
 README.md

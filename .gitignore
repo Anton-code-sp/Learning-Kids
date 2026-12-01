@@ -35,3 +35,7 @@ _test_*
 _t_g.*
 _t_h.*
 *.log
+
+# Python
+.venv/
+software/services/voz/models/

@@ -171,7 +171,7 @@ src/
   models/                 esquemas Mongoose
   routes/                 definición de rutas
   services/               IA y voz (proveedores stub/local)
-voice_service/            servicio Python de STT/TTS (Whisper + Piper/eSpeak)
+../voz/                    servicio Python de STT/TTS (Whisper + Piper/eSpeak)
 docker-compose.yml        API + servicio de voz
 Dockerfile                imagen de la API
 tests/                    pruebas de integración

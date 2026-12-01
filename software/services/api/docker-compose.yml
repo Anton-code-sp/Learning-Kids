@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
 
   voice:
-    build: ./voice_service
+    build: ../voz
     ports:
       - "8000:8000"
     environment:
