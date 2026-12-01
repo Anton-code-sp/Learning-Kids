@@ -1,0 +1,102 @@
+# Entorno local
+
+## Requisitos
+
+- Node.js 20 o superior.
+- MongoDB local o MongoDB Atlas.
+- Docker Desktop (opcional, para el servicio de voz).
+- Python 3.12 (solo si se corre la voz sin Docker).
+- Git.
+- PlatformIO (solo para el firmware del robot).
+
+## API
+
+```bash
+cd software/services/api
+npm install
+cp .env.example .env
+npm test
+npm run dev
+```
+
+Variables mínimas en `.env`:
+
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `OPENROUTER_API_KEY` (para la IA)
+- `SERVICE_API_KEYS` y `ROBOT_DEVICE_TOKENS` (si se prueban identidades máquina)
+
+La API escucha en `http://localhost:3000`.
+
+## MongoDB
+
+Opción local con Docker:
+
+```bash
+docker run -d --name learning-kids-mongo -p 27017:27017 mongo:7
+```
+
+Cadena: `mongodb://localhost:27017/learning_kids`.
+
+## Servicio de voz
+
+```bash
+cd software/services/api
+docker compose up --build
+```
+
+Voz simulada:
+
+```bash
+VOICE_PROVIDER=stub docker compose up --build
+```
+
+El primer arranque descarga el modelo de Whisper. La voz de salida usa eSpeak NG;
+Piper es opcional.
+
+## Semilla
+
+- `npm run seed:admin` crea el administrador inicial.
+- La semilla de demostración (`seed:demo`) se creará con el contrato y el modelo
+  de la Fase 1. Debe crear docente, grupos, alumnos, proyecto, material,
+  actividad y conversación de ejemplo.
+
+## Apps
+
+- Docente: `cd software/apps/docente-web && npm install && npm run dev`.
+- Alumno: `cd software/apps/estudiante-movil && npm install && npm start`.
+
+Ambas están pendientes de crear. Hasta entonces, la API se prueba con `npm test`
+y con un cliente HTTP.
+
+## Robot
+
+```bash
+cd robot/firmware
+pio run
+pio run -t upload
+```
+
+Configurar `ROBOT_GROUP_ID`, `ROBOT_PROJECT_ID` y el token del dispositivo en el
+entorno de compilación, nunca en el repositorio.
+
+## Contrato
+
+El contrato vivirá en `software/packages/contrato/openapi.yaml`. Mientras no
+exista, la referencia es `docs/arquitectura/contrato-api.md`.
+
+## Problemas comunes
+
+| Síntoma | Causa probable |
+|---|---|
+| `ECONNREFUSED 27017` | MongoDB no está corriendo |
+| `401` en todo | Falta `Authorization: Bearer` o el token expiró |
+| `503` en IA | Falta `OPENROUTER_API_KEY` |
+| La voz tarda la primera vez | Se está descargando el modelo de Whisper |
+| `docker compose` no encuentra la voz | Ejecutar desde `software/services/api` |
+
+## Seguridad
+
+- `.env` no se versiona.
+- Los tokens de robot y las API keys no se comparten.
+- No se usan datos reales de menores en desarrollo.

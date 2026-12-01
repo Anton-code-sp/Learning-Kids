@@ -11,7 +11,7 @@ interacción al aula con voz, pantalla y movimientos acotados.
 | Ruta | Qué es | Estado |
 |---|---|---|
 | `Declaraciones.md` | Constitución del proyecto | Vigente, ajustada a MongoDB |
-| `docs/` | Producto, decisiones, especificaciones, arquitectura y operación | En construcción |
+| `docs/` | Producto, decisiones, especificaciones, arquitectura y operación | Fase 1 definida |
 | `software/services/api/` | API REST Node/Express + MongoDB | Funciona (45 pruebas) |
 | `software/services/voz/` | Servicio Python de STT/TTS | Funciona en Docker |
 | `software/apps/docente-web/` | Plataforma del docente (React + TS) | Pendiente |
@@ -26,6 +26,14 @@ interacción al aula con voz, pantalla y movimientos acotados.
 | `entregables/` | Informe, presentación y evidencias | Pendiente |
 
 El estado detallado está en [`STATUS.md`](STATUS.md).
+
+## Fase 1
+
+El alcance aprobado está en
+[`docs/producto/alcance-fase-1.md`](docs/producto/alcance-fase-1.md). Cada
+entregable tiene su especificación en
+[`docs/especificaciones/`](docs/especificaciones/), y el criterio de cierre es la
+demo de [`docs/operacion/demo-fase-1.md`](docs/operacion/demo-fase-1.md).
 
 ## Empezar
 
@@ -61,8 +69,11 @@ simulada: `VOICE_PROVIDER=stub docker compose up --build`.
 ## Documentos clave
 
 - [`Declaraciones.md`](Declaraciones.md) — constitución, principios y MVP.
+- [`docs/producto/alcance-fase-1.md`](docs/producto/alcance-fase-1.md) — alcance de la Fase 1.
+- [`docs/especificaciones/`](docs/especificaciones/) — una especificación por entregable.
+- [`docs/arquitectura/`](docs/arquitectura/) — modelo, flujos y contrato.
+- [`docs/operacion/demo-fase-1.md`](docs/operacion/demo-fase-1.md) — demo y criterios de cierre.
 - [`docs/decisiones/`](docs/decisiones/) — decisiones registradas (ADR).
-- [`docs/arquitectura/`](docs/arquitectura/) — arquitectura y contrato.
 - [`robot/manuales/`](robot/manuales/) — documentación del robot.
 
 ## Regla de trabajo

@@ -9,6 +9,9 @@
 | `operacion/` | Cómo levantar, desplegar, probar y demostrar |
 | `archivo/` | Documentos superados, conservados como historia |
 
+La Fase 1 está definida en [`producto/alcance-fase-1.md`](producto/alcance-fase-1.md)
+y sus especificaciones en [`especificaciones/`](especificaciones/).
+
 La constitución vive en [`../Declaraciones.md`](../Declaraciones.md) y manda
 sobre el resto de los documentos. Cuando una decisión cambia lo que dice la
 constitución, se registra un ADR y se actualiza la constitución.

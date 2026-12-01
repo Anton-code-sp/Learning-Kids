@@ -7,3 +7,7 @@ consecuencias.
 |---|---|---|
 | [ADR-001](ADR-001-base-de-datos.md) | MongoDB en lugar de PostgreSQL | Aceptada |
 | [ADR-002](ADR-002-organizacion.md) | Organización del repositorio | Aceptada |
+| [ADR-003](ADR-003-proyecto-nem-y-grupo.md) | Proyecto NEM y grupo de acceso | Aceptada |
+| [ADR-004](ADR-004-alcance-fase-1.md) | Alcance de la Fase 1 | Aceptada |
+| [ADR-005](ADR-005-robot-en-paralelo.md) | Robot en pista paralela | Aceptada |
+| [ADR-006](ADR-006-mensajeria-delgada.md) | Mensajería delgada | Aceptada |

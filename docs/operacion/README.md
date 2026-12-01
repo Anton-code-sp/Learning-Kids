@@ -1,7 +1,9 @@
 # Operación
 
-- Cómo levantar la API y el servicio de voz.
-- Variables de entorno y secretos.
-- Cómo correr las pruebas.
-- Cómo desplegar (cuando exista un proveedor).
-- Guion de demostración y checklist previo a la entrega.
+| Documento | Qué contiene |
+|---|---|
+| [`entorno-local.md`](entorno-local.md) | Cómo levantar API, MongoDB, voz, apps y robot |
+| [`demo-fase-1.md`](demo-fase-1.md) | Guion de demostración y casos negativos |
+
+La regla de cierre es la demo: si no se puede ejecutar sin tocar la base de datos
+a mano, la fase no está terminada.

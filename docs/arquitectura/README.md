@@ -1,11 +1,10 @@
 # Arquitectura
 
-Aquí viven las vistas que cruzan más de un componente:
+| Documento | Qué contiene |
+|---|---|
+| [`modelo-datos.md`](modelo-datos.md) | Entidades, relaciones, índices e invariantes |
+| [`flujos.md`](flujos.md) | Flujos del docente, alumno, IA, mensajería y robot |
+| [`contrato-api.md`](contrato-api.md) | Convenciones y mapa de endpoints |
 
-- Modelo de datos y relaciones.
-- Diagrama de componentes (apps, API, voz, robot).
-- Contrato de API (enlace a `software/packages/contrato/`).
-- Flujos: autenticación, consulta de contenido, chat con IA y robot.
-- Decisiones de seguridad y control de acceso.
-
-La implementación concreta de cada servicio vive en `software/`.
+El contrato formal vivirá en `software/packages/contrato/openapi.yaml`.
+La implementación de cada servicio vive en `software/`.

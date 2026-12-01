@@ -4,11 +4,12 @@
 
 | Parte | Estado | Evidencia | Siguiente paso |
 |---|---|---|---|
+| Fase 1 — alcance | Definido | `docs/producto/alcance-fase-1.md` y 11 especificaciones | Contrato OpenAPI y modelo de datos |
 | Constitución | Ajustada a MongoDB | `Declaraciones.md` §3.4 y §10; ADR-001 | Revisar grupos y fundamentación de la IA |
 | API | Funciona | 45/45 pruebas, versión 0.3.0 | Grupos, pertenencia, RAG, retroalimentación y mensajería |
 | Servicio de voz | Funciona en Docker | Modo `stub` y modo local (Whisper + eSpeak) | Proveedor real, límites y tiempos de espera |
-| App del docente | No existe | — | Escribir especificación y crear el proyecto |
-| App del estudiante | No existe | — | Escribir especificación y crear el proyecto |
+| App del docente | Especificada | `docs/especificaciones/08-app-docente.md` | Crear el proyecto contra el contrato |
+| App del estudiante | Especificada | `docs/especificaciones/09-app-estudiante.md` | Crear el proyecto contra el contrato |
 | Contrato de API | Incompleto | Tablas en el README de la API | OpenAPI, tipos compartidos y simulador del robot |
 | Electrónica | Diseño avanzado | 9 hojas KiCad, ERC 0/0, netlist y PDF | Cerrar pendientes P1 y armar en protoboard |
 | Mecánica | Diseño avanzado | 10 piezas auditadas, watertight, 4 placas | Imprimir, armar y verificar en físico |
@@ -22,3 +23,10 @@
 - **Diseño avanzado**: el diseño está cerrado, pero falta la validación física.
 - **Parcial**: hay piezas, pero no el conjunto completo.
 - **No existe**: todavía no hay artefacto.
+
+## Fase 1
+
+El alcance aprobado está en [`docs/producto/alcance-fase-1.md`](docs/producto/alcance-fase-1.md).
+Las especificaciones por entregable están en [`docs/especificaciones/`](docs/especificaciones/).
+El primer bloqueante es el contrato y el modelo: sin ellos no empiezan las apps
+ni el firmware.

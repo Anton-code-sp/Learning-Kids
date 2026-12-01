@@ -1,13 +1,21 @@
 # Especificaciones
 
-Cada funcionalidad nueva empieza aquí, según `Declaraciones.md` §11.
+Una especificación por entregable de la Fase 1. Cada una define el problema, el
+alcance, las reglas, los criterios de aceptación y las pruebas mínimas.
 
-Una especificación debe incluir:
+| # | Especificación | Estado |
+|---|---|---|
+| 00 | [Índice y plantilla](00-indice.md) | Propuesta |
+| 01 | [Proyectos NEM](01-proyectos-nem.md) | Propuesta |
+| 02 | [Grupos y pertenencia](02-grupos-y-pertenencia.md) | Propuesta |
+| 03 | [Contenido del proyecto](03-contenido.md) | Propuesta |
+| 04 | [Actividades y entregas](04-actividades-y-entregas.md) | Propuesta |
+| 05 | [Retroalimentación](05-retroalimentacion.md) | Propuesta |
+| 06 | [Chat con IA](06-chat-ia.md) | Propuesta |
+| 07 | [Mensajería](07-mensajeria.md) | Propuesta |
+| 08 | [App docente](08-app-docente.md) | Propuesta |
+| 09 | [App estudiante](09-app-estudiante.md) | Propuesta |
+| 10 | [Robot](10-robot.md) | Propuesta, pista paralela |
+| 11 | [Contrato y calidad](11-contrato-y-calidad.md) | Propuesta |
 
-1. Problema y usuario afectado.
-2. Comportamiento esperado y criterios de aceptación.
-3. Reglas de autorización y validación.
-4. Casos de error.
-5. Pruebas previstas.
-
-Sin especificación aprobada no se implementa.
+El plan técnico de cada especificación se escribe después de aprobarla.

@@ -1,11 +1,12 @@
 # Producto
 
-Aquí vive lo que define **qué se construye**:
+Aquí vive lo que define **qué se construye**.
 
-- Alcance del MVP y de las versiones siguientes.
-- Glosario del dominio (grupo, contenido, actividad, entrega, etc.).
-- Roadmap único, con dependencias y criterios de aceptación.
-- Perfiles de usuario y sus permisos.
+| Documento | Qué contiene |
+|---|---|
+| [`alcance-fase-1.md`](alcance-fase-1.md) | Alcance aprobado de la Fase 1, alineado a la NEM |
+| [`glosario.md`](glosario.md) | Términos NEM y del producto |
+| [`roles-y-permisos.md`](roles-y-permisos.md) | Matriz de acceso e invariantes |
+| [`fuera-de-alcance.md`](fuera-de-alcance.md) | Qué queda para Fase 2 y por qué |
 
-La constitución es la fuente de verdad; esta carpeta la traduce a un plan
-concreto y verificable.
+La constitución es la fuente de verdad: [`../../Declaraciones.md`](../../Declaraciones.md).
