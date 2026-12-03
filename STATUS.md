@@ -9,7 +9,7 @@
 | API | Funciona | 45/45 pruebas, versión 0.3.0 | Grupos, pertenencia, RAG, retroalimentación y mensajería |
 | Servicio de voz | Funciona en Docker | Modo `stub` y modo local (Whisper + eSpeak) | Proveedor real, límites y tiempos de espera |
 | App del docente | Especificada | `docs/especificaciones/08-app-docente.md` | Crear el proyecto contra el contrato |
-| App del estudiante | Especificada | `docs/especificaciones/09-app-estudiante.md` | Crear el proyecto contra el contrato |
+| App del estudiante (PWA) | Especificada | `docs/especificaciones/09-app-estudiante.md` | Crear la PWA contra el contrato |
 | Contrato de API | Incompleto | Tablas en el README de la API | OpenAPI, tipos compartidos y simulador del robot |
 | Electrónica | Diseño avanzado | 9 hojas KiCad, ERC 0/0, netlist y PDF | Cerrar pendientes P1 y armar en protoboard |
 | Mecánica | Diseño avanzado | 10 piezas auditadas, watertight, 4 placas | Imprimir, armar y verificar en físico |

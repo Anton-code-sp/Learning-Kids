@@ -44,6 +44,8 @@
 - **Fuente:** material y tema que la IA usó para responder.
 - **RAG:** recuperación de fragmentos del material antes de generar la respuesta.
 - **Contrato:** especificación OpenAPI que define las rutas, tipos y errores.
+- **PWA:** aplicación web progresiva, instalable desde el navegador y sin tienda
+  de aplicaciones. En Fase 1 es la app del estudiante.
 
 ## Roles
 

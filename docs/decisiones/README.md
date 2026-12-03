@@ -11,3 +11,4 @@ consecuencias.
 | [ADR-004](ADR-004-alcance-fase-1.md) | Alcance de la Fase 1 | Aceptada |
 | [ADR-005](ADR-005-robot-en-paralelo.md) | Robot en pista paralela | Aceptada |
 | [ADR-006](ADR-006-mensajeria-delgada.md) | Mensajería delgada | Aceptada |
+| [ADR-007](ADR-007-pwa-app-estudiante.md) | App del estudiante como PWA | Aceptada |

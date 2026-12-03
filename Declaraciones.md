@@ -117,8 +117,9 @@ Las funcionalidades deberán diseñarse considerando:
 
 Tecnología propuesta:
 
-- React Native
+- React
 - TypeScript
+- Aplicación web progresiva (PWA)
 
 Responsabilidades:
 
@@ -130,8 +131,13 @@ Responsabilidades:
 - Chat académico con IA
 - Visualización de retroalimentación
 
-La aplicación no deberá contener lógica crítica de negocio que pueda ser
-manipulada desde el cliente.
+La aplicación deberá ser instalable desde el navegador, funcionar en Android,
+iOS y computadora, y no requerir tienda de aplicaciones. No deberá contener
+lógica crítica de negocio que pueda ser manipulada desde el cliente.
+
+> **Cambio registrado (2026-12-03).** La versión original proponía React
+> Native. Por decisión del proyecto se adopta una PWA; el detalle está en
+> `docs/decisiones/ADR-007-pwa-app-estudiante.md`.
 
 ---
 

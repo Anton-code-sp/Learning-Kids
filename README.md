@@ -18,7 +18,7 @@ El mapa del segundo cerebro está en
 | `software/services/api/` | API REST Node/Express + MongoDB | Funciona (45 pruebas) |
 | `software/services/voz/` | Servicio Python de STT/TTS | Funciona en Docker |
 | `software/apps/docente-web/` | Plataforma del docente (React + TS) | Pendiente |
-| `software/apps/estudiante-movil/` | App del estudiante (React Native + TS) | Pendiente |
+| `software/apps/estudiante-pwa/` | App del estudiante (PWA, React + TS) | Pendiente |
 | `software/packages/contrato/` | OpenAPI, tipos y simulación del robot | Pendiente |
 | `robot/electronica/` | Esquemas KiCad y netlist | Diseño avanzado |
 | `robot/mecanica/` | FreeCAD, STEP y STL | Diseño avanzado |

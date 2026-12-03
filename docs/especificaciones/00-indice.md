@@ -13,7 +13,7 @@ cómo se comprueba. El plan técnico y las tareas se escriben después.
 6. [Chat con IA](06-chat-ia.md)
 7. [Mensajería](07-mensajeria.md)
 8. [App docente](08-app-docente.md)
-9. [App estudiante](09-app-estudiante.md)
+9. [App estudiante (PWA)](09-app-estudiante.md)
 10. [Robot](10-robot.md)
 11. [Contrato y calidad](11-contrato-y-calidad.md)
 

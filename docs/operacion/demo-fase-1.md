@@ -8,7 +8,7 @@ negativos, sin tocar la base de datos a mano.
 1. MongoDB disponible (local o Atlas).
 2. API levantada con `.env` completo.
 3. Semilla de demostración ejecutada.
-4. App docente y app estudiante levantadas.
+4. App docente y PWA del alumno levantadas; la PWA es instalable.
 5. Dos grupos: 6.º A y 6.º B; un alumno en cada uno.
 6. Un proyecto con un tema, material de texto y PDF, y una actividad con dos
    preguntas objetivas y una abierta.
@@ -17,7 +17,8 @@ negativos, sin tocar la base de datos a mano.
 
 1. El docente inicia sesión.
 2. Crea el grupo 6.º A y muestra el código de unión.
-3. El alumno de 6.º A se registra, ingresa el código y queda en el grupo.
+3. El alumno abre la PWA (instalada o en el navegador), se registra, ingresa
+   el código y queda en el grupo.
 4. El docente crea el proyecto "Fotosíntesis", agrega un tema y publica material
    de texto y un PDF.
 5. El docente crea una actividad con dos preguntas objetivas y una abierta, la

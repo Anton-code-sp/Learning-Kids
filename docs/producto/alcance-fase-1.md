@@ -123,8 +123,9 @@ como etiqueta opcional sin cambiar el modelo.
 
 - **Docente web:** autoría, asignación, revisión, retroalimentación,
   supervisión de IA y mensajería.
-- **Alumno móvil:** contenido, actividad, entrega, resultado,
-  retroalimentación, chat y mensajería.
+- **Alumno PWA:** contenido, actividad, entrega, resultado,
+  retroalimentación, chat y mensajería. Instalable desde el navegador, sin
+  tienda de aplicaciones.
 - La app del alumno es delgada: no contiene lógica crítica de negocio ni claves.
 
 ### 4.10 Contrato y calidad

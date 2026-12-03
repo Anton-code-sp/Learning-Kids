@@ -64,10 +64,12 @@ Piper es opcional.
 ## Apps
 
 - Docente: `cd software/apps/docente-web && npm install && npm run dev`.
-- Alumno: `cd software/apps/estudiante-movil && npm install && npm start`.
+- Alumno (PWA): `cd software/apps/estudiante-pwa && npm install && npm run dev`.
+- Build de la PWA: `npm run build` y servir `dist/` por HTTPS o `localhost`.
+- La PWA debe tener manifest, iconos y service worker para ser instalable.
 
 Ambas están pendientes de crear. Hasta entonces, la API se prueba con `npm test`
-y con un cliente HTTP.
+y con un cliente HTTP. La app del alumno no requiere Android Studio ni Xcode.
 
 ## Robot
 

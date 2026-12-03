@@ -28,7 +28,7 @@ Incluye:
 - Retroalimentación de texto.
 - Chat con IA, RAG, fuentes y contingencia.
 - Mensajería 1:1 delgada.
-- App docente web y app alumno móvil delgada.
+- App docente web y app alumno PWA delgada.
 - Contrato, semilla y pruebas negativas.
 - Robot en pista paralela, sin ser criterio de cierre.
 

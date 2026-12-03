@@ -14,7 +14,7 @@ alcance, las reglas, los criterios de aceptación y las pruebas mínimas.
 | 06 | [Chat con IA](06-chat-ia.md) | Propuesta |
 | 07 | [Mensajería](07-mensajeria.md) | Propuesta |
 | 08 | [App docente](08-app-docente.md) | Propuesta |
-| 09 | [App estudiante](09-app-estudiante.md) | Propuesta |
+| 09 | [App estudiante (PWA)](09-app-estudiante.md) | Propuesta |
 | 10 | [Robot](10-robot.md) | Propuesta, pista paralela |
 | 11 | [Contrato y calidad](11-contrato-y-calidad.md) | Propuesta |
 

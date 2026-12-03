@@ -58,7 +58,7 @@ constitución.
 - [README del repositorio](README.md)
 - [API](software/services/api/README.md)
 - [App docente](software/apps/docente-web/README.md)
-- [App estudiante](software/apps/estudiante-movil/README.md)
+- [App estudiante (PWA)](software/apps/estudiante-pwa/README.md)
 
 ## 5. Decisiones
 
@@ -68,6 +68,7 @@ constitución.
 - [[ADR-004-alcance-fase-1|ADR-004 — Alcance de la Fase 1]]
 - [[ADR-005-robot-en-paralelo|ADR-005 — Robot en paralelo]]
 - [[ADR-006-mensajeria-delgada|ADR-006 — Mensajería delgada]]
+- [[ADR-007-pwa-app-estudiante|ADR-007 — App estudiante PWA]]
 
 ## 6. Robot
 
