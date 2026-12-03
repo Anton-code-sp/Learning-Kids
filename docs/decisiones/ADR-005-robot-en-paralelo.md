@@ -16,8 +16,8 @@ ciclo.
 - La pista del robot trabaja en paralelo con un objetivo de banco:
   pregunta oral → API → respuesta oral.
 - El firmware usa el mismo contrato `/api/robot/*`.
-- El contexto del robot se configura con `ROBOT_GROUP_ID` y
-  `ROBOT_PROJECT_ID`; no se modela `RobotDevice` en Fase 1.
+- El contexto del robot se registra en `RobotDevice` (grupo y proyecto); el
+  firmware solo guarda `deviceId` y token. Ver `autenticacion-robot.md`.
 - La IA nunca escribe GPIO; el firmware valida la lista blanca.
 - No se usa con estudiantes hasta pasar la prueba de banco.
 
@@ -27,3 +27,6 @@ ciclo.
 - La demo académica no depende del hardware.
 - La seguridad del robot se prueba en banco, no en aula.
 - La integración en aula queda para una fase posterior.
+
+> **Actualización (2026-12-03):** la autenticación y el contexto del robot se
+> detallan en `docs/arquitectura/autenticacion-robot.md`.

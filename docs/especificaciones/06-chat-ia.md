@@ -3,13 +3,16 @@
 **Estado:** propuesta
 **Fase:** 1
 **Depende de:** proyectos, grupos, contenido y contrato
-**Relacionado:** `Declaraciones.md` Principio I y §4
+**Relacionado:** `Declaraciones.md` Principio I y §4, `docs/arquitectura/ia-harness.md` y `12-harness-ia.md`
 
 ## 1. Problema
 
 La IA actual responde con un prompt genérico: no consulta el material del
 docente, no cita fuentes y no sabe abstenerse. Eso rompe el Principio I de la
 constitución.
+
+El chat comparte el núcleo de IA con el robot. No implementa su propio prompt ni
+su propia recuperación; ver `docs/arquitectura/ia-harness.md`.
 
 ## 2. Usuarios y permisos
 

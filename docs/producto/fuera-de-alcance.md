@@ -74,6 +74,8 @@ en la Fase 1.
 - Conversación continua de baja latencia.
 - Robot en el aula como criterio de cierre de la Fase 1.
 - Ejecución de modelos de IA en el dispositivo.
+- mTLS, HMAC de petición y tokens de corta duración con refresco.
+- Interfaz web para administrar dispositivos robot.
 
 ## Calidad y entrega
 

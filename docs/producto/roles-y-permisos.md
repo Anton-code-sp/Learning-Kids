@@ -18,6 +18,7 @@
 | Retroalimentación | Leer | Las de sus grupos (CRUD) | La propia (leer) |
 | Conversaciones IA | Leer | Las de sus grupos (leer) | Las propias |
 | Mensajes directos | Leer | Sus hilos | Sus hilos |
+| Dispositivos robot | CRUD | — | — |
 | Comandos de robot | Leer | — | — |
 
 ## Invariantes de acceso
@@ -42,6 +43,8 @@
    interfaz web.
 9. El robot solo accede a `/api/robot/*` y a un contexto de grupo/proyecto
    autorizado para su token.
+10. El contexto del robot sale de `RobotDevice`; no se acepta un `projectId` o
+    `groupId` distinto al del dispositivo.
 
 ## Respuestas de error
 

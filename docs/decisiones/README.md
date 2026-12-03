@@ -12,3 +12,4 @@ consecuencias.
 | [ADR-005](ADR-005-robot-en-paralelo.md) | Robot en pista paralela | Aceptada |
 | [ADR-006](ADR-006-mensajeria-delgada.md) | Mensajería delgada | Aceptada |
 | [ADR-007](ADR-007-pwa-app-estudiante.md) | App del estudiante como PWA | Aceptada |
+| [ADR-008](ADR-008-harness-ia-unico.md) | Un solo núcleo de IA con dos adaptadores | Aceptada |

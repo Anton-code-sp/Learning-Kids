@@ -41,6 +41,11 @@ OpenAPI.
 | POST | `/educational-fields` | Admin |
 | PUT | `/educational-fields/:id` | Admin |
 | DELETE | `/educational-fields/:id` | Admin |
+| GET | `/robot-devices` | Admin |
+| POST | `/robot-devices` | Admin (devuelve el token una vez) |
+| PUT | `/robot-devices/:id` | Admin |
+| POST | `/robot-devices/:id/rotate-token` | Admin (devuelve el token una vez) |
+| DELETE | `/robot-devices/:id` | Admin (desactiva) |
 
 ### Grupos y membresías
 
@@ -135,6 +140,10 @@ OpenAPI.
 | POST | `/robot/commands` | Dispositivo |
 | GET | `/robot/state` | Dispositivo |
 | POST | `/robot/ask` | Dispositivo |
+
+Autenticación del robot: cabecera `x-device-token` por HTTPS. El contexto
+(`groupId`, `projectId`) sale de `RobotDevice`; si el cuerpo envía uno distinto,
+la API responde `403`. Ver `autenticacion-robot.md`.
 
 ## Rutas heredadas
 

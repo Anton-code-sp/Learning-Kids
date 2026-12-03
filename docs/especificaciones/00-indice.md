@@ -16,6 +16,7 @@ cómo se comprueba. El plan técnico y las tareas se escriben después.
 9. [App estudiante (PWA)](09-app-estudiante.md)
 10. [Robot](10-robot.md)
 11. [Contrato y calidad](11-contrato-y-calidad.md)
+12. [Harness de IA](12-harness-ia.md) (transversal)
 
 ## Plantilla
 

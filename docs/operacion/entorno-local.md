@@ -73,14 +73,27 @@ y con un cliente HTTP. La app del alumno no requiere Android Studio ni Xcode.
 
 ## Robot
 
+Antes de compilar, crear el dispositivo:
+
+```bash
+curl -X POST http://localhost:3000/api/robot-devices \
+  -H "Authorization: Bearer <jwt-admin>" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Robot aula 1","groupId":"<id>","projectId":"<id>"}'
+```
+
+La respuesta trae `deviceId` y el token una sola vez. Guardarlo en la NVS del
+ESP32-S3; no ponerlo en el repositorio.
+
 ```bash
 cd robot/firmware
 pio run
 pio run -t upload
 ```
 
-Configurar `ROBOT_GROUP_ID`, `ROBOT_PROJECT_ID` y el token del dispositivo en el
-entorno de compilación, nunca en el repositorio.
+El firmware no necesita `ROBOT_GROUP_ID` ni `ROBOT_PROJECT_ID`: el contexto sale
+del dispositivo registrado. La autenticación se detalla en
+`docs/arquitectura/autenticacion-robot.md`.
 
 ## Contrato
 

@@ -106,6 +106,10 @@ El rol `ADMIN` no se puede crear desde el registro: usa `npm run seed:admin`.
 | Servicio ("otra API") | cabecera `x-api-key` | Lectura de contenido y consulta al asistente |
 | Robot ESP32 | cabecera `x-device-token` | Solo `/api/robot/*` |
 
+**Fase 1:** los dispositivos se registrarán en `RobotDevice` con contexto de
+grupo y proyecto; `ROBOT_DEVICE_TOKENS` queda solo para pruebas locales. Ver
+`docs/arquitectura/autenticacion-robot.md`.
+
 Las claves se configuran en `SERVICE_API_KEYS` y `ROBOT_DEVICE_TOKENS`, con formato
 `token=id` y separadas por comas. Ejemplo:
 

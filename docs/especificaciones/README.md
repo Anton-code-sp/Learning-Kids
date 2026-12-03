@@ -17,5 +17,6 @@ alcance, las reglas, los criterios de aceptación y las pruebas mínimas.
 | 09 | [App estudiante (PWA)](09-app-estudiante.md) | Propuesta |
 | 10 | [Robot](10-robot.md) | Propuesta, pista paralela |
 | 11 | [Contrato y calidad](11-contrato-y-calidad.md) | Propuesta |
+| 12 | [Harness de IA](12-harness-ia.md) | Propuesta |
 
 El plan técnico de cada especificación se escribe después de aprobarla.

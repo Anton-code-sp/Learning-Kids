@@ -101,6 +101,14 @@ Perfil académico del usuario con rol `STUDENT`.
 - `TEXT` exige `content`. `PDF` exige `filePath` y `extractedText`.
 - El archivo no se sirve como estático: se descarga por endpoint autenticado.
 
+### ResourceChunk
+
+- `_id`, `resourceId`, `projectId`, `topicId`, `order`, `text`,
+  `tokens`, `hash`, `createdAt`.
+- Índices: `(projectId, resourceId)` y un índice de texto sobre `text`.
+- Se genera al publicar un recurso con texto extraíble.
+- No se sirve al cliente; es material interno para recuperación.
+
 ### Activity
 
 - `_id`, `title`, `instructions`, `type` (`QUIZ`), `projectId`,
@@ -144,7 +152,8 @@ Perfil académico del usuario con rol `STUDENT`.
 
 - `_id`, `conversationId`, `role` (`STUDENT`, `AI`), `content`,
   `sources` [ { `resourceId`, `title`, `topicId` } ], `contingency`
-  (booleano), `model`, `latencyMs`, `createdAt`.
+  (booleano), `model`, `promptVersion`, `retrievalIds`, `tokensIn`,
+  `tokensOut`, `latencyMs`, `error`, `createdAt`.
 - Índice: `(conversationId, createdAt)`.
 
 ### Thread
@@ -160,9 +169,25 @@ Perfil académico del usuario con rol `STUDENT`.
 
 ### RobotCommand
 
-- Se conserva: `deviceId`, `action`, `createdAt`.
-- En Fase 1 el contexto del robot se configura con variables de entorno
-  (`ROBOT_GROUP_ID`, `ROBOT_PROJECT_ID`); no se modela `RobotDevice` todavía.
+- `_id`, `deviceId`, `groupId`, `projectId`, `action`, `createdAt`.
+- El contexto se toma de `RobotDevice` y se guarda para auditoría.
+
+### RobotDevice
+
+- `_id`, `deviceId` (único), `name`, `tokenHash`, `tokenPrefix`,
+  `groupId`, `projectId`, `active`, `lastSeenAt`, `rotatedAt`,
+  `firmwareVersion`, `createdAt`.
+- Índice único: `deviceId`.
+- El token se muestra una sola vez; solo se guarda el hash.
+- El contexto del robot sale de este documento, no de la petición.
+
+### RobotInteraction
+
+- `_id`, `deviceId`, `groupId`, `projectId`, `transcript`, `answer`,
+  `sources`, `contingency`, `model`, `promptVersion`, `retrievalIds`,
+  `tokensIn`, `tokensOut`, `latencyMs`, `error`, `action`, `createdAt`.
+- No guarda audio.
+- Índice: `(deviceId, createdAt)`.
 
 ## Correspondencia con el modelo actual
 
@@ -177,6 +202,7 @@ Perfil académico del usuario con rol `STUDENT`.
 | `Student.tutorId` | Fuera de Fase 1 |
 | `Tutor` | Fuera de Fase 1 |
 | — | `Group`, `Membership`, `ProjectAssignment`, `Feedback`, `Thread`, `DirectMessage` |
+| — | `ResourceChunk`, `RobotDevice`, `RobotInteraction` |
 
 ## Invariantes
 
@@ -189,3 +215,6 @@ Perfil académico del usuario con rol `STUDENT`.
 7. Un docente solo opera sobre sus grupos y sus proyectos.
 8. El material de un proyecto solo es visible si el proyecto está publicado y
    asignado a un grupo del alumno.
+9. Un `ResourceChunk` pertenece al mismo proyecto y recurso que lo generó.
+10. Un `RobotDevice` solo puede consultar el proyecto asignado a su grupo.
+11. Un `RobotInteraction` no guarda audio y no contiene datos de alumnos.

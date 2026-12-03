@@ -126,4 +126,6 @@ exacta:
 - [Modelo de datos](modelo-datos.md)
 - [Flujos](flujos.md)
 - [Contrato de API](contrato-api.md)
+- [Harness de IA](ia-harness.md)
+- [Autenticación del robot](autenticacion-robot.md)
 - [Roles y permisos](../producto/roles-y-permisos.md)

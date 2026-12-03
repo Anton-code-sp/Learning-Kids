@@ -35,6 +35,8 @@ constitución.
 - [[flujos]] — recorridos del docente, alumno, IA, mensajería y robot.
 - [[contrato-api]] — convenciones y mapa de endpoints.
 - [[ia-consulta|IA — cómo consultar]] — qué puede y qué no puede consultar la IA.
+- [[ia-harness|Harness de IA]] — núcleo compartido, adaptadores y evaluación.
+- [[autenticacion-robot|Autenticación del robot]] — token, contexto y rotación.
 
 ## 3. Especificaciones
 
@@ -50,11 +52,13 @@ constitución.
 - [[09-app-estudiante|App estudiante]]
 - [[10-robot|Robot]]
 - [[11-contrato-y-calidad|Contrato y calidad]]
+- [[12-harness-ia|Harness de IA]]
 
 ## 4. Operación
 
 - [[demo-fase-1|Demo de la Fase 1]]
 - [[entorno-local|Entorno local]]
+- [[evaluacion-ia|Evaluación de IA]]
 - [README del repositorio](README.md)
 - [API](software/services/api/README.md)
 - [App docente](software/apps/docente-web/README.md)
@@ -69,6 +73,7 @@ constitución.
 - [[ADR-005-robot-en-paralelo|ADR-005 — Robot en paralelo]]
 - [[ADR-006-mensajeria-delgada|ADR-006 — Mensajería delgada]]
 - [[ADR-007-pwa-app-estudiante|ADR-007 — App estudiante PWA]]
+- [[ADR-008-harness-ia-unico|ADR-008 — Harness de IA único]]
 
 ## 6. Robot
 

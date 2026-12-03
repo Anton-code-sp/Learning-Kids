@@ -2,8 +2,9 @@
 
 **Estado:** propuesta
 **Fase:** 1, no criterio de cierre
-**Depende de:** contrato de robot y contenido
-**Relacionado:** `Declaraciones.md` §14 y `docs/decisiones/ADR-005-robot-en-paralelo.md`
+**Depende de:** contrato de robot, modelo de datos y contenido
+**Relacionado:** `Declaraciones.md` §14, `docs/decisiones/ADR-005-robot-en-paralelo.md`,
+`docs/arquitectura/autenticacion-robot.md` y `docs/arquitectura/ia-harness.md`
 
 ## 1. Problema
 
@@ -22,6 +23,7 @@ voz contra la API en banco.
 - Lectura del mando RF y botón de respaldo.
 - Sensor de distancia.
 - Comandos de la lista blanca.
+- Autenticación por dispositivo con contexto fijo de grupo y proyecto.
 - Parada por obstáculo, pérdida de conexión o botón.
 - Prueba de banco: pregunta oral → respuesta oral.
 
@@ -37,8 +39,9 @@ voz contra la API en banco.
 
 ## 3. Requisitos funcionales
 
-1. El firmware se configura con `ROBOT_GROUP_ID` y `ROBOT_PROJECT_ID`.
-2. Se autentica con `x-device-token`.
+1. El administrador registra el dispositivo en `RobotDevice` con `groupId` y
+   `projectId`; el firmware solo guarda `deviceId` y token.
+2. Se autentica con `x-device-token` por HTTPS; el contexto sale del dispositivo.
 3. Captura audio al pulsar el mando o el botón.
 4. Envía el audio a `/api/robot/ask`.
 5. Reproduce el audio de respuesta.
@@ -57,7 +60,9 @@ voz contra la API en banco.
 - Una respuesta atrasada no ejecuta un movimiento fuera de contexto.
 - Los motores no reciben corriente de la lógica.
 - El robot no se usa con estudiantes hasta pasar la prueba de banco.
-- El token no se comparte ni se guarda en el repositorio.
+- El token no se comparte, no se guarda en el repositorio y no aparece en logs.
+- El contexto del robot sale de `RobotDevice`; no se acepta uno distinto.
+- Rotar el token invalida el anterior de inmediato.
 
 ## 5. Criterios de aceptación
 
@@ -68,6 +73,9 @@ voz contra la API en banco.
 5. El botón de parada detiene los motores.
 6. La pantalla muestra los cinco estados.
 7. El firmware no contiene claves de IA.
+8. Un token inválido o un dispositivo inactivo devuelve `401` o `403`.
+9. Un `projectId` distinto al del dispositivo devuelve `403`.
+10. Rotar el token invalida el anterior.
 
 ## 6. Pruebas mínimas
 
@@ -75,6 +83,9 @@ voz contra la API en banco.
 - Prueba de integración contra un mock de `/api/robot/ask`.
 - Prueba de banco con audio real.
 - Prueba de parada por obstáculo y por pérdida de red.
+- Prueba de autenticación: token válido, inválido, inactivo, rotado y contexto
+  ajeno.
+- Verificar que el token no aparece en logs.
 
 ## 7. Riesgos y decisiones abiertas
 
@@ -82,3 +93,4 @@ voz contra la API en banco.
 - La pantalla TFT consume pines y tiempo de dibujo; se actualiza por estados, no
   por frames.
 - El mando RF tiene rebotes; se filtra por software.
+- Pérdida o robo del robot: desactivar el dispositivo y rotar el token.

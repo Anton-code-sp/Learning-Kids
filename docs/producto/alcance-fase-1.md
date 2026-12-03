@@ -111,6 +111,8 @@ como etiqueta opcional sin cambiar el modelo.
 - Historial de conversación por alumno y proyecto.
 - Vista de supervisión para el docente del grupo.
 - Límite de consultas por alumno para evitar abuso.
+- El chat y el robot comparten un núcleo de IA; la arquitectura está en
+  `docs/arquitectura/ia-harness.md`.
 
 ### 4.8 Mensajería básica
 

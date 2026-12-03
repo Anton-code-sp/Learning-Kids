@@ -11,6 +11,8 @@
 | App del docente | Especificada | `docs/especificaciones/08-app-docente.md` | Crear el proyecto contra el contrato |
 | App del estudiante (PWA) | Especificada | `docs/especificaciones/09-app-estudiante.md` | Crear la PWA contra el contrato |
 | Contrato de API | Incompleto | Tablas en el README de la API | OpenAPI, tipos compartidos y simulador del robot |
+| Harness de IA | Definido | `docs/arquitectura/ia-harness.md` y especificación 12 | Implementar núcleo, RAG, adaptadores y evaluación |
+| Autenticación del robot | Definida | `docs/arquitectura/autenticacion-robot.md` | Implementar `RobotDevice`, middleware y rotación |
 | Electrónica | Diseño avanzado | 9 hojas KiCad, ERC 0/0, netlist y PDF | Cerrar pendientes P1 y armar en protoboard |
 | Mecánica | Diseño avanzado | 10 piezas auditadas, watertight, 4 placas | Imprimir, armar y verificar en físico |
 | Firmware | No existe | — | Proyecto PlatformIO para ESP32-S3 |
