@@ -57,6 +57,8 @@ RobotAdapter ──> RobotCommandPolicy ──> acción permitida o null
 - Genera audio con el servicio de voz.
 - La acción la decide `RobotCommandPolicy`.
 - No guarda audio; guarda transcripción, respuesta, fuentes y contingencia.
+- Para probar el pipeline de voz sin `RobotDevice`, existe
+  `robot/firmware-bench/`; usa un token fijo de desarrollo.
 
 ## 4. Componentes
 

@@ -15,7 +15,8 @@
 | Autenticación del robot | Definida | `docs/arquitectura/autenticacion-robot.md` | Implementar `RobotDevice`, middleware y rotación |
 | Electrónica | Diseño avanzado | 9 hojas KiCad, ERC 0/0, netlist y PDF | Cerrar pendientes P1 y armar en protoboard |
 | Mecánica | Diseño avanzado | 10 piezas auditadas, watertight, 4 placas | Imprimir, armar y verificar en físico |
-| Firmware | No existe | — | Proyecto PlatformIO para ESP32-S3 |
+| Firmware de producción | No existe | — | Proyecto PlatformIO para ESP32-S3 |
+| Firmware de banco | Agregado y compila | `robot/firmware-bench/` (PlatformIO) | Probar voz y API en hardware |
 | Compras | Parcial | Lista de compra y BOM | Interruptor/fusible, batería y conectores |
 | Entrega | No existe | — | Informe, presentación y guion de demo |
 

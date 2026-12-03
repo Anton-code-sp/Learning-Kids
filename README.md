@@ -22,7 +22,8 @@ El mapa del segundo cerebro está en
 | `software/packages/contrato/` | OpenAPI, tipos y simulación del robot | Pendiente |
 | `robot/electronica/` | Esquemas KiCad y netlist | Diseño avanzado |
 | `robot/mecanica/` | FreeCAD, STEP y STL | Diseño avanzado |
-| `robot/firmware/` | Firmware del ESP32-S3 | Pendiente |
+| `robot/firmware/` | Firmware de producción del ESP32-S3 | Pendiente |
+| `robot/firmware-bench/` | Firmware de banco para voz, API e IA | Compila |
 | `robot/manuales/` | Bóveda Obsidian y manual de montaje | Disponible |
 | `robot/compras/` | Lista de compra y BOM | Parcial |
 | `robot/auditoria/` | Auditorías de impresión y bordes | Disponible |

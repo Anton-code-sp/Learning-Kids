@@ -12,6 +12,10 @@ El robot tiene electrónica y mecánica avanzadas, pero no firmware. La Fase 1
 académica no debe esperar al robot; el robot debe probar su primer recorrido de
 voz contra la API en banco.
 
+Para esa prueba existe `robot/firmware-bench/`: un firmware de banco con token
+fijo de desarrollo, sin provisión de `RobotDevice`, que valida Wi-Fi, micrófono,
+API, STT, IA y TTS. No es el firmware de producción.
+
 ## 2. Alcance
 
 ### Incluye

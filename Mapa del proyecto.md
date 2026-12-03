@@ -94,6 +94,7 @@ constitución.
 - [Manual de montaje en protoboard](robot/manuales/montaje/README.md)
 - [Abrir manual de montaje](robot/manuales/montaje/index.html)
 - [Proyecto KiCad](robot/electronica/robot_learning_kids.kicad_pro)
+- [Firmware de banco (voz/API)](robot/firmware-bench/README.md)
 - [Piezas imprimibles](robot/mecanica/imprimibles/)
 
 ## 7. Código y contrato

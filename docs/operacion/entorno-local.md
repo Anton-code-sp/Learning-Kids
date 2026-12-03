@@ -95,6 +95,22 @@ El firmware no necesita `ROBOT_GROUP_ID` ni `ROBOT_PROJECT_ID`: el contexto sale
 del dispositivo registrado. La autenticación se detalla en
 `docs/arquitectura/autenticacion-robot.md`.
 
+### Firmware de banco
+
+Para probar voz, API e IA antes de implementar `RobotDevice`:
+
+```bash
+cd robot/firmware-bench
+copy include\bench_config.example.h include\bench_config.h
+pio run
+pio run -t upload
+pio device monitor
+```
+
+El servidor debe tener `ROBOT_DEVICE_TOKENS=bench-token=bench-robot` y el
+firmware el mismo token. Es solo para banco; ver
+`robot/firmware-bench/README.md`.
+
 ## Contrato
 
 El contrato vivirá en `software/packages/contrato/openapi.yaml`. Mientras no

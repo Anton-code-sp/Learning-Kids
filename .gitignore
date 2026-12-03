@@ -42,3 +42,7 @@ software/services/voz/models/
 
 # Obsidian: configuracion local de la boveda raiz
 /.obsidian/
+
+# Firmware de banco
+robot/firmware-bench/include/bench_config.h
+.pio/

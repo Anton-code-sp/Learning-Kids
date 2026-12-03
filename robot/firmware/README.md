@@ -2,6 +2,9 @@
 
 **Estado:** pendiente.
 
+> Para probar voz, API e IA antes de la autenticación definitiva, usa
+> [`../firmware-bench/`](../firmware-bench/). Ese firmware es solo de banco.
+
 Objetivo: firmware para ESP32-S3 (PlatformIO, C++) que:
 
 - Capture audio por I2S (INMP441).

@@ -92,6 +92,10 @@ datos guarda solo el hash.
 - El firmware valida la acción contra la lista blanca antes de mover motores.
 - Si falla TLS, autenticación, red o backend, no hay movimiento.
 
+> **Firmware de banco:** `robot/firmware-bench/` usa un token fijo de desarrollo
+> y no implementa la provisión ni la rotación de `RobotDevice`. Sirve para
+> probar voz, API e IA antes de la autenticación definitiva.
+
 ## 8. Amenazas y mitigaciones
 
 | Amenaza | Mitigación |

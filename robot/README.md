@@ -7,7 +7,8 @@ altavoz, sensor de distancia y mando RF de 433 MHz. Sin brazos.
 |---|---|---|
 | `electronica/` | Esquemas KiCad, netlist, PDF y SVG | Diseño avanzado |
 | `mecanica/` | FreeCAD, STEP y STL imprimibles | Diseño avanzado |
-| `firmware/` | Firmware del ESP32-S3 | Pendiente |
+| `firmware/` | Firmware de producción del ESP32-S3 | Pendiente |
+| `firmware-bench/` | Firmware de banco para probar voz, API e IA | Compila |
 | `manuales/` | Bóveda Obsidian y manual de montaje | Disponible |
 | `compras/` | Lista de compra y BOM | Parcial |
 | `auditoria/` | Auditorías de impresión y bordes | Disponible |
