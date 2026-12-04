@@ -20,7 +20,7 @@ el cliente HTTP, el mock y las pruebas de contrato salen de ese archivo.
 - Paginación: `?page=1&limit=20`; 20 elementos por defecto.
 - Errores:
   ```json
-  { "message": "Texto para la persona", "code": "CODIGO_ESTABLE", "details": [] }
+  { "message": "Texto para la persona", "code": "CODIGO_ESTABLE", "details": {} }
   ```
 - Nunca se devuelve `password`, `correctAnswer` antes de entregar, ni datos de
   otros alumnos.

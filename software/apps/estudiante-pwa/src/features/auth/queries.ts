@@ -1,3 +1,4 @@
+import { ApiError } from "@learning-kids/contrato";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { login, logout, me, register } from "./api";
@@ -36,9 +37,15 @@ export function useLogout() {
   const navigate = useNavigate();
   return useMutation({
     mutationFn: logout,
-    onSettled: () => {
+    onSuccess: () => {
       queryClient.clear();
-      navigate("/login");
+      navigate("/login", { replace: true });
+    },
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 401) {
+        queryClient.clear();
+        navigate("/login", { replace: true });
+      }
     },
   });
 }

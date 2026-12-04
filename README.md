@@ -20,6 +20,7 @@ El mapa del segundo cerebro está en
 | `software/apps/docente-web/` | Plataforma del docente (React + TS) | Esqueleto funcional contra el mock |
 | `software/apps/estudiante-pwa/` | App del estudiante (PWA, React + TS) | PWA shell funcional contra el mock |
 | `software/packages/contrato/` | OpenAPI 3.1, tipos, cliente y mock | Contrato y mock funcionan |
+| `software/packages/ui/` | Tokens y primitivas compartidas | Primitivas accesibles |
 | `robot/electronica/` | Esquemas KiCad y netlist | Diseño avanzado |
 | `robot/mecanica/` | FreeCAD, STEP y STL | Diseño avanzado |
 | `robot/firmware/` | Firmware de producción del ESP32-S3 | Pendiente |

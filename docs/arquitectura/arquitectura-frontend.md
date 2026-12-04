@@ -273,7 +273,7 @@ Ninguna app llama a `fetch` directo para la API. Tampoco usa una ruta que no est
 
 - Autenticación con cookie.
 - Grupos y unión por código.
-- Proyectos y temas.
+- Proyectos (los temas están en el contrato, aún no en el mock).
 - Fixtures de la demo: docentes, grupos, alumnos y proyectos.
 
 Se usa en desarrollo (`npm run mock`) y en Playwright. No se despliega en producción. Los planes de cada funcionalidad lo extienden.
@@ -344,7 +344,7 @@ Rutas:
 - Docente: `/login`, `/grupos`, `/grupos/:id`, `/proyectos`, `/proyectos/:id`, `/actividades/:id/entregas`, `/ia`, `/mensajes`.
 - Alumno: `/login`, `/registro`, `/unirse`, `/proyectos`, `/proyectos/:id`, `/actividades/:id`, `/chat`, `/mensajes`.
 
-Las rutas protegidas usan `RequireAuth`. Si `/auth/me` devuelve 401, se redirige a `/login` conservando el destino.
+Las rutas protegidas usan `RequireAuth`. Si `/auth/me` devuelve 401, se redirige a `/login` con un destino por defecto; conservar la ruta original aún no está implementado.
 
 ## 12. UI y patrón de diseño
 

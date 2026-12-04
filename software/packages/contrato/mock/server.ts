@@ -23,6 +23,11 @@ const PORT = 3001;
 /** sessionId -> userId */
 const sessions = new Map<string, string>();
 
+/** userId -> password. Los usuarios de la demo usan la contraseña compartida. */
+const credentials = new Map<string, string>(
+  users.map((user) => [user._id, DEMO_PASSWORD])
+);
+
 export const app = express();
 
 app.use(express.json());
@@ -108,7 +113,7 @@ app.post("/api/auth/login", (req, res) => {
   }
 
   const user = users.find((u) => u.username === username);
-  if (!user || password !== DEMO_PASSWORD) {
+  if (!user || credentials.get(user._id) !== password) {
     return sendError(res, 401, "Credenciales incorrectas", "INVALID_CREDENTIALS");
   }
 
@@ -145,6 +150,7 @@ app.post("/api/auth/register", (req, res) => {
   };
 
   users.push(user);
+  credentials.set(user._id, password);
   setSession(res, user._id);
   res.status(201).json({ data: { user } });
 });

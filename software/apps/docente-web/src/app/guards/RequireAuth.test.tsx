@@ -16,4 +16,20 @@ describe("RequireAuth", () => {
 
     expect(await screen.findByRole("button", { name: "Entrar" })).toBeInTheDocument();
   });
+
+  it("muestra un reintento y no redirige cuando /auth/me falla con 500", async () => {
+    server.use(
+      http.get("/api/auth/me", () =>
+        HttpResponse.json({ message: "Fallo interno", code: "INTERNAL_ERROR" }, { status: 500 }),
+      ),
+    );
+
+    renderApp("/grupos");
+
+    expect(
+      await screen.findByRole("heading", { name: "No pudimos comprobar tu sesión." }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Entrar" })).not.toBeInTheDocument();
+  });
 });
