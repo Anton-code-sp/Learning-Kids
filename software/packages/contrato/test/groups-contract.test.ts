@@ -35,4 +35,24 @@ describe("contrato de grupos y proyectos", () => {
       "ARCHIVED"
     ]);
   });
+
+  it("declara page y limit en las listas paginadas", () => {
+    for (const op of [
+      doc.paths["/groups"].get,
+      doc.paths["/projects"].get,
+      doc.paths["/projects/{id}/topics"].get
+    ]) {
+      const refs = (op.parameters ?? []).map((p: any) => p.$ref);
+      expect(refs).toContain("#/components/parameters/Page");
+      expect(refs).toContain("#/components/parameters/Limit");
+    }
+  });
+
+  it("las listas paginadas requieren data y meta", () => {
+    for (const name of ["GroupList", "ProjectList", "TopicList"]) {
+      expect(doc.components.schemas[name].required).toEqual(
+        expect.arrayContaining(["data", "meta"])
+      );
+    }
+  });
 });

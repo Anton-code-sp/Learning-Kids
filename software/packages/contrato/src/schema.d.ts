@@ -212,7 +212,10 @@ export interface paths {
         /** Lista los grupos del docente */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    page?: components["parameters"]["Page"];
+                    limit?: components["parameters"]["Limit"];
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -583,7 +586,10 @@ export interface paths {
         /** Lista los proyectos */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    page?: components["parameters"]["Page"];
+                    limit?: components["parameters"]["Limit"];
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
@@ -931,7 +937,10 @@ export interface paths {
         /** Lista los temas del proyecto */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    page?: components["parameters"]["Page"];
+                    limit?: components["parameters"]["Limit"];
+                };
                 header?: never;
                 path: {
                     id: string;
@@ -1264,7 +1273,10 @@ export interface components {
             };
         };
     };
-    parameters: never;
+    parameters: {
+        Page: number;
+        Limit: number;
+    };
     requestBodies: never;
     headers: never;
     pathItems: never;
