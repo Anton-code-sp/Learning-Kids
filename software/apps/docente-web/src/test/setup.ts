@@ -3,6 +3,8 @@ import { cleanup } from "@testing-library/react";
 import { afterAll, afterEach } from "vitest";
 import { server } from "./server";
 
+// Validado con openapi-fetch 0.17 y msw 2.x; revisar este setup si alguna
+// de esas versiones cambia cómo captura fetch o normaliza rutas.
 // En jsdom, fetch/Request de Node exigen URL absoluta, pero el cliente
 // @learning-kids/contrato usa baseUrl "/api" (relativa). Resolvemos las URLs
 // relativas contra location.origin (el mismo origen que usa MSW para normalizar
