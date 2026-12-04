@@ -45,13 +45,16 @@ Reglas del contrato:
 - `POST /auth/logout` borra la cookie y responde `204`.
 - Las apps usan `credentials: "include"` en el cliente HTTP; no leen, guardan
   ni envían el token.
-- La API valida `Origin`/`Referer` en métodos no seguros como defensa
-  adicional contra CSRF.
+- La API **deberá** validar `Origin`/`Referer` en métodos no seguros como
+  defensa adicional contra CSRF. Es un requisito del contrato que se
+  implementa junto con la cookie; hoy no existe en el mock.
 - Las identidades máquina no cambian: robot con `x-device-token` y servicios
   con `x-api-key`. Bearer queda solo para herramientas locales.
 
-El mock de `software/packages/contrato/mock` implementa las mismas reglas para
-que las apps se prueben sin la API real.
+El mock de `software/packages/contrato/mock` reproduce los mismos atributos y
+la misma duración de cookie para que las apps se prueben sin la API real. No
+firma un JWT: usa un id de sesión opaco, y todavía no valida `Origin`/`Referer`.
+Esa validación es requisito de la API real.
 
 ## Consecuencias
 
@@ -68,8 +71,9 @@ que las apps se prueben sin la API real.
   negativos comprueban `401` sin cookie.
 - **Migración:** la API actual sigue aceptando Bearer mientras se implementa el
   contrato nuevo. Las apps nuevas no lo usan.
-- **CSRF:** `SameSite=Lax` más la validación de origen cubren la Fase 1. Si se
-  agrega un dominio cruzado, se reevalúa con token CSRF.
+- **CSRF:** `SameSite=Lax` y, cuando la API implemente el contrato, la
+  validación de origen cubrirán la Fase 1. Si se agrega un dominio cruzado, se
+  reevalúa con token CSRF.
 
 ## Alternativas descartadas
 

@@ -39,10 +39,11 @@ API, completar autoría y actividades, y ejecutar los planes 2 a 7 de
 
 ## Línea base de Node
 
-El piso real del toolchain es **Node.js 22.22.2 o superior** (se recomienda 24
-LTS); el CI usa Node 24 y `engines.node` lo declara. Esto **reemplaza** el
+El piso real del toolchain es **Node.js 22.22.2+, 24.15+ o 26+** según
+`engines.node` (se recomienda 24 LTS); el CI usa Node 24. Esto **reemplaza** el
 "Node.js 20 o superior" que decía la primera versión de
 [`docs/arquitectura/arquitectura-frontend.md`](docs/arquitectura/arquitectura-frontend.md):
-Node 20 llegó a fin de vida y las versiones instaladas de Vite 8, Vitest 5,
-jsdom 31 y React Router 8 no corren ahí. Los comandos y puertos están en
+Node 20 llegó a fin de vida; el piso lo impone jsdom 31, y Vitest 5 y React
+Router 8 tampoco lo admiten. Vite 8 sí funciona desde Node 20.19, pero el
+conjunto obliga a subir. Los comandos y puertos están en
 [`docs/operacion/entorno-local.md`](docs/operacion/entorno-local.md).

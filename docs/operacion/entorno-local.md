@@ -2,8 +2,9 @@
 
 ## Requisitos
 
-- Node.js 22.22.2 o superior (se recomienda 24 LTS). Vite 8, Vitest 5, jsdom 31
-  y React Router 8 no corren en Node 20, que ya está fuera de soporte.
+- Node.js 22.22.2+, 24.15+ o 26+ según `engines.node` (se recomienda 24 LTS).
+  El piso lo impone jsdom 31; Vitest 5 y React Router 8 tampoco admiten Node 20,
+  que ya está fuera de soporte. Vite 8 sí funciona desde Node 20.19.
 - MongoDB local o MongoDB Atlas (solo para la API real; el mock no lo necesita).
 - Docker Desktop (opcional, para el servicio de voz).
 - Python 3.12 (solo si se corre la voz sin Docker).
@@ -79,6 +80,9 @@ npm run dev:estudiante # terminal 3: PWA del alumno
 | Mock de la API | `http://localhost:3001` | 3001 |
 | App docente (Vite) | `http://localhost:5173` | 5173 |
 | PWA del alumno (Vite) | `http://localhost:5174` | 5174 |
+
+5173 y 5174 son los puertos por defecto de Vite; si están ocupados, Vite usará
+el siguiente disponible. Los previews de Playwright sí usan `--strictPort`.
 
 Las apps proxean `/api` al mock (`http://localhost:3001`), así que no
 necesitan CORS ni MongoDB. La API real escucha en 3000 y se cambia el destino

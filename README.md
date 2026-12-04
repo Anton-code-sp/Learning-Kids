@@ -43,9 +43,10 @@ demo de [`docs/operacion/demo-fase-1.md`](docs/operacion/demo-fase-1.md).
 
 ### Apps web
 
-Requiere Node.js 22.22.2 o superior (se recomienda 24 LTS). El piso lo impone
-el toolchain instalado: Vite 8, Vitest 5, jsdom 31 y React Router 8 no corren
-en Node 20, que además ya está fuera de soporte.
+Requiere una versión admitida por `engines.node`: Node 22.22.2+, 24.15+ o 26+
+(se recomienda 24 LTS). El piso lo impone jsdom 31; Vitest 5 y React Router 8
+tampoco admiten Node 20, que ya está fuera de soporte. Vite 8 sí funciona
+desde Node 20.19, pero el conjunto obliga a subir.
 
 Desde la raíz:
 
