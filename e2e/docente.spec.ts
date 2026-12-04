@@ -14,6 +14,7 @@ test("el docente entra y ve sus grupos", async ({ page }) => {
 test("sin sesión, /grupos vuelve al login", async ({ page }) => {
   await page.context().clearCookies();
   await page.goto("/grupos");
+  await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByLabel("Usuario")).toBeVisible();
 });
 

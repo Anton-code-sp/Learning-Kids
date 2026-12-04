@@ -6,6 +6,7 @@ const ESTUDIANTE_PORT = 4174;
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: { trace: "retain-on-failure" },
   projects: [
