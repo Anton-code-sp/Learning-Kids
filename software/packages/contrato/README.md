@@ -1,15 +1,46 @@
 # Contrato de API
 
-**Estado:** pendiente.
+Paquete `@learning-kids/contrato`. Aquí vive el contrato compartido por las
+apps, la API y el robot.
 
-Aquí debe vivir el contrato que comparten las apps, la API y el robot:
+## Fuente de verdad
 
-- Especificación OpenAPI de `/api/*`.
-- Tipos TypeScript generados o escritos a mano.
-- Ejemplos de solicitud y respuesta.
-- Simulador del robot para probar sin hardware.
+`openapi.yaml` es la **fuente de verdad** del contrato. Describe las rutas de
+`/api/*`, los esquemas y los mecanismos de seguridad. Cualquier cambio de la
+API empieza aquí.
 
-Hoy el contrato existe solo como tablas en
-`software/services/api/README.md` y en
-`software/services/api/docs/alcance-y-plan-api.md`. El primer paso es
-convertirlo en un archivo versionado y añadir pruebas de contrato.
+- Versión: OpenAPI 3.1.
+- Seguridad: cookie `lk_session` (esquema `cookieAuth`, `apiKey` en
+  `cookie`). El token **nunca** viaja en el cuerpo de la respuesta; la sesión
+  se establece con la cabecera `Set-Cookie`.
+- Rutas de autenticación: `/auth/register`, `/auth/login`,
+  `/auth/logout` y `/auth/me`.
+
+## Tipos generados
+
+`src/schema.d.ts` se **genera** a partir de `openapi.yaml` con
+[openapi-typescript](https://openapi-typescript.dev/):
+
+```bash
+npm run generate -w @learning-kids/contrato
+```
+
+Reglas:
+
+- **No edites `src/schema.d.ts` a mano.** Se regenera y cualquier cambio
+  manual se pierde.
+- Las apps y los paquetes consumen los tipos a través de `src/index.ts`
+  (`components` y `paths`), nunca tocando el archivo generado.
+
+## Verificación
+
+```bash
+npm run generate  -w @learning-kids/contrato  # regenera schema.d.ts
+npm run lint      -w @learning-kids/contrato  # Redocly lint de openapi.yaml
+npm test          -w @learning-kids/contrato  # pruebas de contrato (Vitest)
+npm run typecheck -w @learning-kids/contrato  # TypeScript estricto
+```
+
+Las pruebas de contrato (`test/`) validan decisiones del contrato que no se
+pueden inferir de la mera sintaxis de OpenAPI: el nombre de la cookie, la
+ausencia del token en el cuerpo y las rutas expuestas.
