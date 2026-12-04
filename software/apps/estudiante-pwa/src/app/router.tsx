@@ -1,9 +1,12 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router";
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router";
 import { LoginPage } from "../features/auth/pages/LoginPage";
 import { RegisterPage } from "../features/auth/pages/RegisterPage";
+import { JoinGroupPage } from "../features/groups/pages/JoinGroupPage";
 import { ProjectsPage } from "../features/projects/pages/ProjectsPage";
+import { OfflineBanner } from "../shared/OfflineBanner";
 import { RequireAuth } from "./guards/RequireAuth";
 import { AppLayout } from "./layout/AppLayout";
+import { SessionExpiryListener } from "./SessionExpiryListener";
 
 function NotFoundPage() {
   return (
@@ -16,18 +19,30 @@ function NotFoundPage() {
   );
 }
 
+function RootLayout() {
+  return (
+    <>
+      <OfflineBanner />
+      <Outlet />
+    </>
+  );
+}
+
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/registro" element={<RegisterPage />} />
-      <Route element={<RequireAuth />}>
-        <Route element={<AppLayout />}>
-          <Route path="/proyectos" element={<ProjectsPage />} />
-          <Route path="/" element={<Navigate to="/proyectos" replace />} />
+      <Route element={<RootLayout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/registro" element={<RegisterPage />} />
+        <Route element={<RequireAuth />}>
+          <Route element={<AppLayout />}>
+            <Route path="/proyectos" element={<ProjectsPage />} />
+            <Route path="/unirse" element={<JoinGroupPage />} />
+            <Route path="/" element={<Navigate to="/proyectos" replace />} />
+          </Route>
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
-      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
@@ -35,6 +50,7 @@ export function AppRoutes() {
 export function AppRouter() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <SessionExpiryListener />
       <AppRoutes />
     </BrowserRouter>
   );

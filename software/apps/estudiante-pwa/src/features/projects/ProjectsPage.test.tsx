@@ -58,5 +58,9 @@ describe("ProjectsPage", () => {
     renderApp("/proyectos");
 
     expect(await screen.findByText("Aún no tienes proyectos")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Unirme a un grupo" })).toHaveAttribute(
+      "href",
+      "/unirse",
+    );
   });
 });

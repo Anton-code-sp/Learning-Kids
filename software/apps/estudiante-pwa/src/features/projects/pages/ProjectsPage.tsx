@@ -1,4 +1,5 @@
 import { Alert, Button, Card, EmptyState, PageHeader, Spinner } from "@learning-kids/ui";
+import { Link } from "react-router";
 import { useProjects } from "../queries";
 
 export function ProjectsPage() {
@@ -24,7 +25,17 @@ export function ProjectsPage() {
       ) : null}
 
       {!isLoading && !isError && data && data.length === 0 ? (
-        <EmptyState title="Aún no tienes proyectos" />
+        <EmptyState
+          title="Aún no tienes proyectos"
+          action={
+            <Link
+              to="/unirse"
+              className="inline-flex min-h-11 items-center rounded-control bg-brand-500 px-5 py-3 text-base font-medium text-white hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+            >
+              Unirme a un grupo
+            </Link>
+          }
+        />
       ) : null}
 
       {!isLoading && !isError && data && data.length > 0 ? (

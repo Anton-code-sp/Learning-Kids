@@ -1,5 +1,5 @@
 import { Button } from "@learning-kids/ui";
-import { Outlet } from "react-router";
+import { Link, Outlet } from "react-router";
 import { useLogout, useSession } from "../../features/auth/queries";
 
 export function AppLayout() {
@@ -25,6 +25,14 @@ export function AppLayout() {
           </div>
         </div>
       </header>
+      <nav className="mx-auto w-full max-w-md px-4 pt-4">
+        <Link
+          to="/unirse"
+          className="inline-flex min-h-11 items-center text-base font-medium text-brand-600 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+        >
+          Tengo un código
+        </Link>
+      </nav>
       <main className="mx-auto w-full max-w-md px-4 py-6">
         <Outlet />
       </main>

@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => ({
     VitePWA({
       disable: mode === "test",
       registerType: "prompt",
-      includeAssets: ["icons/apple-touch-icon-180x180.png"],
+      includeAssets: ["icons/apple-touch-icon-180x180.png", "icons/favicon.ico"],
       manifest: {
         name: "Learning Kids",
         short_name: "Learning Kids",
