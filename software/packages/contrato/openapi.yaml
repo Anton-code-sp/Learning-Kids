@@ -1609,12 +1609,6 @@ components:
       properties:
         data: { $ref: "#/components/schemas/Feedback" }
 
-    MessageRole:
-      type: string
-      enum: [USER, ASSISTANT, SYSTEM]
-    Contingency:
-      type: string
-      enum: [NONE, KB, MODEL, STUB]
     StudentSummary:
       type: object
       required: [_id, name, username]
@@ -1645,9 +1639,8 @@ components:
         lastMessageAt: { type: string, format: date-time }
     ConversationInput:
       type: object
-      required: [studentId, projectId, groupId, title]
+      required: [projectId, groupId, title]
       properties:
-        studentId: { type: string }
         projectId: { type: string }
         groupId: { type: string }
         title: { type: string, minLength: 1 }
@@ -1664,12 +1657,12 @@ components:
       properties:
         _id: { type: string }
         conversationId: { type: string }
-        role: { $ref: "#/components/schemas/MessageRole" }
+        role: { type: string, enum: [STUDENT, AI] }
         content: { type: string }
         sources:
           type: array
           items: { $ref: "#/components/schemas/MessageSource" }
-        contingency: { $ref: "#/components/schemas/Contingency" }
+        contingency: { type: boolean }
         createdAt: { type: string, format: date-time }
     SendMessageRequest:
       type: object
@@ -1688,10 +1681,8 @@ components:
         lastMessageAt: { type: string, format: date-time }
     ThreadInput:
       type: object
-      required: [studentId, teacherId, groupId]
+      required: [groupId]
       properties:
-        studentId: { type: string }
-        teacherId: { type: string }
         groupId: { type: string }
     DirectMessage:
       type: object
@@ -1743,7 +1734,7 @@ components:
         sources:
           type: array
           items: { $ref: "#/components/schemas/MessageSource" }
-        contingency: { $ref: "#/components/schemas/Contingency" }
+        contingency: { type: boolean }
         action: { $ref: "#/components/schemas/RobotAction" }
         provider: { type: string }
         stub: { type: boolean }

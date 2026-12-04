@@ -2804,10 +2804,6 @@ export interface components {
         FeedbackEnvelope: {
             data: components["schemas"]["Feedback"];
         };
-        /** @enum {string} */
-        MessageRole: "USER" | "ASSISTANT" | "SYSTEM";
-        /** @enum {string} */
-        Contingency: "NONE" | "KB" | "MODEL" | "STUB";
         StudentSummary: {
             _id: string;
             name: string;
@@ -2834,7 +2830,6 @@ export interface components {
             lastMessageAt: string;
         };
         ConversationInput: {
-            studentId: string;
             projectId: string;
             groupId: string;
             title: string;
@@ -2847,10 +2842,11 @@ export interface components {
         Message: {
             _id: string;
             conversationId: string;
-            role: components["schemas"]["MessageRole"];
+            /** @enum {string} */
+            role: "STUDENT" | "AI";
             content: string;
             sources: components["schemas"]["MessageSource"][];
-            contingency: components["schemas"]["Contingency"];
+            contingency: boolean;
             /** Format: date-time */
             createdAt: string;
         };
@@ -2868,8 +2864,6 @@ export interface components {
             lastMessageAt: string;
         };
         ThreadInput: {
-            studentId: string;
-            teacherId: string;
             groupId: string;
         };
         DirectMessage: {
@@ -2905,7 +2899,7 @@ export interface components {
             transcript: string;
             answer: string;
             sources: components["schemas"]["MessageSource"][];
-            contingency: components["schemas"]["Contingency"];
+            contingency: boolean;
             action: components["schemas"]["RobotAction"];
             provider: string;
             stub: boolean;
