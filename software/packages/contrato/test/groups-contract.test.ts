@@ -1,10 +1,7 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parse } from "yaml";
+import { at, loadContract } from "./contract-doc";
 
-const doc = parse(
-  readFileSync(new URL("../openapi.yaml", import.meta.url), "utf8")
-) as any;
+const doc = loadContract();
 
 describe("contrato de grupos y proyectos", () => {
   it("declara las rutas principales", () => {
@@ -18,18 +15,18 @@ describe("contrato de grupos y proyectos", () => {
       "/projects/{id}/topics",
       "/topics/{id}"
     ]) {
-      expect(doc.paths[path], path).toBeDefined();
+      expect(at(doc, "paths", path), path).toBeDefined();
     }
   });
 
   it("Group exige código de unión y docente", () => {
-    expect(doc.components.schemas.Group.required).toEqual(
+    expect(at(doc, "components", "schemas", "Group", "required")).toEqual(
       expect.arrayContaining(["joinCode", "teacherId"])
     );
   });
 
   it("Project declara los estados de Fase 1", () => {
-    expect(doc.components.schemas.Project.properties.status.enum).toEqual([
+    expect(at(doc, "components", "schemas", "Project", "properties", "status", "enum")).toEqual([
       "DRAFT",
       "PUBLISHED",
       "ARCHIVED"
@@ -37,12 +34,14 @@ describe("contrato de grupos y proyectos", () => {
   });
 
   it("declara page y limit en las listas paginadas", () => {
-    for (const op of [
-      doc.paths["/groups"].get,
-      doc.paths["/projects"].get,
-      doc.paths["/projects/{id}/topics"].get
-    ]) {
-      const refs = (op.parameters ?? []).map((p: any) => p.$ref);
+    const operations = [
+      at(doc, "paths", "/groups", "get"),
+      at(doc, "paths", "/projects", "get"),
+      at(doc, "paths", "/projects/{id}/topics", "get")
+    ] as Array<{ parameters?: Array<{ $ref?: string }> }>;
+
+    for (const op of operations) {
+      const refs = (op.parameters ?? []).map((parameter) => parameter.$ref);
       expect(refs).toContain("#/components/parameters/Page");
       expect(refs).toContain("#/components/parameters/Limit");
     }
@@ -50,7 +49,7 @@ describe("contrato de grupos y proyectos", () => {
 
   it("las listas paginadas requieren data y meta", () => {
     for (const name of ["GroupList", "ProjectList", "TopicList"]) {
-      expect(doc.components.schemas[name].required).toEqual(
+      expect(at(doc, "components", "schemas", name, "required")).toEqual(
         expect.arrayContaining(["data", "meta"])
       );
     }

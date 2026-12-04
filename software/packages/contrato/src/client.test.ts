@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ApiError, unwrap } from "./client";
+import { unwrap } from "./client";
 
 describe("unwrap", () => {
   it("convierte el error del contrato en ApiError", async () => {
