@@ -8,7 +8,9 @@ function SessionCheckError({ onRetry }: { onRetry: () => void }) {
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
       <h1 className="text-xl font-semibold text-ink">No pudimos comprobar tu sesión.</h1>
       <p className="text-sm text-muted">Revisa tu conexión e inténtalo de nuevo.</p>
-      <Button onClick={onRetry}>Reintentar</Button>
+      <Button size="lg" onClick={onRetry}>
+        Reintentar
+      </Button>
     </main>
   );
 }
