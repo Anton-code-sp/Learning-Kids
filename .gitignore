@@ -46,3 +46,10 @@ software/services/voz/models/
 # Firmware de banco
 robot/firmware-bench/include/bench_config.h
 .pio/
+
+# Frontend
+dev-dist/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.eslintcache
