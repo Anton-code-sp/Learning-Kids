@@ -11,7 +11,8 @@
     "generate": "openapi-typescript openapi.yaml -o src/schema.d.ts",
     "lint": "redocly lint openapi.yaml",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "mock": "tsx mock/server.ts"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
