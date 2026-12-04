@@ -15,6 +15,16 @@ tags:
     description: Proyectos, estados y asignaciones
   - name: Topics
     description: Temas dentro de un proyecto
+  - name: Resources
+    description: Material de texto y PDF del proyecto
+  - name: Activities
+    description: Actividades del proyecto
+  - name: Questions
+    description: Preguntas de una actividad
+  - name: Submissions
+    description: Entregas de los alumnos
+  - name: Feedback
+    description: Retroalimentación del docente
 security:
   - cookieAuth: []
 paths:
@@ -511,6 +521,493 @@ paths:
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
 
+  /projects/{id}/resources:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Resources]
+      summary: Lista el material del proyecto
+      responses:
+        "200":
+          description: Material del proyecto
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Resource" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Resources]
+      summary: Crea material de texto o PDF en el proyecto
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: "#/components/schemas/ResourceInput" }
+      responses:
+        "201":
+          description: Material creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResourceEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /resources/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Resources]
+      summary: Devuelve un material
+      responses:
+        "200":
+          description: Material
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResourceEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Resources]
+      summary: Actualiza un material
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: "#/components/schemas/ResourceInput" }
+      responses:
+        "200":
+          description: Material actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResourceEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Resources]
+      summary: Elimina un material
+      responses:
+        "204": { description: Material eliminado }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /resources/{id}/publish:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Resources]
+      summary: Publica un material
+      responses:
+        "200":
+          description: Material publicado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResourceEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /resources/{id}/unpublish:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Resources]
+      summary: Quita la publicación de un material
+      responses:
+        "200":
+          description: Material despublicado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResourceEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /resources/{id}/file:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Resources]
+      summary: Descarga el PDF de un material con autenticación
+      responses:
+        "200":
+          description: PDF del material
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /projects/{id}/activities:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Activities]
+      summary: Lista las actividades del proyecto
+      responses:
+        "200":
+          description: Actividades del proyecto
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Activity" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Activities]
+      summary: Crea una actividad en el proyecto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ActivityInput" }
+      responses:
+        "201":
+          description: Actividad creada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActivityEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /activities/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Activities]
+      summary: Devuelve una actividad
+      responses:
+        "200":
+          description: Actividad
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActivityEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Activities]
+      summary: Actualiza una actividad
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ActivityInput" }
+      responses:
+        "200":
+          description: Actividad actualizada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActivityEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Activities]
+      summary: Elimina una actividad
+      responses:
+        "204": { description: Actividad eliminada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /activities/{id}/publish:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Activities]
+      summary: Publica una actividad
+      responses:
+        "200":
+          description: Actividad publicada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActivityEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /activities/{id}/close:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Activities]
+      summary: Cierra una actividad
+      responses:
+        "200":
+          description: Actividad cerrada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ActivityEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /activities/{id}/questions:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Questions]
+      summary: Lista las preguntas de la actividad sin la respuesta correcta
+      responses:
+        "200":
+          description: Preguntas sin la respuesta correcta
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Question" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Questions]
+      summary: Agrega una pregunta a la actividad
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/QuestionInput" }
+      responses:
+        "201":
+          description: Pregunta creada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/QuestionWithAnswerEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /activities/{id}/answer-key:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Questions]
+      summary: Devuelve la clave de respuestas para el docente o administrador
+      responses:
+        "200":
+          description: Clave de respuestas
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/QuestionWithAnswer" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /questions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    put:
+      tags: [Questions]
+      summary: Actualiza una pregunta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/QuestionInput" }
+      responses:
+        "200":
+          description: Pregunta actualizada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/QuestionWithAnswerEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Questions]
+      summary: Elimina una pregunta
+      responses:
+        "204": { description: Pregunta eliminada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /activities/{id}/submissions:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Submissions]
+      summary: Entrega la actividad del alumno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SubmissionInput" }
+      responses:
+        "201":
+          description: Entrega creada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SubmissionEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    get:
+      tags: [Submissions]
+      summary: Lista las entregas de la actividad para el docente o administrador
+      responses:
+        "200":
+          description: Entregas de la actividad
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Submission" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /submissions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Submissions]
+      summary: Devuelve una entrega
+      responses:
+        "200":
+          description: Entrega
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SubmissionEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /submissions/{id}/grade:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Submissions]
+      summary: Califica la entrega
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [score]
+              properties:
+                score: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: Entrega calificada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SubmissionEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /submissions/{id}/feedback:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Feedback]
+      summary: Agrega retroalimentación a la entrega
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FeedbackInput" }
+      responses:
+        "201":
+          description: Retroalimentación creada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FeedbackEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      tags: [Feedback]
+      summary: Elimina la retroalimentación de la entrega
+      responses:
+        "204": { description: Retroalimentación eliminada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
 components:
   securitySchemes:
     cookieAuth:
@@ -719,6 +1216,170 @@ components:
       required: [data]
       properties:
         data: { $ref: "#/components/schemas/Topic" }
+
+    ResourceType:
+      type: string
+      enum: [TEXT, PDF]
+    ResourceStatus:
+      type: string
+      enum: [DRAFT, PUBLISHED]
+    Resource:
+      type: object
+      required: [_id, title, type, projectId, topicId, status, createdAt, updatedAt]
+      properties:
+        _id: { type: string }
+        title: { type: string }
+        type: { $ref: "#/components/schemas/ResourceType" }
+        projectId: { type: string }
+        topicId: { type: string }
+        status: { $ref: "#/components/schemas/ResourceStatus" }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        description: { type: string }
+        content: { type: string }
+        fileName: { type: string }
+        mimeType: { type: string }
+        size: { type: integer }
+    ResourceInput:
+      type: object
+      required: [title, type, topicId]
+      properties:
+        title: { type: string, minLength: 1 }
+        type: { $ref: "#/components/schemas/ResourceType" }
+        topicId: { type: string }
+        description: { type: string }
+        content: { type: string }
+        file: { type: string, format: binary }
+    ResourceEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Resource" }
+    Activity:
+      type: object
+      required: [_id, title, instructions, type, projectId, topicId, teacherId, status, createdAt, updatedAt]
+      properties:
+        _id: { type: string }
+        title: { type: string }
+        instructions: { type: string }
+        type: { type: string, enum: [QUIZ] }
+        projectId: { type: string }
+        topicId: { type: string }
+        teacherId: { type: string }
+        status: { type: string, enum: [DRAFT, PUBLISHED, CLOSED] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ActivityInput:
+      type: object
+      required: [title, instructions, type, topicId]
+      properties:
+        title: { type: string, minLength: 1 }
+        instructions: { type: string }
+        type: { type: string, enum: [QUIZ] }
+        topicId: { type: string }
+    ActivityEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Activity" }
+    QuestionType:
+      type: string
+      enum: [MULTIPLE_CHOICE, TRUE_FALSE, OPEN]
+    Question:
+      type: object
+      required: [_id, prompt, type, points, order]
+      properties:
+        _id: { type: string }
+        prompt: { type: string }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        points: { type: integer, minimum: 0 }
+        order: { type: integer }
+        options:
+          type: array
+          items: { type: string }
+    QuestionWithAnswer:
+      type: object
+      required: [_id, prompt, type, points, order, correctAnswer]
+      properties:
+        _id: { type: string }
+        prompt: { type: string }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        points: { type: integer, minimum: 0 }
+        order: { type: integer }
+        options:
+          type: array
+          items: { type: string }
+        correctAnswer: { type: string }
+    QuestionInput:
+      type: object
+      required: [prompt, type, points]
+      properties:
+        prompt: { type: string, minLength: 1 }
+        type: { $ref: "#/components/schemas/QuestionType" }
+        points: { type: integer, minimum: 0 }
+        options:
+          type: array
+          items: { type: string }
+        correctAnswer: { type: string }
+        order: { type: integer }
+    QuestionWithAnswerEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/QuestionWithAnswer" }
+    SubmissionAnswer:
+      type: object
+      required: [questionId, answer]
+      properties:
+        questionId: { type: string }
+        answer: { type: string }
+    Submission:
+      type: object
+      required: [_id, activityId, studentId, groupId, answers, status, score, maxScore, submittedAt]
+      properties:
+        _id: { type: string }
+        activityId: { type: string }
+        studentId: { type: string }
+        groupId: { type: string }
+        answers:
+          type: array
+          items: { $ref: "#/components/schemas/SubmissionAnswer" }
+        status: { type: string, enum: [SUBMITTED, GRADED] }
+        score: { type: integer }
+        maxScore: { type: integer }
+        submittedAt: { type: string, format: date-time }
+    SubmissionInput:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          type: array
+          items: { $ref: "#/components/schemas/SubmissionAnswer" }
+    SubmissionEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Submission" }
+    Feedback:
+      type: object
+      required: [_id, submissionId, teacherId, comment, createdAt, updatedAt]
+      properties:
+        _id: { type: string }
+        submissionId: { type: string }
+        teacherId: { type: string }
+        comment: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    FeedbackInput:
+      type: object
+      required: [comment]
+      properties:
+        comment: { type: string, minLength: 1 }
+    FeedbackEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Feedback" }
 
   responses:
     BadRequest:
