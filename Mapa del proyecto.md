@@ -32,6 +32,7 @@ constitución.
 ## 2. Arquitectura e IA
 
 - [[modelo-datos]] — entidades, relaciones e índices.
+- [[arquitectura-frontend|Arquitectura frontend]] — apps, monorepo, contrato, auth y PWA.
 - [[flujos]] — recorridos del docente, alumno, IA, mensajería y robot.
 - [[contrato-api]] — convenciones y mapa de endpoints.
 - [[ia-consulta|IA — cómo consultar]] — qué puede y qué no puede consultar la IA.
