@@ -7,6 +7,14 @@ servers:
   - url: /api
 tags:
   - name: Auth
+  - name: Educational Fields
+    description: Campos educativos disponibles
+  - name: Groups
+    description: Grupos académicos y membresía
+  - name: Projects
+    description: Proyectos, estados y asignaciones
+  - name: Topics
+    description: Temas dentro de un proyecto
 security:
   - cookieAuth: []
 paths:
@@ -70,6 +78,430 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/UserEnvelope" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+  /educational-fields:
+    get:
+      tags: [Educational Fields]
+      summary: Lista los campos educativos activos
+      responses:
+        "200":
+          description: Campos educativos
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/EducationalField" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /groups:
+    get:
+      tags: [Groups]
+      summary: Lista los grupos del docente
+      responses:
+        "200":
+          description: Grupos paginados
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GroupList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Groups]
+      summary: Crea un grupo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GroupInput" }
+      responses:
+        "201":
+          description: Grupo creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GroupEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /groups/join:
+    post:
+      tags: [Groups]
+      summary: Une al alumno a un grupo con su código
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JoinGroupRequest" }
+      responses:
+        "200":
+          description: Grupo unido
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GroupEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /groups/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Groups]
+      summary: Devuelve un grupo
+      responses:
+        "200":
+          description: Grupo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GroupEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Groups]
+      summary: Actualiza un grupo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GroupInput" }
+      responses:
+        "200":
+          description: Grupo actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GroupEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      tags: [Groups]
+      summary: Elimina un grupo
+      responses:
+        "204": { description: Grupo eliminado }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /groups/{id}/members:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Groups]
+      summary: Lista los miembros del grupo
+      responses:
+        "200":
+          description: Miembros del grupo
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/GroupMember" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Groups]
+      summary: Agrega un miembro al grupo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId]
+              properties:
+                userId: { type: string }
+      responses:
+        "201": { description: Miembro agregado }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /groups/{id}/members/{userId}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+      - name: userId
+        in: path
+        required: true
+        schema: { type: string }
+    delete:
+      tags: [Groups]
+      summary: Quita un miembro del grupo
+      responses:
+        "204": { description: Miembro eliminado }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /groups/{id}/rotate-code:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Groups]
+      summary: Rota el código de unión del grupo
+      responses:
+        "200":
+          description: Código rotado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GroupEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /projects:
+    get:
+      tags: [Projects]
+      summary: Lista los proyectos
+      responses:
+        "200":
+          description: Proyectos paginados
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Projects]
+      summary: Crea un proyecto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectInput" }
+      responses:
+        "201":
+          description: Proyecto creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /projects/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Projects]
+      summary: Devuelve un proyecto
+      responses:
+        "200":
+          description: Proyecto
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Projects]
+      summary: Actualiza un proyecto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectInput" }
+      responses:
+        "200":
+          description: Proyecto actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      tags: [Projects]
+      summary: Elimina un proyecto
+      responses:
+        "204": { description: Proyecto eliminado }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /projects/{id}/publish:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Projects]
+      summary: Publica un proyecto
+      responses:
+        "200":
+          description: Proyecto publicado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /projects/{id}/archive:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Projects]
+      summary: Archiva un proyecto
+      responses:
+        "200":
+          description: Proyecto archivado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /projects/{id}/assignments:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      tags: [Projects]
+      summary: Asigna el proyecto a un grupo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [groupId]
+              properties:
+                groupId: { type: string }
+      responses:
+        "201": { description: Asignación creada }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /projects/{id}/assignments/{groupId}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+      - name: groupId
+        in: path
+        required: true
+        schema: { type: string }
+    delete:
+      tags: [Projects]
+      summary: Quita la asignación del grupo
+      responses:
+        "204": { description: Asignación eliminada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /projects/{id}/topics:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Topics]
+      summary: Lista los temas del proyecto
+      responses:
+        "200":
+          description: Temas paginados
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TopicList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Topics]
+      summary: Crea un tema en el proyecto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TopicInput" }
+      responses:
+        "201":
+          description: Tema creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TopicEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /topics/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    put:
+      tags: [Topics]
+      summary: Actualiza un tema
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TopicInput" }
+      responses:
+        "200":
+          description: Tema actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TopicEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    delete:
+      tags: [Topics]
+      summary: Elimina un tema
+      responses:
+        "204": { description: Tema eliminado }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
 components:
   securitySchemes:
     cookieAuth:
@@ -125,6 +557,144 @@ components:
       required: [data]
       properties:
         data: { $ref: "#/components/schemas/User" }
+    EducationalField:
+      type: object
+      required: [_id, name, active]
+      properties:
+        _id: { type: string }
+        name: { type: string }
+        active: { type: boolean }
+        description: { type: string }
+    Group:
+      type: object
+      required: [_id, name, grade, schoolYear, joinCode, teacherId, active, createdAt, updatedAt]
+      properties:
+        _id: { type: string }
+        name: { type: string }
+        grade: { type: string }
+        schoolYear: { type: string }
+        joinCode: { type: string }
+        teacherId: { type: string }
+        active: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    GroupInput:
+      type: object
+      required: [name, grade, schoolYear]
+      properties:
+        name: { type: string, minLength: 1 }
+        grade: { type: string }
+        schoolYear: { type: string }
+    GroupMember:
+      type: object
+      required: [userId, name, username, joinedAt]
+      properties:
+        userId: { type: string }
+        name: { type: string }
+        username: { type: string }
+        joinedAt: { type: string, format: date-time }
+    JoinGroupRequest:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, minLength: 1 }
+    Project:
+      type: object
+      required: [_id, name, description, grade, educationalFieldId, teacherId, status, createdAt, updatedAt]
+      properties:
+        _id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        grade: { type: string }
+        educationalFieldId: { type: string }
+        teacherId: { type: string }
+        status: { type: string, enum: [DRAFT, PUBLISHED, ARCHIVED] }
+        axis: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ProjectInput:
+      type: object
+      required: [name, description, grade, educationalFieldId]
+      properties:
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        grade: { type: string }
+        educationalFieldId: { type: string }
+        axis: { type: string }
+    ProjectAssignment:
+      type: object
+      required: [_id, projectId, groupId, assignedBy, active, assignedAt]
+      properties:
+        _id: { type: string }
+        projectId: { type: string }
+        groupId: { type: string }
+        assignedBy: { type: string }
+        active: { type: boolean }
+        assignedAt: { type: string, format: date-time }
+    Topic:
+      type: object
+      required: [_id, projectId, name, description, order, createdAt]
+      properties:
+        _id: { type: string }
+        projectId: { type: string }
+        name: { type: string }
+        description: { type: string }
+        order: { type: integer }
+        createdAt: { type: string, format: date-time }
+    TopicInput:
+      type: object
+      required: [name, description]
+      properties:
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        order: { type: integer }
+    PaginationMeta:
+      type: object
+      required: [page, limit, total]
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+    GroupList:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Group" }
+        meta: { $ref: "#/components/schemas/PaginationMeta" }
+    ProjectList:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Project" }
+        meta: { $ref: "#/components/schemas/PaginationMeta" }
+    TopicList:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Topic" }
+        meta: { $ref: "#/components/schemas/PaginationMeta" }
+    GroupEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Group" }
+    ProjectEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Project" }
+    TopicEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Topic" }
+
   responses:
     BadRequest:
       description: Datos inválidos
