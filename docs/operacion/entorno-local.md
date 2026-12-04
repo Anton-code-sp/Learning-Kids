@@ -2,8 +2,9 @@
 
 ## Requisitos
 
-- Node.js 20 o superior.
-- MongoDB local o MongoDB Atlas.
+- Node.js 22.22.2 o superior (se recomienda 24 LTS). Vite 8, Vitest 5, jsdom 31
+  y React Router 8 no corren en Node 20, que ya está fuera de soporte.
+- MongoDB local o MongoDB Atlas (solo para la API real; el mock no lo necesita).
 - Docker Desktop (opcional, para el servicio de voz).
 - Python 3.12 (solo si se corre la voz sin Docker).
 - Git.
@@ -61,15 +62,52 @@ Piper es opcional.
   de la Fase 1. Debe crear docente, grupos, alumnos, proyecto, material,
   actividad y conversación de ejemplo.
 
-## Apps
+## Apps web (monorepo)
 
-- Docente: `cd software/apps/docente-web && npm install && npm run dev`.
-- Alumno (PWA): `cd software/apps/estudiante-pwa && npm install && npm run dev`.
-- Build de la PWA: `npm run build` y servir `dist/` por HTTPS o `localhost`.
-- La PWA debe tener manifest, iconos y service worker para ser instalable.
+Una sola instalación desde la raíz cubre las dos apps y los paquetes
+compartidos:
 
-Ambas están pendientes de crear. Hasta entonces, la API se prueba con `npm test`
-y con un cliente HTTP. La app del alumno no requiere Android Studio ni Xcode.
+```bash
+npm install
+npm run mock           # terminal 1: API simulada
+npm run dev:docente    # terminal 2: app del docente
+npm run dev:estudiante # terminal 3: PWA del alumno
+```
+
+| Proceso | URL | Puerto |
+|---|---|---|
+| Mock de la API | `http://localhost:3001` | 3001 |
+| App docente (Vite) | `http://localhost:5173` | 5173 |
+| PWA del alumno (Vite) | `http://localhost:5174` | 5174 |
+
+Las apps proxean `/api` al mock (`http://localhost:3001`), así que no
+necesitan CORS ni MongoDB. La API real escucha en 3000 y se cambia el destino
+del proxy cuando se integre.
+
+### Credenciales de la demo
+
+| Usuario | Rol | Contraseña |
+|---|---|---|
+| `ana.docente` | Docente de 6.º A y 6.º B | `Demo1234!` |
+| `beto.docente` | Docente de 6.º C | `Demo1234!` |
+| `alumno.6a` | Alumno de 6.º A | `Demo1234!` |
+| `alumno.6b` | Alumno de 6.º B | `Demo1234!` |
+
+Los datos se reinician cada vez que se levanta el mock.
+
+### PWA: build y preview
+
+El service worker está apagado en desarrollo; para probar la instalación hay
+que compilar y servir `dist/`:
+
+```bash
+npm run build -w @learning-kids/estudiante-pwa
+npm run preview -w @learning-kids/estudiante-pwa -- --port 4174 --strictPort
+```
+
+Abrir `http://localhost:4174/alumno/`. El build usa `base: "/alumno/"`; en
+los E2E, Playwright compila y sirve ambos previews (4173 para docente y 4174
+para alumno) junto con el mock. La PWA no requiere Android Studio ni Xcode.
 
 ## Robot
 
@@ -113,15 +151,24 @@ firmware el mismo token. Es solo para banco; ver
 
 ## Contrato
 
-El contrato vivirá en `software/packages/contrato/openapi.yaml`. Mientras no
-exista, la referencia es `docs/arquitectura/contrato-api.md`.
+La fuente de verdad es `software/packages/contrato/openapi.yaml`;
+`docs/arquitectura/contrato-api.md` es el resumen legible. Comandos:
+
+```bash
+npm run generate -w @learning-kids/contrato  # regenera src/schema.d.ts
+npm run lint -w @learning-kids/contrato      # Redocly lint del OpenAPI
+npm test -w @learning-kids/contrato          # pruebas de contrato
+npm run mock                                 # servidor simulado en 3001
+```
+
+Nunca se edita `src/schema.d.ts` a mano.
 
 ## Problemas comunes
 
 | Síntoma | Causa probable |
 |---|---|
 | `ECONNREFUSED 27017` | MongoDB no está corriendo |
-| `401` en todo | Falta `Authorization: Bearer` o el token expiró |
+| `401` en todo | Falta la cookie `lk_session`, expiró o el mock se reinició |
 | `503` en IA | Falta `OPENROUTER_API_KEY` |
 | La voz tarda la primera vez | Se está descargando el modelo de Whisper |
 | `docker compose` no encuentra la voz | Ejecutar desde `software/services/api` |

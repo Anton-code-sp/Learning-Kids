@@ -7,5 +7,6 @@
 | [`contrato-api.md`](contrato-api.md) | Convenciones y mapa de endpoints |
 | [`arquitectura-frontend.md`](arquitectura-frontend.md) | Apps, monorepo, contrato, autenticación, PWA y despliegue |
 
-El contrato formal vivirá en `software/packages/contrato/openapi.yaml`.
-La implementación de cada servicio vive en `software/`.
+El contrato formal vive en `software/packages/contrato/openapi.yaml` y es la
+fuente de verdad de tipos, cliente, mock y pruebas. La implementación de cada
+servicio vive en `software/`.

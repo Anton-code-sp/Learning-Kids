@@ -74,7 +74,7 @@ La decisión central es: **dos aplicaciones desplegables, un solo repositorio, u
 
 - **Constitución:** principios I a X de `Declaraciones.md`; en particular, contenido controlado por el docente, seguridad de menores y API como único punto de integración.
 - **Alcance:** solo lo que cierra el ciclo académico de `docs/producto/alcance-fase-1.md`.
-- **Stack:** React + TypeScript + Vite (ADR-007). Node.js 20 o superior. npm como gestor.
+- **Stack:** React + TypeScript + Vite (ADR-007). Node.js 22.22.2 o superior (se recomienda 24 LTS). npm como gestor. El piso lo exige el toolchain instalado: Vite 8, Vitest 5, jsdom 31 y React Router 8 no corren en Node 20, que ya está fuera de soporte.
 - **API existente:** Node/Express + MongoDB; hoy usa Bearer y rutas heredadas. La migración al contrato nuevo es un plan aparte.
 - **Idioma:** español de México; en la app del alumno, lenguaje de sexto grado, frases cortas y sin tecnicismos.
 - **Privacidad:** datos personales mínimos; sin nombres, correos ni conversaciones de otros alumnos en respuestas de IA ni en logs del cliente.

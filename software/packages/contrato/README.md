@@ -44,3 +44,25 @@ npm run typecheck -w @learning-kids/contrato  # TypeScript estricto
 Las pruebas de contrato (`test/`) validan decisiones del contrato que no se
 pueden inferir de la mera sintaxis de OpenAPI: el nombre de la cookie, la
 ausencia del token en el cuerpo y las rutas expuestas.
+
+## Mock
+
+`mock/` es un servidor Express en memoria para desarrollar las apps sin la API
+real. Nunca se despliega en producción.
+
+```bash
+npm run mock   # desde la raíz; escucha en http://localhost:3001
+```
+
+Implementa login, registro, logout, `/auth/me`, grupos, unión por código y
+proyectos con las mismas reglas de cookie y aislamiento del contrato. Las
+credenciales de la demo son `ana.docente`, `alumno.6a` o `alumno.6b` con
+`Demo1234!`. Detalles en [`mock/README.md`](mock/README.md).
+
+## Envolventes
+
+- Éxito simple: `{ "data": T }`.
+- Listas: `{ "data": T[], "meta": { "page", "limit", "total" } }`.
+- Error: `{ "message", "code", "details"? }`.
+
+El OpenAPI es la fuente de verdad; este README solo lo resume.

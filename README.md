@@ -17,9 +17,9 @@ El mapa del segundo cerebro está en
 | `docs/` | Producto, decisiones, especificaciones, arquitectura y operación | Fase 1 definida |
 | `software/services/api/` | API REST Node/Express + MongoDB | Funciona (45 pruebas) |
 | `software/services/voz/` | Servicio Python de STT/TTS | Funciona en Docker |
-| `software/apps/docente-web/` | Plataforma del docente (React + TS) | Pendiente |
-| `software/apps/estudiante-pwa/` | App del estudiante (PWA, React + TS) | Pendiente |
-| `software/packages/contrato/` | OpenAPI, tipos y simulación del robot | Pendiente |
+| `software/apps/docente-web/` | Plataforma del docente (React + TS) | Esqueleto funcional contra el mock |
+| `software/apps/estudiante-pwa/` | App del estudiante (PWA, React + TS) | PWA shell funcional contra el mock |
+| `software/packages/contrato/` | OpenAPI 3.1, tipos, cliente y mock | Contrato y mock funcionan |
 | `robot/electronica/` | Esquemas KiCad y netlist | Diseño avanzado |
 | `robot/mecanica/` | FreeCAD, STEP y STL | Diseño avanzado |
 | `robot/firmware/` | Firmware de producción del ESP32-S3 | Pendiente |
@@ -40,6 +40,25 @@ entregable tiene su especificación en
 demo de [`docs/operacion/demo-fase-1.md`](docs/operacion/demo-fase-1.md).
 
 ## Empezar
+
+### Apps web
+
+Requiere Node.js 22.22.2 o superior (se recomienda 24 LTS). El piso lo impone
+el toolchain instalado: Vite 8, Vitest 5, jsdom 31 y React Router 8 no corren
+en Node 20, que además ya está fuera de soporte.
+
+Desde la raíz:
+
+```bash
+npm install
+npm run mock           # API simulada en http://localhost:3001
+npm run dev:docente    # http://localhost:5173
+npm run dev:estudiante # http://localhost:5174
+```
+
+Credenciales de la demo: `ana.docente`, `alumno.6a` o `alumno.6b` con
+`Demo1234!`. La PWA se prueba con `build + preview`; los detalles están en
+[`docs/operacion/entorno-local.md`](docs/operacion/entorno-local.md).
 
 ### API
 
@@ -76,6 +95,7 @@ simulada: `VOICE_PROVIDER=stub docker compose up --build`.
 - [`Mapa del proyecto`](Mapa%20del%20proyecto.md) — entrada del segundo cerebro en Obsidian.
 - [`docs/arquitectura/ia-consulta.md`](docs/arquitectura/ia-consulta.md) — cómo consulta la IA y qué fuentes usa.
 - [`docs/arquitectura/arquitectura-frontend.md`](docs/arquitectura/arquitectura-frontend.md) — apps, contrato, autenticación y PWA.
+- [`docs/decisiones/ADR-009-autenticacion-cookie.md`](docs/decisiones/ADR-009-autenticacion-cookie.md) — sesión de personas con cookie httpOnly.
 - [`docs/superpowers/plans/2026-12-03-frontend-fundacion.md`](docs/superpowers/plans/2026-12-03-frontend-fundacion.md) — plan ejecutable de la fundación.
 - [`docs/producto/alcance-fase-1.md`](docs/producto/alcance-fase-1.md) — alcance de la Fase 1.
 - [`docs/especificaciones/`](docs/especificaciones/) — una especificación por entregable.

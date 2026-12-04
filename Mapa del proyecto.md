@@ -75,6 +75,7 @@ constitución.
 - [[ADR-006-mensajeria-delgada|ADR-006 — Mensajería delgada]]
 - [[ADR-007-pwa-app-estudiante|ADR-007 — App estudiante PWA]]
 - [[ADR-008-harness-ia-unico|ADR-008 — Harness de IA único]]
+- [[ADR-009-autenticacion-cookie|ADR-009 — Autenticación con cookie httpOnly]]
 
 ## 6. Robot
 

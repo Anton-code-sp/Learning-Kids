@@ -1,18 +1,23 @@
 # Contrato de API — Fase 1
 
-**Fuente de verdad:** `software/packages/contrato/openapi.yaml` (pendiente de
-crear). Este documento resume el contrato; si hay discrepancia, manda el
-OpenAPI.
+**Fuente de verdad:** `software/packages/contrato/openapi.yaml`. Este
+documento resume el contrato; si hay discrepancia, manda el OpenAPI. Los tipos,
+el cliente HTTP, el mock y las pruebas de contrato salen de ese archivo.
 
 ## Convenciones
 
 - Base: `/api`.
 - Formato: JSON UTF-8; fechas ISO 8601; ids como string de ObjectId.
-- Autenticación de personas: `Authorization: Bearer <jwt>`.
+- Autenticación de personas: cookie `lk_session` (JWT dentro de la cookie
+  `HttpOnly`, `SameSite=Lax` y `Secure` en producción). El token no viaja
+  en el cuerpo de la respuesta.
 - Autenticación de servicio: `x-api-key`.
 - Autenticación de robot: `x-device-token`.
-- Paginación: `?page=1&limit=20`; respuesta
-  `{ data, meta: { page, limit, total } }`.
+- `Authorization: Bearer` queda solo para herramientas locales, no para las
+  apps.
+- Éxito simple: `{ "data": T }`.
+- Listas: `{ "data": T[], "meta": { "page", "limit", "total" } }`.
+- Paginación: `?page=1&limit=20`; 20 elementos por defecto.
 - Errores:
   ```json
   { "message": "Texto para la persona", "code": "CODIGO_ESTABLE", "details": [] }
@@ -26,9 +31,16 @@ OpenAPI.
 
 | Método | Ruta | Acceso |
 |---|---|---|
-| POST | `/auth/register` | Público (solo STUDENT) |
-| POST | `/auth/login` | Público |
-| GET | `/auth/me` | JWT |
+| POST | `/auth/register` | Público (solo STUDENT); establece la cookie |
+| POST | `/auth/login` | Público; establece la cookie |
+| POST | `/auth/logout` | Cookie; borra la sesión y responde `204` |
+| GET | `/auth/me` | Cookie; devuelve el usuario o `401` |
+
+La cookie se llama `lk_session`; es `HttpOnly`, `SameSite=Lax`,
+`Path=/` y `Secure` en producción. Su `Max-Age` es el de
+`JWT_EXPIRES_IN` (8 h por defecto). Las apps mandan
+`credentials: "include"`; ninguna guarda el token. Ver
+[`ADR-009`](../decisiones/ADR-009-autenticacion-cookie.md).
 
 ### Administración (sin interfaz web)
 
@@ -105,6 +117,7 @@ OpenAPI.
 | POST | `/activities/:id/publish` | Autor |
 | POST | `/activities/:id/close` | Autor |
 | GET | `/activities/:id/questions` | Autor, admin; alumno sin respuestas correctas |
+| GET | `/activities/:id/answer-key` | Autor, admin; nunca el alumno |
 | POST | `/activities/:id/questions` | Autor |
 | PUT | `/questions/:id` | Autor |
 | DELETE | `/questions/:id` | Autor |
