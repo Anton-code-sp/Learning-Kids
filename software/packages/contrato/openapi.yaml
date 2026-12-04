@@ -25,6 +25,12 @@ tags:
     description: Entregas de los alumnos
   - name: Feedback
     description: Retroalimentación del docente
+  - name: Chat
+    description: Conversaciones del asistente con los alumnos
+  - name: Messaging
+    description: Hilos de mensajería directa entre alumnos y docentes
+  - name: Robot
+    description: Comandos, estado y preguntas al robot
 security:
   - cookieAuth: []
 paths:
@@ -1007,6 +1013,224 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
+  /robot/commands:
+    post:
+      tags: [Robot]
+      summary: Envía un comando de movimiento al robot
+      security:
+        - deviceToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RobotCommandRequest" }
+      responses:
+        "200":
+          description: Comando recibido
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RobotCommandRequest" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /robot/state:
+    get:
+      tags: [Robot]
+      summary: Devuelve el estado actual del robot
+      security:
+        - deviceToken: []
+      responses:
+        "200":
+          description: Estado del robot
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RobotState" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /robot/ask:
+    post:
+      tags: [Robot]
+      summary: Responde una pregunta de voz o texto al robot
+      security:
+        - deviceToken: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: "#/components/schemas/RobotAskAudioRequest" }
+          application/json:
+            schema: { $ref: "#/components/schemas/RobotAskQuestionRequest" }
+      responses:
+        "200":
+          description: Respuesta del robot
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RobotAskResponse" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /conversations:
+    get:
+      tags: [Chat]
+      summary: Lista las conversaciones del alumno
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Conversaciones paginadas
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConversationList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Chat]
+      summary: Crea una conversación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ConversationInput" }
+      responses:
+        "201":
+          description: Conversación creada
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConversationEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /conversations/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Chat]
+      summary: Devuelve una conversación
+      responses:
+        "200":
+          description: Conversación
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConversationEnvelope" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /conversations/{id}/messages:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Chat]
+      summary: Lista los mensajes de la conversación
+      responses:
+        "200":
+          description: Mensajes de la conversación
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Chat]
+      summary: Envía un mensaje al asistente en la conversación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SendMessageRequest" }
+      responses:
+        "201":
+          description: Mensaje creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /threads:
+    get:
+      tags: [Messaging]
+      summary: Lista los hilos de mensajería directa
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Hilos paginados
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ThreadList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Messaging]
+      summary: Crea un hilo de mensajería directa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ThreadInput" }
+      responses:
+        "201":
+          description: Hilo creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ThreadEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /threads/{id}/messages:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [Messaging]
+      summary: Lista los mensajes directos del hilo
+      responses:
+        "200":
+          description: Mensajes directos del hilo
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DirectMessageList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Messaging]
+      summary: Envía un mensaje directo al hilo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SendDirectMessageRequest" }
+      responses:
+        "201":
+          description: Mensaje directo creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DirectMessageEnvelope" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
 
 components:
   securitySchemes:
@@ -1014,6 +1238,10 @@ components:
       type: apiKey
       in: cookie
       name: lk_session
+    deviceToken:
+      type: apiKey
+      in: header
+      name: x-device-token
   parameters:
     Page:
       name: page
@@ -1380,6 +1608,206 @@ components:
       required: [data]
       properties:
         data: { $ref: "#/components/schemas/Feedback" }
+
+    MessageRole:
+      type: string
+      enum: [USER, ASSISTANT, SYSTEM]
+    Contingency:
+      type: string
+      enum: [NONE, KB, MODEL, STUB]
+    StudentSummary:
+      type: object
+      required: [_id, name, username]
+      properties:
+        _id: { type: string }
+        name: { type: string }
+        username: { type: string }
+    Conversation:
+      type: object
+      required: [_id, studentId, projectId, groupId, title, createdAt, lastMessageAt]
+      properties:
+        _id: { type: string }
+        studentId: { type: string }
+        projectId: { type: string }
+        groupId: { type: string }
+        title: { type: string }
+        createdAt: { type: string, format: date-time }
+        lastMessageAt: { type: string, format: date-time }
+    ConversationSummary:
+      type: object
+      required: [_id, title, student, projectId, groupId, lastMessageAt]
+      properties:
+        _id: { type: string }
+        title: { type: string }
+        student: { $ref: "#/components/schemas/StudentSummary" }
+        projectId: { type: string }
+        groupId: { type: string }
+        lastMessageAt: { type: string, format: date-time }
+    ConversationInput:
+      type: object
+      required: [studentId, projectId, groupId, title]
+      properties:
+        studentId: { type: string }
+        projectId: { type: string }
+        groupId: { type: string }
+        title: { type: string, minLength: 1 }
+    MessageSource:
+      type: object
+      required: [resourceId, title, topicId]
+      properties:
+        resourceId: { type: string }
+        title: { type: string }
+        topicId: { type: string }
+    Message:
+      type: object
+      required: [_id, conversationId, role, content, sources, contingency, createdAt]
+      properties:
+        _id: { type: string }
+        conversationId: { type: string }
+        role: { $ref: "#/components/schemas/MessageRole" }
+        content: { type: string }
+        sources:
+          type: array
+          items: { $ref: "#/components/schemas/MessageSource" }
+        contingency: { $ref: "#/components/schemas/Contingency" }
+        createdAt: { type: string, format: date-time }
+    SendMessageRequest:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, minLength: 1 }
+    Thread:
+      type: object
+      required: [_id, studentId, teacherId, groupId, createdAt, lastMessageAt]
+      properties:
+        _id: { type: string }
+        studentId: { type: string }
+        teacherId: { type: string }
+        groupId: { type: string }
+        createdAt: { type: string, format: date-time }
+        lastMessageAt: { type: string, format: date-time }
+    ThreadInput:
+      type: object
+      required: [studentId, teacherId, groupId]
+      properties:
+        studentId: { type: string }
+        teacherId: { type: string }
+        groupId: { type: string }
+    DirectMessage:
+      type: object
+      required: [_id, threadId, senderId, content, createdAt]
+      properties:
+        _id: { type: string }
+        threadId: { type: string }
+        senderId: { type: string }
+        content: { type: string }
+        createdAt: { type: string, format: date-time }
+    SendDirectMessageRequest:
+      type: object
+      required: [content]
+      properties:
+        content: { type: string, minLength: 1 }
+    RobotAction:
+      type: string
+      enum: [AVANZAR, RETROCEDER, GIRAR_IZQUIERDA, GIRAR_DERECHA, SALUDAR, DETENER]
+    RobotCommandRequest:
+      type: object
+      required: [action]
+      properties:
+        action: { $ref: "#/components/schemas/RobotAction" }
+    RobotState:
+      type: object
+      required: [deviceId, groupId, projectId, actions, active]
+      properties:
+        deviceId: { type: string }
+        groupId: { type: string }
+        projectId: { type: string }
+        actions:
+          type: array
+          items: { $ref: "#/components/schemas/RobotAction" }
+        active: { type: boolean }
+    RobotAudio:
+      type: object
+      required: [format, mimeType, encoding, data]
+      properties:
+        format: { type: string }
+        mimeType: { type: string }
+        encoding: { type: string }
+        data: { type: string }
+    RobotAskResponse:
+      type: object
+      required: [transcript, answer, sources, contingency, action, provider, stub]
+      properties:
+        transcript: { type: string }
+        answer: { type: string }
+        sources:
+          type: array
+          items: { $ref: "#/components/schemas/MessageSource" }
+        contingency: { $ref: "#/components/schemas/Contingency" }
+        action: { $ref: "#/components/schemas/RobotAction" }
+        provider: { type: string }
+        stub: { type: boolean }
+        audio: { $ref: "#/components/schemas/RobotAudio" }
+    RobotAskAudioRequest:
+      type: object
+      properties:
+        audio: { type: string, format: binary }
+        question: { type: string }
+    RobotAskQuestionRequest:
+      type: object
+      required: [question]
+      properties:
+        question: { type: string, minLength: 1 }
+    ConversationList:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/ConversationSummary" }
+        meta: { $ref: "#/components/schemas/PaginationMeta" }
+    MessageList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Message" }
+    ThreadList:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Thread" }
+        meta: { $ref: "#/components/schemas/PaginationMeta" }
+    DirectMessageList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/DirectMessage" }
+    ConversationEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Conversation" }
+    MessageEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Message" }
+    ThreadEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/Thread" }
+    DirectMessageEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/DirectMessage" }
 
   responses:
     BadRequest:

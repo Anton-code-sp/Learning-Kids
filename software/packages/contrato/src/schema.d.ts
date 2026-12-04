@@ -2068,6 +2068,464 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/robot/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Envía un comando de movimiento al robot */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RobotCommandRequest"];
+                };
+            };
+            responses: {
+                /** @description Comando recibido */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RobotCommandRequest"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/robot/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Devuelve el estado actual del robot */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Estado del robot */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RobotState"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/robot/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Responde una pregunta de voz o texto al robot */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": components["schemas"]["RobotAskAudioRequest"];
+                    "application/json": components["schemas"]["RobotAskQuestionRequest"];
+                };
+            };
+            responses: {
+                /** @description Respuesta del robot */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RobotAskResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista las conversaciones del alumno */
+        get: {
+            parameters: {
+                query?: {
+                    page?: components["parameters"]["Page"];
+                    limit?: components["parameters"]["Limit"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Conversaciones paginadas */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ConversationList"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Crea una conversación */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ConversationInput"];
+                };
+            };
+            responses: {
+                /** @description Conversación creada */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ConversationEnvelope"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** Devuelve una conversación */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Conversación */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ConversationEnvelope"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** Lista los mensajes de la conversación */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Mensajes de la conversación */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MessageList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        /** Envía un mensaje al asistente en la conversación */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SendMessageRequest"];
+                };
+            };
+            responses: {
+                /** @description Mensaje creado */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MessageEnvelope"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista los hilos de mensajería directa */
+        get: {
+            parameters: {
+                query?: {
+                    page?: components["parameters"]["Page"];
+                    limit?: components["parameters"]["Limit"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Hilos paginados */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ThreadList"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Crea un hilo de mensajería directa */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ThreadInput"];
+                };
+            };
+            responses: {
+                /** @description Hilo creado */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ThreadEnvelope"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/threads/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /** Lista los mensajes directos del hilo */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Mensajes directos del hilo */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DirectMessageList"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        /** Envía un mensaje directo al hilo */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SendDirectMessageRequest"];
+                };
+            };
+            responses: {
+                /** @description Mensaje directo creado */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DirectMessageEnvelope"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2345,6 +2803,147 @@ export interface components {
         };
         FeedbackEnvelope: {
             data: components["schemas"]["Feedback"];
+        };
+        /** @enum {string} */
+        MessageRole: "USER" | "ASSISTANT" | "SYSTEM";
+        /** @enum {string} */
+        Contingency: "NONE" | "KB" | "MODEL" | "STUB";
+        StudentSummary: {
+            _id: string;
+            name: string;
+            username: string;
+        };
+        Conversation: {
+            _id: string;
+            studentId: string;
+            projectId: string;
+            groupId: string;
+            title: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            lastMessageAt: string;
+        };
+        ConversationSummary: {
+            _id: string;
+            title: string;
+            student: components["schemas"]["StudentSummary"];
+            projectId: string;
+            groupId: string;
+            /** Format: date-time */
+            lastMessageAt: string;
+        };
+        ConversationInput: {
+            studentId: string;
+            projectId: string;
+            groupId: string;
+            title: string;
+        };
+        MessageSource: {
+            resourceId: string;
+            title: string;
+            topicId: string;
+        };
+        Message: {
+            _id: string;
+            conversationId: string;
+            role: components["schemas"]["MessageRole"];
+            content: string;
+            sources: components["schemas"]["MessageSource"][];
+            contingency: components["schemas"]["Contingency"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        SendMessageRequest: {
+            content: string;
+        };
+        Thread: {
+            _id: string;
+            studentId: string;
+            teacherId: string;
+            groupId: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            lastMessageAt: string;
+        };
+        ThreadInput: {
+            studentId: string;
+            teacherId: string;
+            groupId: string;
+        };
+        DirectMessage: {
+            _id: string;
+            threadId: string;
+            senderId: string;
+            content: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        SendDirectMessageRequest: {
+            content: string;
+        };
+        /** @enum {string} */
+        RobotAction: "AVANZAR" | "RETROCEDER" | "GIRAR_IZQUIERDA" | "GIRAR_DERECHA" | "SALUDAR" | "DETENER";
+        RobotCommandRequest: {
+            action: components["schemas"]["RobotAction"];
+        };
+        RobotState: {
+            deviceId: string;
+            groupId: string;
+            projectId: string;
+            actions: components["schemas"]["RobotAction"][];
+            active: boolean;
+        };
+        RobotAudio: {
+            format: string;
+            mimeType: string;
+            encoding: string;
+            data: string;
+        };
+        RobotAskResponse: {
+            transcript: string;
+            answer: string;
+            sources: components["schemas"]["MessageSource"][];
+            contingency: components["schemas"]["Contingency"];
+            action: components["schemas"]["RobotAction"];
+            provider: string;
+            stub: boolean;
+            audio?: components["schemas"]["RobotAudio"];
+        };
+        RobotAskAudioRequest: {
+            /** Format: binary */
+            audio?: string;
+            question?: string;
+        };
+        RobotAskQuestionRequest: {
+            question: string;
+        };
+        ConversationList: {
+            data: components["schemas"]["ConversationSummary"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        MessageList: {
+            data: components["schemas"]["Message"][];
+        };
+        ThreadList: {
+            data: components["schemas"]["Thread"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        DirectMessageList: {
+            data: components["schemas"]["DirectMessage"][];
+        };
+        ConversationEnvelope: {
+            data: components["schemas"]["Conversation"];
+        };
+        MessageEnvelope: {
+            data: components["schemas"]["Message"];
+        };
+        ThreadEnvelope: {
+            data: components["schemas"]["Thread"];
+        };
+        DirectMessageEnvelope: {
+            data: components["schemas"]["DirectMessage"];
         };
     };
     responses: {
