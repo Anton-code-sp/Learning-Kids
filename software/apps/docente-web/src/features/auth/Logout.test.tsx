@@ -21,9 +21,20 @@ function createQueryClient() {
   });
 }
 
-function sessionHandlers() {
+// El handler imita al servidor real (ADR-009): cuando el logout confirma, la cookie
+// ya quedó invalidada y /auth/me responde 401. Sin esto, la petición que React Query
+// relanza al limpiar la caché recibe un 200 eterno y repuebla ["session"], lo que
+// convierte la aserción en una carrera de tiempos.
+function sessionHandlers(session: { loggedOut: boolean }) {
   return [
-    http.get("/api/auth/me", () => HttpResponse.json({ data: teacher })),
+    http.get("/api/auth/me", () =>
+      session.loggedOut
+        ? HttpResponse.json(
+            { message: "Tu sesión ya no es válida.", code: "UNAUTHORIZED" },
+            { status: 401 },
+          )
+        : HttpResponse.json({ data: teacher }),
+    ),
     http.get("/api/groups", () =>
       HttpResponse.json({
         data: [
@@ -56,8 +67,9 @@ function renderProtectedApp(queryClient: QueryClient) {
 describe("Salir", () => {
   it("no limpia la sesión ni navega si el servidor falla", async () => {
     const queryClient = createQueryClient();
+    const session = { loggedOut: false };
     server.use(
-      ...sessionHandlers(),
+      ...sessionHandlers(session),
       http.post("/api/auth/logout", () =>
         HttpResponse.json({ message: "Fallo interno", code: "INTERNAL_ERROR" }, { status: 500 }),
       ),
@@ -79,9 +91,13 @@ describe("Salir", () => {
 
   it("limpia la sesión y vuelve al login cuando el servidor confirma", async () => {
     const queryClient = createQueryClient();
+    const session = { loggedOut: false };
     server.use(
-      ...sessionHandlers(),
-      http.post("/api/auth/logout", () => new HttpResponse(null, { status: 204 })),
+      ...sessionHandlers(session),
+      http.post("/api/auth/logout", () => {
+        session.loggedOut = true;
+        return new HttpResponse(null, { status: 204 });
+      }),
     );
 
     const user = userEvent.setup();
@@ -96,11 +112,16 @@ describe("Salir", () => {
 
   it("trata un 401 como sesión ya cerrada", async () => {
     const queryClient = createQueryClient();
+    const session = { loggedOut: false };
     server.use(
-      ...sessionHandlers(),
-      http.post("/api/auth/logout", () =>
-        HttpResponse.json({ message: "Sin sesión", code: "UNAUTHORIZED" }, { status: 401 }),
-      ),
+      ...sessionHandlers(session),
+      http.post("/api/auth/logout", () => {
+        session.loggedOut = true;
+        return HttpResponse.json(
+          { message: "Sin sesión", code: "UNAUTHORIZED" },
+          { status: 401 },
+        );
+      }),
     );
 
     const user = userEvent.setup();
