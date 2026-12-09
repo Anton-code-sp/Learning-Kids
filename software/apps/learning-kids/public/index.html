@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>%WEB_TITLE%</title>
+  <meta name="description" content="Aprende, juega y descubre con Louz.">
+  <meta name="theme-color" content="#2F6FE4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Learning Kids">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <style id="expo-reset">
+    html, body { height: 100%; }
+    body { overflow: hidden; margin: 0; font-family: system-ui, sans-serif; background: #DCEEFF; }
+    #root { display: flex; height: 100vh; height: 100dvh; flex: 1; }
+    input, textarea { font-size: 16px !important; }
+  </style>
+  <script>
+    // Chrome avisa muy pronto que la app se puede instalar; se guarda para el botón.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__lkInstall = e;
+      window.dispatchEvent(new Event('lk-install'));
+    });
+    window.addEventListener('appinstalled', function () {
+      window.__lkInstall = null;
+      window.__lkInstalled = true;
+      window.dispatchEvent(new Event('lk-install'));
+    });
+    if ('serviceWorker' in navigator && location.port !== '8081') {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+    }
+  </script>
+</head>
+<body>
+  <noscript>Activa JavaScript para usar Learning Kids.</noscript>
+  <div id="root"></div>
+</body>
+</html>

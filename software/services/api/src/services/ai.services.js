@@ -10,12 +10,15 @@ const getClient = () => {
   if (!process.env.OPENROUTER_API_KEY) {
     const error = new Error("La clave de OpenRouter no está configurada.");
     error.status = 503;
+    error.code = "AI_KEY_MISSING";
     throw error;
   }
 
   if (!client) {
     client = new OpenAI({
       baseURL: BASE_URL,
+      timeout: 45000,
+      maxRetries: 1,
       apiKey: process.env.OPENROUTER_API_KEY,
       defaultHeaders: {
         "HTTP-Referer": "http://localhost:3000",
@@ -33,16 +36,20 @@ const SYSTEM_PROMPT = `
   Responde siempre en español, con palabras sencillas, ejemplos y explicaciones paso a paso.
   Atiende preguntas relacionadas con materias escolares.
   Si una pregunta no es educativa, explica amablemente que solo puedes ayudar con temas escolares.
+  Responde breve, en texto sencillo y sin usar tablas ni formato Markdown.
+  Nunca pidas datos personales (nombre completo, dirección, teléfono, escuela o contraseñas).
+  Si el estudiante dice que está en peligro o se siente muy mal, anímalo a hablar de inmediato con un adulto de confianza.
 `;
 
 // Genera una respuesta educativa a partir de la pregunta del estudiante.
-const generateAnswer = async (question) => {
+const generateAnswer = async (question, history = []) => {
   const model = process.env.OPENROUTER_MODEL || "openrouter/free";
 
   const response = await getClient().chat.completions.create({
     model,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
+      ...history,
       { role: "user", content: question }
     ]
   });

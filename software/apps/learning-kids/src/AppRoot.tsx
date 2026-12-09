@@ -1,0 +1,822 @@
+﻿import React, { useEffect, useMemo, useState } from "react";
+import { SafeAreaView, ScrollView, View, Text, TextInput, Image, Pressable, StyleSheet, useWindowDimensions, ActivityIndicator } from "react-native";
+import { colors, radius, spacing } from "./theme/tokens";
+import { images } from "./theme/assets";
+import { Card, PrimaryButton, Chip, Avatar, IconBadge, ProgressBar } from "./components/UI";
+
+import { InstallBanner } from "./components/InstallBanner";
+import { LouzChat } from "./screens/LouzChat";
+import { notify, readSession, saveSession } from "./session";
+import SplashScreen from "./screens/SplashScreen";
+import * as authApi from "./api/auth";
+import type { User } from "./api/auth";
+import { API_URL } from "./config";
+import { api } from "./api/client";
+import * as cat from "./api/catalog";
+
+type Role = "docente" | "alumno" | "admin";
+type Screen =
+  | "splash" | "login" | "register" | "role"
+  | "home" | "projects" | "projectDetail" | "activity" | "chat" | "result" | "progress" | "config"
+  | "webTeacherHome" | "webGroups" | "webCreateProject" | "webContent" | "webActivities" | "webLouz"
+  | "webAdminHome" | "webUsers" | "webDevices" | "webAdminGroups";
+
+const mobileScreens: Screen[] = ["splash","login","register","role","home","projects","projectDetail","activity","chat","result","progress","config"];
+const asId = (v: any) => (v && typeof v === "object" ? v._id : v);
+
+function Shell({ children, bg = colors.bgTop, centered = false }: { children: React.ReactNode; bg?: string; centered?: boolean }) {
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: bg }}>
+      <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: 120, flexGrow: 1, justifyContent: centered ? "center" : "flex-start" }} keyboardShouldPersistTaps="handled">
+        {children}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+function Back({ onPress, label }: { onPress: () => void; label?: string }) {
+  return <Pressable onPress={onPress} style={{ marginBottom: spacing.sm }}><Text style={{ fontSize: 18, color: colors.text, fontWeight: "700" }}>{"< "}{label || ""}</Text></Pressable>;
+}
+function BottomNav({ active, go }: { active: Screen; go: (s: Screen) => void }) {
+  const items: { k: Screen; label: string; icon: string }[] = [
+    { k: "home", label: "Inicio", icon: "🏠" },
+    { k: "progress", label: "Mi progreso", icon: "📊" },
+    { k: "config", label: "Configuraciones", icon: "⚙️" },
+  ];
+  return (
+    <View style={styles.bottomNav}>
+      {items.map((it) => {
+        const on = it.k === active;
+        return (
+          <Pressable key={it.k} onPress={() => go(it.k)} style={{ alignItems: "center", flex: 1 }}>
+            <Text style={{ fontSize: 20, opacity: on ? 1 : 0.45 }}>{it.icon}</Text>
+            <Text style={{ fontSize: 12, marginTop: 4, color: on ? colors.primary : colors.gray, fontWeight: on ? "800" : "600" }}>{it.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+function Field({ label, value, onChangeText, placeholder, secureTextEntry, autoCapitalize = "none", keyboardType }: { label: string; value: string; onChangeText: (t: string) => void; placeholder?: string; secureTextEntry?: boolean; autoCapitalize?: "none" | "sentences" | "words" | "characters"; keyboardType?: "default" | "email-address"; }) {
+  return (
+    <View style={{ marginBottom: 12 }}>
+      <Text style={styles.label}>{label}</Text>
+      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} secureTextEntry={secureTextEntry} autoCapitalize={autoCapitalize} keyboardType={keyboardType} style={styles.input} placeholderTextColor="#9AA7BD" />
+    </View>
+  );
+}
+function mapRole(role: User["role"]): Role { if (role === "TEACHER") return "docente"; if (role === "ADMIN") return "admin"; return "alumno"; }
+const pick = <T,>(arr: T[], i: number): T => arr[i % arr.length];
+
+const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, children }: { title: string; roleLabel: string; userName: string; active: Screen; onNav: (s: Screen) => void; onLogout: () => void; children: React.ReactNode }) => {
+  const menu = roleLabel === "Administrador"
+    ? ([{ k: "webAdminHome", label: "Inicio", icon: "🏠" }, { k: "webUsers", label: "Usuarios", icon: "👤" }, { k: "webAdminGroups", label: "Grupos", icon: "👥" }, { k: "webDevices", label: "Dispositivos", icon: "🖥️" }] as const)
+    : ([{ k: "webTeacherHome", label: "Inicio", icon: "🏠" }, { k: "webGroups", label: "Mis grupos", icon: "👥" }, { k: "webCreateProject", label: "Crear proyecto", icon: "➕" }, { k: "webContent", label: "Contenido", icon: "📚" }, { k: "webActivities", label: "Actividades", icon: "📝" }, { k: "webLouz", label: "Louz", icon: "🤖" }] as const);
+  return (
+    <View style={{ flex: 1, backgroundColor: "#F6FAFF" }}>
+      <View style={{ paddingHorizontal: 20, paddingVertical: 12, backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: "#E8EEF8", flexDirection: "row", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flexWrap: "wrap", flexShrink: 1 }}>
+          <Image source={images.logo} style={{ width: 110, height: 44, resizeMode: "contain" }} />
+          <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap", flexShrink: 1 }}>
+            {menu.map((m) => {
+              const on = active === m.k;
+              return <Pressable key={m.k} onPress={() => onNav(m.k as Screen)} style={{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 10, backgroundColor: on ? "#EAF2FF" : "transparent" }}><Text style={{ color: on ? colors.primary : colors.text, fontWeight: on ? "800" : "600", fontSize: 12 }}>{m.icon} {m.label}</Text></Pressable>;
+            })}
+          </View>
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <View style={{ alignItems: "flex-end" }}><Text style={{ fontWeight: "800", color: colors.text }}>{userName}</Text><Text style={{ color: colors.textMuted, fontSize: 12 }}>{roleLabel}</Text></View>
+          <Pressable onPress={onLogout}><Text style={{ color: colors.primary, fontWeight: "700" }}>Salir</Text></Pressable>
+        </View>
+      </View>
+      <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
+        <View style={{ maxWidth: 1100, width: "100%", alignSelf: "center" }}>
+          <Text style={styles.h1}>{title}</Text>
+          <View style={{ height: 14 }} />
+          {children}
+        </View>
+      </ScrollView>
+    </View>
+  );
+};
+
+
+export function AppRoot() {
+  const { width } = useWindowDimensions();
+  const isWide = width >= 980;
+  const [screen, setScreen] = useState<Screen>("splash");
+  const [role, setRole] = useState<Role>("alumno");
+  const [tab, setTab] = useState<"Temas" | "Actividades">("Temas");
+  const [seg, setSeg] = useState<"Activos" | "Archivados">("Activos");
+
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [regName, setRegName] = useState("");
+  const [regUsername, setRegUsername] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [regPassword, setRegPassword] = useState("");
+  const [regRole, setRegRole] = useState<"STUDENT" | "TEACHER">("STUDENT");
+  const [studentKind, setStudentKind] = useState<"nina" | "nino">("nina");
+  const [teacherCode, setTeacherCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const [projects, setProjects] = useState<cat.Project[]>([]);
+  const [topics, setTopics] = useState<cat.Topic[]>([]);
+  const [tests, setTests] = useState<cat.Test[]>([]);
+  const [questions, setQuestions] = useState<cat.Question[]>([]);
+  const [results, setResults] = useState<cat.Result[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [students, setStudents] = useState<cat.Student[]>([]);
+  const [fields, setFields] = useState<any[]>([]);
+  const [dataLoading, setDataLoading] = useState(false);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [selectedTestId, setSelectedTestId] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [submitMsg, setSubmitMsg] = useState<string | null>(null);
+
+  // quick create forms (teacher)
+  const [newProjectName, setNewProjectName] = useState("");
+  const [newProjectGrade, setNewProjectGrade] = useState("6");
+  const [newTopicName, setNewTopicName] = useState("");
+  const [newTestName, setNewTestName] = useState("");
+
+  const selectedProject = projects.find((p) => p._id === selectedProjectId) || null;
+  const projectTopics = useMemo(() => topics.filter((t) => asId(t.projectId) === selectedProjectId), [topics, selectedProjectId]);
+  const projectTests = useMemo(() => tests.filter((t) => asId(t.projectId) === selectedProjectId), [tests, selectedProjectId]);
+  const selectedTest = tests.find((t) => t._id === selectedTestId) || null;
+  const testQuestions = useMemo(() => questions.filter((q) => asId((q as any).testId) === selectedTestId), [questions, selectedTestId]);
+
+  const goRole = (r: Role) => { setRole(r); if (r === "alumno") setScreen("home"); else if (r === "docente") setScreen("webTeacherHome"); else setScreen("webAdminHome"); };
+  const goAfterAuth = (u: User) => { const r = mapRole(u.role); setRole(r); if (r === "alumno") setScreen("home"); else if (r === "docente") setScreen("webTeacherHome"); else setScreen("webAdminHome"); };
+
+  const loadAll = async (tok: string, u: User) => {
+    setDataLoading(true); setDataError(null);
+    try {
+      const [p, t, ts] = await Promise.all([cat.getProjects(tok), cat.getTopics(tok), cat.getTests(tok)]);
+      setProjects(p); setTopics(t); setTests(ts);
+      // questions: best effort (may be large)
+      try { setQuestions(await cat.getQuestions(tok)); } catch { setQuestions([]); }
+      // role-specific
+      if (u.role === "ADMIN" || u.role === "TEACHER") {
+        try { setUsers(await cat.getUsers(tok)); } catch { setUsers([]); }
+        try { setStudents(await cat.getStudents(tok)); } catch { setStudents([]); }
+        try { setResults(await cat.getResults(tok)); } catch { setResults([]); }
+        try { const f = await api<any>("/educational-fields", { token: tok }); setFields(f.data || []); } catch { setFields([]); }
+      } else {
+        try { setResults(await cat.getMyResults(tok)); } catch { setResults([]); }
+        try { const f = await api<any>("/educational-fields", { token: tok }); setFields(f.data || []); } catch { setFields([]); }
+      }
+      if (!selectedProjectId && p[0]?._id) setSelectedProjectId(p[0]._id);
+    } catch (e: any) {
+      setDataError(e?.message || "No se pudieron cargar los datos.");
+    } finally { setDataLoading(false); }
+  };
+
+  useEffect(() => { if (token && user) loadAll(token, user); }, [token, user?._id]);
+
+  // Al abrir la app se recupera la sesión guardada en este dispositivo.
+  useEffect(() => {
+    const saved = readSession();
+    if (!saved?.token || !saved.user) return;
+    setUser(saved.user); setToken(saved.token);
+    authApi.me(saved.token).catch((e) => { if (e?.status === 401 || e?.status === 404) logout(); });
+  }, []);
+
+  const handleLogin = async () => {
+    setError(null); setNotice(null);
+    if (!loginUsername.trim() || !loginPassword) { setError("Escribe tu usuario y contraseña."); return; }
+    setLoading(true);
+    try {
+      const res = await authApi.login(loginUsername.trim(), loginPassword);
+      saveSession(res.data); setUser(res.data.user); setToken(res.data.token); goAfterAuth(res.data.user);
+    } catch (e: any) { const msg = e?.message || "No se pudo iniciar sesión."; setError(msg); if (msg.toLowerCase().includes("credenciales")) setNotice("Si no tienes cuenta, crea una aquí abajo."); }
+    finally { setLoading(false); }
+  };
+  const handleRegister = async () => {
+    setError(null); setNotice(null);
+    if (!regName.trim() || !regUsername.trim() || !regPassword) { setError("Nombre, usuario y contraseña son obligatorios."); return; }
+    if (regPassword.length < 4) { setError("La contraseña debe tener al menos 4 caracteres."); return; }
+    setLoading(true);
+    try {
+      const res = await authApi.register({ name: regName.trim(), username: regUsername.trim(), password: regPassword, role: regRole, email: regEmail.trim() || undefined, teacherCode: teacherCode.trim() || undefined });
+      saveSession(res.data); setUser(res.data.user); setToken(res.data.token); goAfterAuth(res.data.user);
+    } catch (e: any) { setError(e?.message || "No se pudo crear la cuenta."); }
+    finally { setLoading(false); }
+  };
+  const logout = () => { saveSession(null); setProjects([]); setTopics([]); setTests([]); setQuestions([]); setResults([]); setUsers([]); setStudents([]); setAnswers({}); setSubmitMsg(null); setSelectedProjectId(null); setSelectedTestId(null); setUser(null); setToken(null); setLoginPassword(""); setError(null); setNotice(null); setScreen("login"); };
+
+  const visibleResults = results;
+
+  const submitTest = async () => {
+    if (!token || !selectedTest || loading) return;
+    setSubmitMsg(null);
+    if (testQuestions.some((q) => !answers[q._id]?.trim())) { setSubmitMsg("Responde todas las preguntas antes de entregar."); return; }
+    setLoading(true);
+    try {
+      const res = await cat.submitTest(token, selectedTest._id, testQuestions.map((q) => ({ questionId: q._id, answer: answers[q._id] })));
+      const review = res.pendingReview ? " Tu docente revisará las preguntas abiertas." : "";
+      setSubmitMsg((res.autoGraded ? `Entrega guardada. Calificación: ${res.data.grade}/10.` : "Entrega guardada.") + review);
+      setResults((prev) => [res.data, ...prev]);
+      setScreen("result");
+    } catch (e: any) { setSubmitMsg(e?.message || "No se pudo guardar la entrega."); }
+    finally { setLoading(false); }
+  };
+
+  const teacherCreateProject = async () => {
+    if (!token || !user) return;
+    if (!newProjectName.trim()) { notify("Falta nombre", "Escribe el nombre del proyecto."); return; }
+    const fieldId = asId(fields[0]?._id) || asId(fields[0]?.id) || fields[0]?._id;
+    if (!fieldId) { notify("Falta campo formativo", "No hay campos formativos en la API. Crea uno primero (EducationalField)."); return; }
+    try {
+      await cat.createProject(token, { name: newProjectName.trim(), grade: newProjectGrade || "6", educationalFieldId: fieldId, teacherId: user._id, description: "" } as any);
+      setNewProjectName("");
+      await loadAll(token, user);
+      setScreen("webContent");
+    } catch (e: any) { notify("No se pudo crear", e?.message || "Error"); }
+  };
+  const teacherCreateTopic = async () => {
+    if (!token || !user || !selectedProjectId) { notify("Selecciona proyecto", "Primero selecciona un proyecto."); return; }
+    if (!newTopicName.trim()) return;
+    try { await cat.createTopic(token, { name: newTopicName.trim(), projectId: selectedProjectId }); setNewTopicName(""); await loadAll(token, user); }
+    catch (e: any) { notify("No se pudo crear tema", e?.message || "Error"); }
+  };
+  const teacherCreateTest = async () => {
+    if (!token || !user || !selectedProjectId) { notify("Selecciona proyecto", "Primero selecciona un proyecto."); return; }
+    const topicId = projectTopics[0]?._id; if (!topicId) { notify("Falta tema", "Crea un tema antes de la actividad."); return; }
+    if (!newTestName.trim()) return;
+    try { await cat.createTest(token, { name: newTestName.trim(), projectId: selectedProjectId, topicId, teacherId: user._id } as any); setNewTestName(""); await loadAll(token, user); }
+    catch (e: any) { notify("No se pudo crear actividad", e?.message || "Error"); }
+  };
+  const content = () => {
+    switch (screen) {
+      case "splash":
+        return <SplashScreen onDone={() => (user ? goAfterAuth(user) : setScreen("login"))} />;
+      case "login":
+        return (
+          <Shell centered>
+            <View style={{ alignItems: "center", marginTop: 10 }}>
+              <Image source={images.logo} style={{ width: 220, height: 90, resizeMode: "contain" }} />
+              <Image source={images.louzLeyendo} style={{ width: 170, height: 170, resizeMode: "contain" }} />
+              <Text style={styles.h1}>¡Hola de nuevo!</Text>
+              <Text style={styles.muted}>Inicia sesión para continuar</Text>
+            </View>
+            <Card style={{ marginTop: 20 }}>
+              <Field label="Usuario" value={loginUsername} onChangeText={setLoginUsername} placeholder="tu.usuario" />
+              <Field label="Contraseña" value={loginPassword} onChangeText={setLoginPassword} placeholder="••••••••" secureTextEntry />
+              {error ? <Text style={styles.errorText}>{error}</Text> : null}
+              {notice ? <Text style={styles.noticeText}>{notice}</Text> : null}
+              {loading ? <View style={{ paddingVertical: 14, alignItems: "center" }}><ActivityIndicator color={colors.primary} /></View> : <PrimaryButton label="Iniciar sesión" onPress={handleLogin} tone="yellow" icon="→" />}
+              <Pressable onPress={() => { setError(null); setNotice(null); setScreen("register"); }} style={{ marginTop: 14 }}>
+                <Text style={{ textAlign: "center", color: colors.textMuted }}>¿No tienes cuenta? <Text style={{ color: colors.primary, fontWeight: "800" }}>Regístrate aquí</Text></Text>
+              </Pressable>
+            </Card>
+            <InstallBanner />
+          </Shell>
+        );
+      case "register":
+        return (
+          <Shell centered>
+            <Back onPress={() => { setError(null); setNotice(null); setScreen("login"); }} label="Iniciar sesión" />
+            <View style={{ alignItems: "center", marginBottom: 8 }}>
+              <Image source={images.logo} style={{ width: 170, height: 70, resizeMode: "contain" }} />
+              <Image source={regRole === "STUDENT" ? (studentKind === "nina" ? images.nina : images.nino) : images.libroAzul} style={{ width: 110, height: 110, resizeMode: "contain", marginTop: 4 }} />
+              <Text style={styles.h1}>Crear cuenta</Text>
+              <Text style={styles.muted}>Completa tus datos para empezar</Text>
+            </View>
+            <Card style={{ marginTop: 10 }}>
+              <Field label="Nombre completo" value={regName} onChangeText={setRegName} placeholder="Ej. Sofía Pérez" autoCapitalize="words" />
+              <Field label="Usuario" value={regUsername} onChangeText={setRegUsername} placeholder="Ej. sofia.perez" />
+              <Field label="Correo (opcional)" value={regEmail} onChangeText={setRegEmail} placeholder="correo@ejemplo.com" keyboardType="email-address" />
+              <Field label="Contraseña" value={regPassword} onChangeText={setRegPassword} placeholder="Mínimo 4 caracteres" secureTextEntry />
+              <Text style={styles.label}>Soy</Text>
+              <View style={{ flexDirection: "row", gap: 10, marginBottom: 12 }}>
+                {([{ v: "STUDENT" as const, label: "Alumno", icon: "🎒" }, { v: "TEACHER" as const, label: "Docente", icon: "📘" }]).map((opt) => {
+                  const on = regRole === opt.v;
+                  return (
+                    <Pressable key={opt.v} onPress={() => setRegRole(opt.v)} style={[styles.rolePick, on && styles.rolePickOn]}>
+                      <Text style={{ fontSize: 18 }}>{opt.icon}</Text>
+                      <Text style={{ fontWeight: "800", color: on ? colors.primary : colors.text }}>{opt.label}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              {regRole === "TEACHER" ? <Field label="Código de docente" value={teacherCode} onChangeText={setTeacherCode} placeholder="Te lo da tu escuela" /> : null}
+              {regRole === "STUDENT" ? (
+                <View style={{ marginBottom: 14 }}>
+                  <Text style={styles.label}>Soy...</Text>
+                  <View style={{ flexDirection: "row", gap: 12 }}>
+                    {([{ v: "nina" as const, label: "Niña", img: images.nina }, { v: "nino" as const, label: "Niño", img: images.nino }]).map((opt) => {
+                      const on = studentKind === opt.v;
+                      return (
+                        <Pressable key={opt.v} onPress={() => setStudentKind(opt.v)} style={[styles.kidPick, on && styles.kidPickOn]}>
+                          <Image source={opt.img} style={{ width: 72, height: 72, resizeMode: "contain" }} />
+                          <Text style={{ fontWeight: "800", marginTop: 6, color: on ? colors.primary : colors.text }}>{opt.label}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+              ) : null}
+              {error ? <Text style={styles.errorText}>{error}</Text> : null}
+              {loading ? <View style={{ paddingVertical: 14, alignItems: "center" }}><ActivityIndicator color={colors.primary} /></View> : <PrimaryButton label="Crear mi cuenta" onPress={handleRegister} tone="blue" icon="✓" />}
+              <Pressable onPress={() => { setError(null); setNotice(null); setScreen("login"); }} style={{ marginTop: 14 }}>
+                <Text style={{ textAlign: "center", color: colors.textMuted }}>¿Ya tienes cuenta? <Text style={{ color: colors.primary, fontWeight: "800" }}>Inicia sesión</Text></Text>
+              </Pressable>
+            </Card>
+          </Shell>
+        );
+      case "role":
+        return (
+          <Shell>
+            <Back onPress={() => setScreen("login")} />
+            <Text style={styles.h1}>¿Quién eres?</Text>
+            <Text style={styles.muted}>Selecciona tu rol</Text>
+            <View style={{ marginTop: 18, gap: 14 }}>
+              {([{ r: "docente" as Role, name: "Docente", desc: "Gestiona proyectos y evalúa", img: images.libroAzul }, { r: "alumno" as Role, name: "Alumno", desc: "Aprende y participa", img: images.mochila }, { r: "admin" as Role, name: "Administrador", desc: "Administra la plataforma", img: images.louzLaptop }]).map((it) => (
+                <Pressable key={it.r} onPress={() => goRole(it.r)}>
+                  <Card style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+                    <Image source={it.img} style={{ width: 72, height: 72, resizeMode: "contain" }} />
+                    <View style={{ flex: 1 }}><Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>{it.name}</Text><Text style={{ color: colors.textMuted, marginTop: 4 }}>{it.desc}</Text></View>
+                    <Text style={{ fontSize: 26, color: colors.primary }}>{">"}</Text>
+                  </Card>
+                </Pressable>
+              ))}
+            </View>
+          </Shell>
+        );
+      case "home":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: 100 }}>
+              <View style={styles.rowBetween}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <Avatar source={images.nina} />
+                  <View><Text style={{ color: colors.textMuted }}>¡Hola, {user?.name?.split(" ")[0] || "amigo"}!</Text><Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>¿Qué decides hacer hoy?</Text></View>
+                </View>
+                <Pressable onPress={logout}><Text style={{ fontSize: 13, color: colors.primary, fontWeight: "700" }}>Salir</Text></Pressable>
+              </View>
+              {dataError ? <Text style={[styles.errorText, { marginTop: 10 }]}>{dataError}</Text> : null}
+              <Card style={{ marginTop: 18, backgroundColor: "#FFFBEA", flexDirection: "row", alignItems: "center" }}>
+                <Image source={images.louzSaludando} style={{ width: 110, height: 110, resizeMode: "contain" }} />
+                <View style={{ flex: 1, marginLeft: 8 }}><Text style={{ fontSize: 18, fontWeight: "800", color: colors.text }}>¡Tu amigo Louz te espera!</Text><Text style={{ color: colors.textMuted, marginTop: 4 }}>{dataLoading ? "Cargando tus datos..." : `Tienes ${projects.length} proyecto(s) disponible(s).`}</Text></View>
+              </Card>
+              <InstallBanner />
+              <View style={styles.grid2}>
+                {[
+                  { label: "Mis Proyectos", emoji: "📚", bg: colors.purpleSoft, go: "projects" as Screen },
+                  { label: "Mis Actividades", emoji: "📝", bg: "#FFF0D9", go: "projectDetail" as Screen },
+                  { label: "Chat con IA", emoji: "🤖", bg: "#E4F7EA", go: "chat" as Screen },
+                  { label: "Mi progreso", emoji: "📊", bg: "#FDE8F1", go: "progress" as Screen },
+                ].map((it) => (
+                  <Pressable key={it.label} onPress={() => { if (it.go === "projectDetail" && !selectedProjectId && projects[0]) setSelectedProjectId(projects[0]._id); setScreen(it.go); }} style={styles.gridItem}>
+                    <Card style={styles.gridCard}><IconBadge emoji={it.emoji} bg={it.bg} size={58} /><Text style={styles.gridLabel}>{it.label}</Text></Card>
+                  </Pressable>
+                ))}
+              </View>
+            </ScrollView>
+            <BottomNav active="home" go={setScreen} />
+          </View>
+        );
+      case "projects":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <Shell bg="#F4F9FF">
+              <Back onPress={() => setScreen("home")} label="Inicio" />
+              <Text style={styles.h1}>Mis Proyectos</Text>
+              <View style={styles.segment}>
+                <Pressable onPress={() => setSeg("Activos")} style={[styles.segBtn, seg === "Activos" && styles.segOn]}><Text style={[styles.segText, seg === "Activos" && styles.segTextOn]}>Activos</Text></Pressable>
+                <Pressable onPress={() => setSeg("Archivados")} style={[styles.segBtn, seg === "Archivados" && styles.segOn]}><Text style={[styles.segText, seg === "Archivados" && styles.segTextOn]}>Archivados</Text></Pressable>
+              </View>
+              {dataLoading ? <ActivityIndicator color={colors.primary} style={{ marginTop: 20 }} /> : null}
+              <View style={{ gap: 14, marginTop: 16 }}>
+                {projects.length === 0 && !dataLoading ? <Card><Text style={{ color: colors.textMuted }}>No hay proyectos disponibles todavía.</Text></Card> : null}
+                {(seg === "Activos" ? projects : []).map((p, i) => (
+                  <Pressable key={p._id} onPress={() => { setSelectedProjectId(p._id); setScreen("projectDetail"); }}>
+                    <Card style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+                      <Image source={pick([images.globo, images.bloques, images.libros, images.matraz], i)} style={{ width: 68, height: 68, resizeMode: "contain" }} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontSize: 18, fontWeight: "800", color: colors.text }}>{p.name}</Text>
+                        <Text style={{ color: colors.textMuted, marginVertical: 4 }}>{p.grade ? `${p.grade}° de Primaria` : "Proyecto"}</Text>
+                        <Chip label="Publicado" tone="green" />
+                      </View>
+                      <Text style={{ fontSize: 28, color: colors.primary }}>{">"}</Text>
+                    </Card>
+                  </Pressable>
+                ))}
+                {seg === "Archivados" ? <Card><Text style={{ color: colors.textMuted }}>No hay proyectos archivados.</Text></Card> : null}
+              </View>
+            </Shell>
+            <BottomNav active="home" go={setScreen} />
+          </View>
+        );
+      case "projectDetail":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <Shell bg="#F4F9FF">
+              <Back onPress={() => setScreen("projects")} label="Mis Proyectos" />
+              <Text style={styles.h1}>{selectedProject?.name || "Proyecto"}</Text>
+              <Text style={styles.muted}>{selectedProject?.grade ? `${selectedProject.grade}° de Primaria` : "Selecciona un proyecto"}</Text>
+              <View style={styles.tabs}>
+                {(["Temas", "Actividades"] as const).map((t) => (
+                  <Pressable key={t} onPress={() => setTab(t)} style={[styles.tabBtn, tab === t && styles.tabOn]}>
+                    <Text style={[styles.tabText, tab === t && styles.tabTextOn]}>{t}</Text>
+                  </Pressable>
+                ))}
+              </View>
+              <View style={{ gap: 12, marginTop: 16 }}>
+                {tab === "Temas" ? (
+                  projectTopics.length === 0 ? <Card><Text style={{ color: colors.textMuted }}>No hay temas para este proyecto.</Text></Card> :
+                  projectTopics.map((t, i) => (
+                    <Card key={t._id} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                      <Text style={{ fontSize: 26 }}>{["🧩","🌎","⚡","📘"][i % 4]}</Text>
+                      <View style={{ flex: 1 }}>
+                        <Text style={{ fontWeight: "800", color: colors.text }}>{t.name}</Text>
+                        <Text style={{ color: colors.textMuted, marginTop: 2, fontSize: 13 }}>{t.description || "Tema del proyecto"}</Text>
+                      </View>
+                      <Chip label="Disponible" tone="green" />
+                    </Card>
+                  ))
+                ) : (
+                  projectTests.length === 0 ? <Card><Text style={{ color: colors.textMuted }}>No hay actividades para este proyecto.</Text></Card> :
+                  projectTests.map((t, i) => {
+                    const done = visibleResults.some((r) => asId(r.testId) === t._id);
+                    return (
+                      <Pressable key={t._id} onPress={() => { setSelectedTestId(t._id); setAnswers({}); setSubmitMsg(null); setScreen("activity"); }}>
+                        <Card style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                          <Image source={[images.mochila, images.libroAzul, images.globo][i % 3]} style={{ width: 56, height: 56, resizeMode: "contain" }} />
+                          <View style={{ flex: 1 }}>
+                            <Text style={{ fontWeight: "800", color: colors.text }}>{t.name}</Text>
+                            <Text style={{ color: colors.textMuted, marginTop: 2, fontSize: 13 }}>{t.description || "Actividad"}</Text>
+                          </View>
+                          <Chip label={done ? "Entregada" : "Pendiente"} tone={done ? "green" : "orange"} />
+                        </Card>
+                      </Pressable>
+                    );
+                  })
+                )}
+              </View>
+            </Shell>
+            <BottomNav active="home" go={setScreen} />
+          </View>
+        );
+      case "activity":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <Shell bg="#F4F9FF">
+              <Back onPress={() => setScreen("projectDetail")} label="Proyecto" />
+              <View style={styles.rowBetween}><Text style={styles.h1}>{selectedTest?.name || "Actividad"}</Text><Chip label={`${testQuestions.length} preguntas`} tone="gray" /></View>
+              <Text style={styles.muted}>{selectedTest?.description || "Responde y entrega para guardar tu resultado."}</Text>
+              {testQuestions.length === 0 ? <Card style={{ marginTop: 16 }}><Text style={{ color: colors.textMuted }}>Esta actividad aún no tiene preguntas.</Text></Card> : null}
+              <View style={{ gap: 16, marginTop: 16 }}>
+                {testQuestions.map((q, qi) => (
+                  <Card key={q._id}>
+                    <Text style={{ fontWeight: "800", color: colors.text, marginBottom: 10 }}>{qi + 1}. {q.question}</Text>
+                    {q.type === "OPEN" ? (
+                      <TextInput value={answers[q._id] || ""} onChangeText={(v) => setAnswers((a) => ({ ...a, [q._id]: v }))} placeholder="Escribe tu respuesta" style={styles.input} />
+                    ) : (q.options?.length ? q.options : (q.type === "TRUE_FALSE" ? ["Verdadero", "Falso"] : [])).map((opt, i) => {
+                      const on = answers[q._id] === opt;
+                      return (
+                        <Pressable key={`${q._id}-${i}`} onPress={() => setAnswers((a) => ({ ...a, [q._id]: opt }))} style={[styles.answer, on && { borderColor: colors.primary, backgroundColor: "#EEF6FF" }]}>
+                          <View style={[styles.radio, on && styles.radioOn]} />
+                          <Text style={{ color: colors.text, flex: 1 }}>{opt}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </Card>
+                ))}
+              </View>
+              {submitMsg ? <Text style={{ marginTop: 12, color: submitMsg.includes("guardada") ? "#1E8E5A" : "#D64545", fontWeight: "700" }}>{submitMsg}</Text> : null}
+              {testQuestions.length > 0 ? <View style={{ marginTop: 18 }}><PrimaryButton label={user?.role === "STUDENT" ? "Entregar actividad" : "Entregar (vista docente)"} onPress={submitTest} tone="yellow" /></View> : null}
+            </Shell>
+            <BottomNav active="home" go={setScreen} />
+          </View>
+        );
+      case "result":
+        return (
+          <Shell bg="#F4F9FF" centered>
+            <Card style={{ alignItems: "center", paddingVertical: 30 }}>
+              <Image source={images.louzCelebrando} style={{ width: 150, height: 150, resizeMode: "contain" }} />
+              <Text style={[styles.h1, { marginTop: 8 }]}>¡Buen trabajo!</Text>
+              <Text style={{ color: colors.textMuted, textAlign: "center", marginTop: 8 }}>{submitMsg || "Tu respuesta fue registrada."}</Text>
+              <PrimaryButton label="Ver mi progreso" onPress={() => setScreen("progress")} tone="yellow" />
+              <View style={{ marginTop: 10 }}><PrimaryButton label="Volver al inicio" onPress={() => setScreen("home")} tone="blue" /></View>
+            </Card>
+          </Shell>
+        );
+      case "progress":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <Shell bg="#F4F9FF">
+              <Text style={styles.h1}>Mi progreso</Text>
+              <Text style={styles.muted}>Resumen basado en tus actividades registradas.</Text>
+              {user?.role === "STUDENT" && results.length === 0 && !dataLoading ? (
+                <Card style={{ marginTop: 16, backgroundColor: "#FFFBEA" }}>
+                  <Text style={{ fontWeight: "800", color: colors.text }}>Todavía no entregas actividades.</Text>
+                  <Text style={{ color: colors.textMuted, marginTop: 6 }}>Cuando entregues la primera, aquí verás tu calificación.</Text>
+                </Card>
+              ) : null}
+              <View style={{ flexDirection: "row", gap: 12, marginTop: 16 }}>
+                <Card style={{ flex: 1, alignItems: "center" }}><Text style={{ fontSize: 26, fontWeight: "900", color: colors.primary }}>{visibleResults.length}</Text><Text style={{ color: colors.textMuted, marginTop: 4 }}>Entregas</Text></Card>
+                <Card style={{ flex: 1, alignItems: "center" }}><Text style={{ fontSize: 26, fontWeight: "900", color: colors.green }}>{visibleResults.length ? (visibleResults.reduce((a,r)=>a+(r.grade||0),0)/visibleResults.length).toFixed(1) : "-"}</Text><Text style={{ color: colors.textMuted, marginTop: 4 }}>Promedio</Text></Card>
+              </View>
+              <Card style={{ marginTop: 16 }}>
+                <Text style={{ fontWeight: "800", color: colors.text, marginBottom: 10 }}>Actividad reciente</Text>
+                {visibleResults.length === 0 ? (
+                  <View style={{ alignItems: "center", paddingVertical: 10 }}>
+                    <Image source={images.louzLeyendo} style={{ width: 120, height: 120, resizeMode: "contain" }} />
+                    <Text style={{ color: colors.textMuted, marginTop: 6, textAlign: "center" }}>Aún no hay actividades registradas.</Text>
+                  </View>
+                ) : visibleResults.slice(0,6).map((r, i) => (
+                  <View key={r._id || i} style={{ paddingVertical: 10, borderTopWidth: i===0?0:1, borderTopColor: colors.border, flexDirection: "row", justifyContent: "space-between" }}>
+                    <Text style={{ color: colors.text, flex: 1, marginRight: 10 }}>{(r.testId && typeof r.testId === "object" && r.testId.name) ? r.testId.name : "Actividad"}</Text>
+                    <Text style={{ fontWeight: "800", color: colors.primary }}>{r.grade ?? "-"} / 10</Text>
+                  </View>
+                ))}
+              </Card>
+            </Shell>
+            <BottomNav active="progress" go={setScreen} />
+          </View>
+        );
+      case "config":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <Shell bg="#F4F9FF">
+              <Text style={styles.h1}>Configuraciones</Text>
+              <Card style={{ marginTop: 14 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                  <Avatar source={user?.role === "STUDENT" ? images.nina : images.libroAzul} size={64} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 18, fontWeight: "800", color: colors.text }}>{user?.name || "Usuario"}</Text>
+                    <Text style={{ color: colors.textMuted, marginTop: 2 }}>@{user?.username || "-"}</Text>
+                    <Text style={{ color: colors.textMuted, marginTop: 2 }}>Rol: {user?.role || "-"}</Text>
+                  </View>
+                </View>
+              </Card>
+              <Card style={{ marginTop: 14 }}>
+                <Text style={{ fontWeight: "800", color: colors.text, marginBottom: 8 }}>Sesión</Text>
+                <Text style={{ color: colors.textMuted, marginBottom: 12 }}>Tu sesión queda guardada en este dispositivo. Si es compartido, ciérrala al terminar.</Text>
+                <PrimaryButton label="Cerrar sesión" onPress={logout} tone="yellow" />
+              </Card>
+              <Card style={{ marginTop: 14 }}>
+                <Text style={{ fontWeight: "800", color: colors.text, marginBottom: 8 }}>Conexión</Text>
+                <Text style={{ color: colors.textMuted }}>API: {API_URL}</Text>
+                <Pressable onPress={() => token && user && loadAll(token, user)} style={{ marginTop: 10 }}><Text style={{ color: colors.primary, fontWeight: "800" }}>Recargar datos</Text></Pressable>
+              </Card>
+            </Shell>
+            <BottomNav active="config" go={setScreen} />
+          </View>
+        );
+      case "chat":
+        return (
+          <View style={{ flex: 1, backgroundColor: "#F4F9FF" }}>
+            <SafeAreaView style={{ flex: 1 }}>
+              <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md }}>
+                <Back onPress={() => setScreen("home")} label="Inicio" />
+                <Text style={styles.h1}>Chat con Louz</Text>
+              </View>
+              <LouzChat token={token} />
+            </SafeAreaView>
+          </View>
+        );
+      case "webTeacherHome":
+        return (
+          <WebShellLocal onLogout={logout} title="Bienvenido, Docente" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t) => setScreen(t)}>
+            {dataError ? <Text style={styles.errorText}>{dataError}</Text> : null}
+            <View style={styles.webCards}>
+              {[{label:"Proyectos",value:String(projects.length),icon:"📁"},{label:"Actividades",value:String(tests.length),icon:"📝"},{label:"Alumnos",value:String(students.length),icon:"👥"},{label:"Promedio",value: results.length ? (results.reduce((a,r)=>a+(r.grade||0),0)/results.length).toFixed(1) : "-",icon:"⭐"}].map((s)=> (
+                <Card key={s.label} style={styles.webStat}><Text style={{fontSize:26}}>{s.icon}</Text><View><Text style={{fontSize:24,fontWeight:"900",color:colors.text}}>{s.value}</Text><Text style={{color:colors.textMuted}}>{s.label}</Text></View></Card>
+              ))}
+            </View>
+            <View style={{ flexDirection: isWide ? "row" : "column", gap: 16, marginTop: 16 }}>
+              <Card style={{ flex: 2 }}>
+                <View style={styles.rowBetween}><Text style={styles.h2}>Proyectos recientes</Text><Pressable onPress={() => setScreen("webContent")}><Text style={{color:colors.primary,fontWeight:"700"}}>Ver todo</Text></Pressable></View>
+                <View style={{ gap: 10, marginTop: 10 }}>
+                  {projects.slice(0,5).map((p)=> (
+                    <Pressable key={p._id} onPress={() => { setSelectedProjectId(p._id); setScreen("webContent"); }} style={styles.listRow}>
+                      <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }}>{p.name}</Text>
+                      <Text style={{ color: colors.textMuted, width: 90 }}>{p.grade ? `${p.grade}°` : "-"}</Text>
+                      <Chip label="Publicado" tone="green" />
+                    </Pressable>
+                  ))}
+                  {projects.length === 0 ? <Text style={{ color: colors.textMuted }}>No hay proyectos aún. Crea el primero.</Text> : null}
+                </View>
+              </Card>
+              <Card style={{ flex: 1, alignItems: "center" }}>
+                <Image source={images.louzLaptop} style={{ width: 150, height: 150, resizeMode: "contain" }} />
+                <Text style={{ fontWeight: "800", color: colors.text, marginTop: 8 }}>Louz IA</Text>
+                <Text style={{ color: colors.textMuted, textAlign: "center", marginVertical: 8 }}>Pídele explicaciones, ejemplos e ideas para tu clase.</Text>
+                <PrimaryButton label="Hablar con Louz" onPress={() => setScreen("webLouz")} tone="blue" />
+              </Card>
+            </View>
+          </WebShellLocal>
+        );
+      case "webGroups":
+        return (
+          <WebShellLocal onLogout={logout} title="Mis grupos" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card style={{ backgroundColor: "#FFFBEA", flexDirection: "row", alignItems: "center", marginBottom: 14 }}>
+              <Image source={images.louzSaludando} style={{ width: 90, height: 90, resizeMode: "contain" }} />
+              <View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontWeight: "800", color: colors.text }}>Alumnos registrados</Text><Text style={{ color: colors.textMuted }}>Datos reales desde la API.</Text></View>
+            </Card>
+            <Card>
+              <View style={styles.tableHead}><Text style={[styles.th,{flex:2}]}>Nombre</Text><Text style={styles.th}>Grado</Text><Text style={styles.th}>Grupo</Text></View>
+              {students.map((s:any)=> (
+                <View key={s._id} style={styles.tableRow}>
+                  <Text style={{ flex: 2, color: colors.text }}>{typeof s.userId === "object" ? (s.userId.name || s.userId.username) : s.userId}</Text>
+                  <Text style={{ flex: 1, color: colors.textMuted }}>{s.grade || "-"}</Text>
+                  <Text style={{ flex: 1, color: colors.textMuted }}>{s.group || "-"}</Text>
+                </View>
+              ))}
+              {students.length === 0 ? <Text style={{ color: colors.textMuted, padding: 12 }}>No hay alumnos registrados (o faltan permisos para listarlos).</Text> : null}
+            </Card>
+          </WebShellLocal>
+        );
+      case "webCreateProject":
+        return (
+          <WebShellLocal onLogout={logout} title="Crear proyecto" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card>
+              <Text style={styles.h2}>Nuevo proyecto</Text>
+              <Text style={styles.muted}>Se crea en la API y queda disponible para alumnos.</Text>
+              <View style={{ marginTop: 14, maxWidth: 520 }}>
+                <Field label="Nombre del proyecto" value={newProjectName} onChangeText={setNewProjectName} placeholder="Ej. Cuidemos el agua" autoCapitalize="sentences" />
+                <Field label="Grado" value={newProjectGrade} onChangeText={setNewProjectGrade} placeholder="6" />
+                <Text style={{ color: colors.textMuted, marginBottom: 10 }}>Campo formativo: {fields[0]?.name || " (no encontrado en API)"} </Text>
+                <PrimaryButton label="Crear proyecto" onPress={teacherCreateProject} tone="blue" />
+              </View>
+            </Card>
+          </WebShellLocal>
+        );
+      case "webContent":
+        return (
+          <WebShellLocal onLogout={logout} title="Contenido educativo" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
+            <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
+              <Card style={{ flex: 1 }}>
+                <Text style={styles.h2}>Proyectos</Text>
+                {projects.map((p) => (
+                  <Pressable key={p._id} onPress={() => setSelectedProjectId(p._id)} style={[styles.pickRow, selectedProjectId===p._id && styles.pickRowOn]}>
+                    <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }}>{p.name}</Text>
+                    <Text style={{ color: colors.textMuted }}>{p.grade ? `${p.grade}°` : ""}</Text>
+                  </Pressable>
+                ))}
+                {projects.length === 0 ? <Text style={{ color: colors.textMuted }}>Sin proyectos.</Text> : null}
+              </Card>
+              <Card style={{ flex: 2 }}>
+                <Text style={styles.h2}>{selectedProject?.name || "Selecciona un proyecto"}</Text>
+                <Text style={styles.muted}>Temas del proyecto (API)</Text>
+                <View style={{ gap: 8, marginTop: 10 }}>
+                  {projectTopics.map((t) => <View key={t._id} style={styles.listRow}><Text style={{ color: colors.text, flex: 1 }}>{t.name}</Text><Text style={{ color: colors.textMuted }}>{t.description || ""}</Text></View>)}
+                  {selectedProjectId && projectTopics.length === 0 ? <Text style={{ color: colors.textMuted }}>No hay temas.</Text> : null}
+                </View>
+                <View style={{ marginTop: 14 }}>
+                  <Text style={styles.label}>Nuevo tema</Text>
+                  <View style={{ flexDirection: "row", gap: 8 }}>
+                    <TextInput value={newTopicName} onChangeText={setNewTopicName} placeholder="Nombre del tema" style={[styles.input, { flex: 1, marginBottom: 0 }]} />
+                    <Pressable onPress={teacherCreateTopic} style={styles.smallBtn}><Text style={{ color: "#fff", fontWeight: "800" }}>Agregar</Text></Pressable>
+                  </View>
+                </View>
+              </Card>
+            </View>
+          </WebShellLocal>
+        );
+      case "webActivities":
+        return (
+          <WebShellLocal onLogout={logout} title="Actividades de evaluación" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card>
+              <Text style={styles.h2}>Actividades (tests) {selectedProject ? `- ${selectedProject.name}` : ""}</Text>
+              <Text style={styles.muted}>Crea actividades dentro del proyecto seleccionado. Las preguntas se gestionan en la API.</Text>
+              <View style={{ flexDirection: "row", gap: 8, marginTop: 12, maxWidth: 620 }}>
+                <TextInput value={newTestName} onChangeText={setNewTestName} placeholder="Nombre de la actividad" style={[styles.input, { flex: 1, marginBottom: 0 }]} />
+                <Pressable onPress={teacherCreateTest} style={styles.smallBtn}><Text style={{ color: "#fff", fontWeight: "800" }}>Crear</Text></Pressable>
+              </View>
+              <View style={{ gap: 10, marginTop: 14 }}>
+                {projectTests.map((t) => {
+                  const qs = questions.filter((q) => asId((q as any).testId) === t._id).length;
+                  const sent = results.filter((r) => asId(r.testId) === t._id).length;
+                  return (
+                    <View key={t._id} style={styles.listRow}>
+                      <Text style={{ fontWeight: "700", color: colors.text, flex: 2 }}>{t.name}</Text>
+                      <Text style={{ color: colors.textMuted, flex: 1 }}>{qs} preguntas</Text>
+                      <Text style={{ color: colors.textMuted, flex: 1 }}>{sent} entregas</Text>
+                    </View>
+                  );
+                })}
+                {selectedProjectId && projectTests.length === 0 ? <Text style={{ color: colors.textMuted }}>No hay actividades para este proyecto.</Text> : null}
+                {!selectedProjectId ? <Text style={{ color: colors.textMuted }}>Selecciona un proyecto en “Contenido educativo”.</Text> : null}
+              </View>
+            </Card>
+          </WebShellLocal>
+        );
+      case "webLouz":
+        return (
+          <WebShellLocal onLogout={logout} title="Louz IA" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card style={{ height: 520, padding: 0, overflow: "hidden" }}><LouzChat token={token} /></Card>
+          </WebShellLocal>
+        );
+      case "webAdminHome":
+        return (
+          <WebShellLocal onLogout={logout} title="Panel de administración" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
+            <View style={styles.webCards}>
+              {[{label:"Usuarios",value:String(users.length),icon:"👤"},{label:"Alumnos",value:String(students.length),icon:"🎒"},{label:"Proyectos",value:String(projects.length),icon:"📁"},{label:"Resultados",value:String(results.length),icon:"📊"}].map((s)=>(
+                <Card key={s.label} style={styles.webStat}><Text style={{fontSize:26}}>{s.icon}</Text><View><Text style={{fontSize:24,fontWeight:"900",color:colors.text}}>{s.value}</Text><Text style={{color:colors.textMuted}}>{s.label}</Text></View></Card>
+              ))}
+            </View>
+            <Card style={{ marginTop: 16 }}>
+              <Text style={styles.h2}>Estado</Text>
+              <Text style={{ color: colors.textMuted, marginTop: 6 }}>Datos cargados desde la API. La gestión avanzada depende de permisos/endpoints disponibles.</Text>
+            </Card>
+          </WebShellLocal>
+        );
+      case "webUsers":
+        return (
+          <WebShellLocal onLogout={logout} title="Gestión de usuarios" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card>
+              <View style={styles.tableHead}><Text style={[styles.th,{flex:2}]}>Nombre</Text><Text style={[styles.th,{flex:2}]}>Usuario</Text><Text style={styles.th}>Rol</Text></View>
+              {users.map((u) => (
+                <View key={u._id} style={styles.tableRow}><Text style={{ flex: 2, color: colors.text }}>{u.name}</Text><Text style={{ flex: 2, color: colors.textMuted }}>{u.username}</Text><Text style={{ flex: 1, color: colors.textMuted }}>{u.role}</Text></View>
+              ))}
+              {users.length === 0 ? <Text style={{ color: colors.textMuted, padding: 12 }}>No se pudieron cargar usuarios (requiere rol ADMIN).</Text> : null}
+            </Card>
+          </WebShellLocal>
+        );
+      case "webDevices":
+        return (
+          <WebShellLocal onLogout={logout} title="Dispositivos" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card style={{ alignItems: "center", paddingVertical: 24 }}>
+              <Text style={{ fontSize: 40 }}>🖥️</Text>
+              <Text style={styles.h2}>Módulo no conectado</Text>
+              <Text style={{ color: colors.textMuted, textAlign: "center", marginTop: 8, maxWidth: 520 }}>No hay endpoint de dispositivos en la API actual. Esta pantalla queda como vista informativa.</Text>
+            </Card>
+          </WebShellLocal>
+        );
+      case "webAdminGroups":
+        return (
+          <WebShellLocal onLogout={logout} title="Grupos" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
+            <Card>
+              <Text style={styles.h2}>Alumnos / Grupos</Text>
+              <View style={{ marginTop: 10 }}>
+                <View style={styles.tableHead}><Text style={[styles.th,{flex:2}]}>Alumno</Text><Text style={styles.th}>Grado</Text><Text style={styles.th}>Grupo</Text></View>
+                {students.map((s:any)=> (
+                  <View key={s._id} style={styles.tableRow}><Text style={{ flex: 2, color: colors.text }}>{typeof s.userId === "object" ? (s.userId.name || s.userId.username) : s.userId}</Text><Text style={{ flex: 1, color: colors.textMuted }}>{s.grade || "-"}</Text><Text style={{ flex: 1, color: colors.textMuted }}>{s.group || "-"}</Text></View>
+                ))}
+                {students.length === 0 ? <Text style={{ color: colors.textMuted, padding: 12 }}>No hay datos de alumnos.</Text> : null}
+              </View>
+            </Card>
+          </WebShellLocal>
+        );
+      default:
+        return <Shell><Text>Pantalla: {screen}</Text></Shell>;
+    }
+  };
+  const showMobile = mobileScreens.includes(screen);
+  if (showMobile) return content();
+  return content();
+}
+
+const styles = StyleSheet.create({
+  h1: { fontSize: 30, fontWeight: "900", color: colors.text },
+  h2: { fontSize: 20, fontWeight: "800", color: colors.text },
+  muted: { color: colors.textMuted, marginTop: 4 },
+  label: { color: colors.text, fontWeight: "700", marginBottom: 6 },
+  input: { backgroundColor: "#F7FAFF", borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, color: colors.text, marginBottom: 12 },
+  errorText: { color: "#D64545", marginBottom: 10, fontWeight: "600" },
+  noticeText: { color: colors.primary, marginBottom: 10, fontWeight: "600" },
+  apiHint: { marginTop: 12, textAlign: "center", color: "#9AA7BD", fontSize: 11 },
+  rowBetween: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  grid2: { flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 18 },
+  gridItem: { width: "47%" },
+  gridCard: { alignItems: "center", paddingVertical: 22 },
+  gridLabel: { marginTop: 10, fontWeight: "800", color: colors.text, textAlign: "center" },
+  bottomNav: { position: "absolute", left: 16, right: 16, bottom: 14, backgroundColor: "#fff", borderRadius: 24, paddingVertical: 12, paddingHorizontal: 10, flexDirection: "row", borderWidth: 1, borderColor: colors.border, shadowColor: "#000", shadowOpacity: 0.06, shadowRadius: 8, elevation: 3 },
+  segment: { flexDirection: "row", backgroundColor: "#EAF2FB", borderRadius: 14, padding: 4, marginTop: 14 },
+  segBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: "center" },
+  segOn: { backgroundColor: "#fff" },
+  segText: { color: colors.textMuted, fontWeight: "700" },
+  segTextOn: { color: colors.primary },
+  tabs: { flexDirection: "row", gap: 10, marginTop: 14 },
+  tabBtn: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, backgroundColor: "#EEF4FB" },
+  tabOn: { backgroundColor: colors.primary },
+  tabText: { color: colors.textMuted, fontWeight: "700" },
+  tabTextOn: { color: "#fff" },
+  answer: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: 12, borderWidth: 1.5, borderColor: colors.border, marginBottom: 8 },
+  radio: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: "#B7C6DA" },
+  radioOn: { borderColor: colors.primary, backgroundColor: colors.primary },
+  webCards: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  webStat: { minWidth: 180, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 16 },
+  listRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  tableHead: { flexDirection: "row", paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  th: { flex: 1, fontWeight: "800", color: colors.textMuted, fontSize: 12 },
+  tableRow: { flexDirection: "row", paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#EDF2F7", alignItems: "center" },
+  pickRow: { paddingVertical: 10, paddingHorizontal: 10, borderRadius: 10, marginTop: 6, flexDirection: "row", gap: 8 },
+  pickRowOn: { backgroundColor: "#EEF6FF" },
+  smallBtn: { backgroundColor: colors.primary, paddingHorizontal: 14, borderRadius: 12, justifyContent: "center" },
+  rolePick: { flex: 1, borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, padding: 12, alignItems: "center", gap: 6, backgroundColor: "#F7FAFF" },
+  rolePickOn: { borderColor: colors.primary, backgroundColor: "#EEF6FF" },
+  kidPick: { flex: 1, borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, padding: 12, alignItems: "center", backgroundColor: "#F7FAFF" },
+  kidPickOn: { borderColor: colors.primary, backgroundColor: "#EEF6FF" },
+});
+
+
+

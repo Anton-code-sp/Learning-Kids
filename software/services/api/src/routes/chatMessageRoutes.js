@@ -11,10 +11,12 @@ const {
 const { askAI } = require("../controllers/chatController");
 const { requirePerson, requirePersonOrService } = require("../middleware/auth");
 
+const { rateLimit } = require("../middleware/rateLimit");
+
 const router = express.Router();
 
 // La consulta al asistente está abierta a personas y servicios.
-router.post("/ask", requirePersonOrService, askAI);
+router.post("/ask", requirePersonOrService, rateLimit({ max: 10, windowMs: 60000 }), askAI);
 
 // El CRUD de mensajes es solo para personas.
 router.post("/", requirePerson, createChatMessage);

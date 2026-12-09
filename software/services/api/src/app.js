@@ -17,6 +17,7 @@ const resultRoutes = require("./routes/resultRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const chatMessageRoutes = require("./routes/chatMessageRoutes");
 const robotRoutes = require("./routes/robotRoutes");
+const mountWebApps = require("./config/webApps");
 
 const app = express();
 
@@ -63,6 +64,8 @@ app.use("/api/results", resultRoutes);
 app.use("/api/chats", chatRoutes);
 app.use("/api/chat-messages", chatMessageRoutes);
 app.use("/api/robot", robotRoutes);
+
+mountWebApps(app);
 
 app.use(notFound);
 app.use(errorHandler);

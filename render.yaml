@@ -1,0 +1,25 @@
+# Publica la PWA (/), la consola (/consola) y la API (/api) en una sola dirección HTTPS.
+services:
+  - type: web
+    name: learning-kids
+    runtime: node
+    plan: free
+    buildCommand: >-
+      npm ci --include=dev --prefix software/apps/learning-kids &&
+      npm run build --prefix software/apps/learning-kids &&
+      npm ci --omit=dev --prefix software/services/api
+    startCommand: node software/services/api/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: TEACHER_REGISTRATION_CODE
+        sync: false

@@ -219,7 +219,22 @@ const createHandlers = () => {
           });
         }
 
-        const answer = await generateAnswer(message.trim());
+        if (message.length > 1000) {
+          return res.status(400).json({
+            message: "Tu pregunta es muy larga. Intenta con menos palabras."
+          });
+        }
+
+        // Últimos turnos de la charla, para que Louz entienda preguntas de seguimiento.
+        const history = (Array.isArray(req.body.history) ? req.body.history : [])
+          .filter((turn) =>
+            ["user", "assistant"].includes(turn?.role) &&
+            typeof turn.content === "string" && turn.content.trim()
+          )
+          .slice(-8)
+          .map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
+
+        const answer = await generateAnswer(message.trim(), history);
 
         return res.status(200).json({
           message: "Respuesta generada correctamente",
@@ -229,7 +244,7 @@ const createHandlers = () => {
       } catch (error) {
         console.error("Error de OpenRouter:", error.message);
 
-        if (error.status === 503) {
+        if (error.code === "AI_KEY_MISSING") {
           return res.status(503).json({
             message: "La clave de OpenRouter no está configurada."
           });
@@ -237,7 +252,9 @@ const createHandlers = () => {
 
         return res.status(502).json({
           message: "No fue posible obtener una respuesta de la IA.",
-          error: error.status === 429
+          error: error.status === 401
+            ? "La clave de OpenRouter no es válida."
+            : error.status === 429
             ? "Se alcanzó un límite de uso. Intenta más tarde."
             : "Verifica la configuración y disponibilidad del servicio."
         });

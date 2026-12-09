@@ -61,6 +61,7 @@ constitución.
 - [[evaluacion-ia|Evaluación de IA]]
 - [README del repositorio](README.md)
 - [API](software/services/api/README.md)
+- [Consola web de datos](software/apps/consola-web/README.md)
 - [App docente](software/apps/docente-web/README.md)
 - [App estudiante (PWA)](software/apps/estudiante-pwa/README.md)
 

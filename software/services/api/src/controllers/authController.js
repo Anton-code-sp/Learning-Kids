@@ -1,3 +1,4 @@
+const { safeEqual } = require("../config/credentials");
 const User = require("../models/User");
 const authService = require("../services/auth.services");
 
@@ -29,7 +30,7 @@ const handleAuthError = (res, error, action) => {
 
 const register = async (req, res) => {
   try {
-    const { name, username, password, role = "STUDENT", email } = req.body;
+    const { name, username, password, role = "STUDENT", email, teacherCode } = req.body;
 
     if (!name || !username || !password) {
       return res.status(400).json({
@@ -41,6 +42,14 @@ const register = async (req, res) => {
       return res.status(400).json({
         message: "Rol no permitido en el registro"
       });
+    }
+
+    // Con la app pública, solo quien tenga el código de la escuela puede ser docente.
+    const requiredCode = process.env.TEACHER_REGISTRATION_CODE;
+    if (role === "TEACHER" && (requiredCode || process.env.NODE_ENV === "production")) {
+      if (!requiredCode || !safeEqual(teacherCode || "", requiredCode)) {
+        return res.status(403).json({ message: "El código de docente no es correcto" });
+      }
     }
 
     const { user, token } = await authService.register({
@@ -64,7 +73,7 @@ const login = async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    if (!username || !password) {
+    if (typeof username !== "string" || typeof password !== "string" || !username || !password) {
       return res.status(400).json({
         message: "Usuario y contraseña son obligatorios"
       });

@@ -46,3 +46,6 @@ software/services/voz/models/
 # Firmware de banco
 robot/firmware-bench/include/bench_config.h
 .pio/
+
+# QR de la demo (cambia en cada arranque)
+entregables/qr-learning-kids.png
