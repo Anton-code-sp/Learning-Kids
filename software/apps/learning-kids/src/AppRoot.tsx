@@ -8,7 +8,8 @@ import { AuthFrame, DesktopShell, StudentLayout, DropdownMenu, NavItem, WIDE } f
 import { CardLk, HeroBanner, LkButton, MetricCard, MetricRow, PageHead, SuccessChip, SummaryRow, todayLabel } from "./components/ConsoleUI";
 import { InstallBanner } from "./components/InstallBanner";
 import { LouzChat } from "./screens/LouzChat";
-import { notify, readSession, saveSession } from "./session";
+import { notify, readAvatar, readSession, saveAvatar, saveSession } from "./session";
+import type { AvatarKind } from "./session";
 import SplashScreen from "./screens/SplashScreen";
 import * as authApi from "./api/auth";
 import type { User } from "./api/auth";
@@ -108,9 +109,12 @@ export function AppRoot() {
   const [regUsername, setRegUsername] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
-  const [regRole, setRegRole] = useState<"STUDENT" | "TEACHER">("STUDENT");
-  const [studentKind, setStudentKind] = useState<"nina" | "nino">("nina");
+  // "ADMIN" solo existe en la pantalla: los administradores no se registran, entran con su cuenta.
+  const [regRole, setRegRole] = useState<"STUDENT" | "TEACHER" | "ADMIN">("STUDENT");
+  const [studentKind, setStudentKind] = useState<AvatarKind>("nina");
   const [teacherCode, setTeacherCode] = useState("");
+  const [showCode, setShowCode] = useState(false);
+  const [avatarKind, setAvatarKind] = useState<AvatarKind>("nina");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -140,6 +144,8 @@ export function AppRoot() {
   const projectTopics = useMemo(() => topics.filter((t) => asId(t.projectId) === selectedProjectId), [topics, selectedProjectId]);
   const projectTests = useMemo(() => tests.filter((t) => asId(t.projectId) === selectedProjectId), [tests, selectedProjectId]);
   const selectedTest = tests.find((t) => t._id === selectedTestId) || null;
+  // El alumno solo ve actividades que ya tienen preguntas; sin ellas no hay nada que resolver.
+  const studentTests = useMemo(() => projectTests.filter((t) => questions.some((q) => asId((q as any).testId) === t._id)), [projectTests, questions]);
   const testQuestions = useMemo(() => questions.filter((q) => asId((q as any).testId) === selectedTestId), [questions, selectedTestId]);
 
   const goRole = (r: Role) => { setRole(r); if (r === "alumno") setScreen("home"); else if (r === "docente") setScreen("webTeacherHome"); else setScreen("webAdminHome"); };
@@ -169,6 +175,9 @@ export function AppRoot() {
   };
 
   useEffect(() => { if (token && user) loadAll(token, user); }, [token, user?._id]);
+  useEffect(() => { setAvatarKind(readAvatar(user?._id) || "nina"); }, [user?._id]);
+  const chooseAvatar = (kind: AvatarKind) => { setAvatarKind(kind); if (user) saveAvatar(user._id, kind); };
+  const avatarImage = avatarKind === "nino" ? images.nino : images.nina;
 
   // Al abrir la app se recupera la sesión guardada en este dispositivo.
   useEffect(() => {
@@ -190,16 +199,31 @@ export function AppRoot() {
   };
   const handleRegister = async () => {
     setError(null); setNotice(null);
+    if (regRole === "ADMIN") { await handleAdminLogin(); return; }
     if (!regName.trim() || !regUsername.trim() || !regPassword) { setError("Nombre, usuario y contraseña son obligatorios."); return; }
     if (regPassword.length < 4) { setError("La contraseña debe tener al menos 4 caracteres."); return; }
+    if (regRole === "TEACHER" && !teacherCode.trim()) { setError("Escribe el código de docente que te dio tu escuela."); return; }
     setLoading(true);
     try {
-      const res = await authApi.register({ name: regName.trim(), username: regUsername.trim(), password: regPassword, role: regRole, email: regEmail.trim() || undefined, teacherCode: teacherCode.trim() || undefined });
+      const res = await authApi.register({ name: regName.trim(), username: regUsername.trim(), password: regPassword, role: regRole, email: regEmail.trim() || undefined, teacherCode: regRole === "TEACHER" ? teacherCode.trim() : undefined });
+      if (regRole === "STUDENT") saveAvatar(res.data.user._id, studentKind);
       saveSession(res.data); setUser(res.data.user); setToken(res.data.token); goAfterAuth(res.data.user);
     } catch (e: any) { setError(e?.message || "No se pudo crear la cuenta."); }
     finally { setLoading(false); }
   };
-  const logout = () => { saveSession(null); setProjects([]); setTopics([]); setTests([]); setQuestions([]); setResults([]); setUsers([]); setStudents([]); setAnswers({}); setSubmitMsg(null); setSelectedProjectId(null); setSelectedTestId(null); setUser(null); setToken(null); setLoginUsername(""); setLoginPassword(""); setRegName(""); setRegUsername(""); setRegEmail(""); setRegPassword(""); setTeacherCode(""); setRegRole("STUDENT"); setError(null); setNotice(null); setScreen("login"); };
+  // Acceso de administrador: usa el mismo login de la API, pero solo deja pasar cuentas ADMIN.
+  // Es un filtro de la pantalla; los permisos reales los sigue aplicando la API.
+  const handleAdminLogin = async () => {
+    if (!regUsername.trim() || !regPassword) { setError("Escribe tu usuario y contraseña de administrador."); return; }
+    setLoading(true);
+    try {
+      const res = await authApi.login(regUsername.trim(), regPassword);
+      if (res.data.user.role !== "ADMIN") { setError("Esta cuenta no es de administrador. Usa el inicio de sesión normal."); return; }
+      saveSession(res.data); setUser(res.data.user); setToken(res.data.token); goAfterAuth(res.data.user);
+    } catch (e: any) { setError(e?.message || "No se pudo iniciar sesión."); }
+    finally { setLoading(false); }
+  };
+  const logout = () => { saveSession(null); setProjects([]); setTopics([]); setTests([]); setQuestions([]); setResults([]); setUsers([]); setStudents([]); setAnswers({}); setSubmitMsg(null); setSelectedProjectId(null); setSelectedTestId(null); setUser(null); setToken(null); setLoginUsername(""); setLoginPassword(""); setRegName(""); setRegUsername(""); setRegEmail(""); setRegPassword(""); setTeacherCode(""); setShowCode(false); setRegRole("STUDENT"); setError(null); setNotice(null); setScreen("login"); };
 
   const visibleResults = results;
 
@@ -284,28 +308,45 @@ export function AppRoot() {
             <Back onPress={() => { setError(null); setNotice(null); setScreen("login"); }} label="Iniciar sesión" />
             <View style={{ alignItems: "center", marginBottom: 8 }}>
               {isWide ? null : <Image source={images.logo} style={{ width: 170, height: 70, resizeMode: "contain" }} />}
-              <Image source={regRole === "STUDENT" ? (studentKind === "nina" ? images.nina : images.nino) : images.libroAzul} style={{ width: 110, height: 110, resizeMode: "contain", marginTop: 4 }} />
-              <Text style={styles.h1}>Crear cuenta</Text>
-              <Text style={styles.muted}>Completa tus datos para empezar</Text>
+              <Image source={regRole === "STUDENT" ? (studentKind === "nina" ? images.nina : images.nino) : regRole === "TEACHER" ? images.libroAzul : images.louzLaptop} style={{ width: 110, height: 110, resizeMode: "contain", marginTop: 4 }} />
+              <Text style={styles.h1}>{regRole === "ADMIN" ? "Acceso de administrador" : "Crear cuenta"}</Text>
+              <Text style={styles.muted}>{regRole === "ADMIN" ? "Entra con la cuenta que te dio la escuela" : "Completa tus datos para empezar"}</Text>
             </View>
             <Card style={{ marginTop: 10 }}>
-              <Field label="Nombre completo" value={regName} onChangeText={setRegName} placeholder="Ej. Sofía Pérez" autoCapitalize="words" />
-              <Field label="Usuario" value={regUsername} onChangeText={setRegUsername} placeholder="Ej. sofia.perez" />
-              <Field label="Correo (opcional)" value={regEmail} onChangeText={setRegEmail} placeholder="correo@ejemplo.com" keyboardType="email-address" />
-              <Field label="Contraseña" value={regPassword} onChangeText={setRegPassword} placeholder="Mínimo 4 caracteres" secureTextEntry />
               <Text style={styles.label}>Soy</Text>
-              <View style={{ flexDirection: "row", gap: 10, marginBottom: 12 }}>
-                {([{ v: "STUDENT" as const, label: "Alumno", icon: "🎒" }, { v: "TEACHER" as const, label: "Docente", icon: "📘" }]).map((opt) => {
+              <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
+                {([{ v: "STUDENT" as const, label: "Alumno", icon: "🎒" }, { v: "TEACHER" as const, label: "Docente", icon: "📘" }, { v: "ADMIN" as const, label: "Admin", icon: "🛡️" }]).map((opt) => {
                   const on = regRole === opt.v;
                   return (
-                    <Pressable key={opt.v} onPress={() => setRegRole(opt.v)} style={[styles.rolePick, on && styles.rolePickOn]}>
+                    <Pressable key={opt.v} onPress={() => { setRegRole(opt.v); setError(null); }} style={[styles.rolePick, on && styles.rolePickOn]}>
                       <Text style={{ fontSize: 18 }}>{opt.icon}</Text>
                       <Text style={{ fontWeight: "800", color: on ? colors.primary : colors.text }}>{opt.label}</Text>
                     </Pressable>
                   );
                 })}
               </View>
-              {regRole === "TEACHER" ? <Field label="Código de docente" value={teacherCode} onChangeText={setTeacherCode} placeholder="Te lo da tu escuela" /> : null}
+              {regRole === "ADMIN" ? (
+                <Text style={[styles.noticeText, { fontWeight: "600" }]}>Las cuentas de administrador no se crean aquí; las da de alta la escuela. Solo entran cuentas con rol de administrador.</Text>
+              ) : (
+                <>
+                  <Field label="Nombre completo" value={regName} onChangeText={setRegName} placeholder="Ej. Sofía Pérez" autoCapitalize="words" />
+                  <Field label="Usuario" value={regUsername} onChangeText={setRegUsername} placeholder="Ej. sofia.perez" />
+                  <Field label="Correo (opcional)" value={regEmail} onChangeText={setRegEmail} placeholder="correo@ejemplo.com" keyboardType="email-address" />
+                </>
+              )}
+              {regRole === "ADMIN" ? <Field label="Usuario" value={regUsername} onChangeText={setRegUsername} placeholder="admin.usuario" /> : null}
+              <Field label="Contraseña" value={regPassword} onChangeText={setRegPassword} placeholder={regRole === "ADMIN" ? "••••••••" : "Mínimo 4 caracteres"} secureTextEntry />
+              {regRole === "TEACHER" ? (
+                <View style={{ marginBottom: 12 }}>
+                  <Text style={styles.label}>Código de docente</Text>
+                  <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
+                    <TextInput value={teacherCode} onChangeText={setTeacherCode} placeholder="Te lo da tu escuela" placeholderTextColor="#9AA7BD" secureTextEntry={!showCode} autoCapitalize="none" style={[styles.input, { flex: 1, marginBottom: 0 }]} />
+                    <Pressable accessibilityRole="button" accessibilityLabel={showCode ? "Ocultar código" : "Mostrar código"} onPress={() => setShowCode((v) => !v)} style={styles.showBtn}>
+                      <Text style={{ color: colors.primary, fontWeight: "800" }}>{showCode ? "Ocultar" : "Mostrar"}</Text>
+                    </Pressable>
+                  </View>
+                </View>
+              ) : null}
               {regRole === "STUDENT" ? (
                 <View style={{ marginBottom: 14 }}>
                   <Text style={styles.label}>Soy...</Text>
@@ -323,7 +364,7 @@ export function AppRoot() {
                 </View>
               ) : null}
               {error ? <Text style={styles.errorText}>{error}</Text> : null}
-              {loading ? <View style={{ paddingVertical: 14, alignItems: "center" }}><ActivityIndicator color={colors.primary} /></View> : <PrimaryButton label="Crear mi cuenta" onPress={handleRegister} tone="blue" icon="✓" />}
+              {loading ? <View style={{ paddingVertical: 14, alignItems: "center" }}><ActivityIndicator color={colors.primary} /></View> : <PrimaryButton label={regRole === "ADMIN" ? "Entrar como administrador" : "Crear mi cuenta"} onPress={handleRegister} tone="blue" icon={regRole === "ADMIN" ? "→" : "✓"} />}
               <Pressable onPress={() => { setError(null); setNotice(null); setScreen("login"); }} style={{ marginTop: 14 }}>
                 <Text style={{ textAlign: "center", color: colors.textMuted }}>¿Ya tienes cuenta? <Text style={{ color: colors.primary, fontWeight: "800" }}>Inicia sesión</Text></Text>
               </Pressable>
@@ -354,7 +395,7 @@ export function AppRoot() {
           <StudentLayout {...nav} title={isWide ? "Inicio" : "Learning Kids"} active="home">
               <View style={styles.rowBetween}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  <Avatar source={images.nina} />
+                  <Avatar source={avatarImage} />
                   <View><Text style={{ color: colors.textMuted }}>¡Hola, {firstName(user?.name, "amigo")}!</Text><Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>¿Qué decides hacer hoy?</Text></View>
                 </View>
               </View>
@@ -405,21 +446,26 @@ export function AppRoot() {
               </View>
           </StudentLayout>
         );
-      case "projectDetail":
+      case "projectDetail": {
+        // Al alumno solo se le muestra lo que el docente ya creó: sin temas ni actividades
+        // no aparece la pestaña ni un aviso de "no hay".
+        const shownTabs = (["Temas", "Actividades"] as const).filter((t) => (t === "Temas" ? projectTopics.length : studentTests.length) > 0);
+        const current = shownTabs.includes(tab) ? tab : shownTabs[0];
         return (
           <StudentLayout {...nav} title="Proyecto" active="projects" maxWidth={900} onBack={() => setScreen("projects")}>
               <Text style={styles.h1}>{selectedProject?.name || "Proyecto"}</Text>
               <Text style={styles.muted}>{selectedProject?.grade ? `${selectedProject.grade}° de Primaria` : "Selecciona un proyecto"}</Text>
+              {shownTabs.length > 0 ? (
               <View style={styles.tabs}>
-                {(["Temas", "Actividades"] as const).map((t) => (
-                  <Pressable key={t} onPress={() => setTab(t)} style={[styles.tabBtn, tab === t && styles.tabOn]}>
-                    <Text style={[styles.tabText, tab === t && styles.tabTextOn]}>{t}</Text>
+                {shownTabs.map((t) => (
+                  <Pressable key={t} onPress={() => setTab(t)} style={[styles.tabBtn, current === t && styles.tabOn]}>
+                    <Text style={[styles.tabText, current === t && styles.tabTextOn]}>{t}</Text>
                   </Pressable>
                 ))}
               </View>
+              ) : null}
               <View style={{ gap: 12, marginTop: 16 }}>
-                {tab === "Temas" ? (
-                  projectTopics.length === 0 ? <Card><Text style={{ color: colors.textMuted }}>No hay temas para este proyecto.</Text></Card> :
+                {current === "Temas" ? (
                   projectTopics.map((t, i) => (
                     <Card key={t._id} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                       <Text style={{ fontSize: 26 }}>{["🧩","🌎","⚡","📘"][i % 4]}</Text>
@@ -430,9 +476,8 @@ export function AppRoot() {
                       <Chip label="Disponible" tone="green" />
                     </Card>
                   ))
-                ) : (
-                  projectTests.length === 0 ? <Card><Text style={{ color: colors.textMuted }}>No hay actividades para este proyecto.</Text></Card> :
-                  projectTests.map((t, i) => {
+                ) : current === "Actividades" ? (
+                  studentTests.map((t, i) => {
                     const done = visibleResults.some((r) => asId(r.testId) === t._id);
                     return (
                       <Pressable key={t._id} onPress={() => { setSelectedTestId(t._id); setAnswers({}); setSubmitMsg(null); setScreen("activity"); }}>
@@ -447,10 +492,11 @@ export function AppRoot() {
                       </Pressable>
                     );
                   })
-                )}
+                ) : null}
               </View>
           </StudentLayout>
         );
+      }
       case "activity":
         return (
           <StudentLayout {...nav} title="Actividad" active="projects" maxWidth={780} onBack={() => setScreen("projectDetail")}>
@@ -525,7 +571,7 @@ export function AppRoot() {
           <StudentLayout {...nav} title="Mi cuenta" active="config" maxWidth={760} onBack={() => setScreen("home")}>
               <Card style={{ marginTop: 14 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  <Avatar source={user?.role === "STUDENT" ? images.nina : images.libroAzul} size={64} />
+                  <Avatar source={user?.role === "STUDENT" ? avatarImage : images.libroAzul} size={64} />
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontSize: 18, fontWeight: "800", color: colors.text }}>{user?.name || "Usuario"}</Text>
                     <Text style={{ color: colors.textMuted, marginTop: 2 }}>@{user?.username || "-"}</Text>
@@ -533,6 +579,22 @@ export function AppRoot() {
                   </View>
                 </View>
               </Card>
+              {user?.role === "STUDENT" ? (
+                <Card style={{ marginTop: 14 }}>
+                  <Text style={{ fontWeight: "800", color: colors.text, marginBottom: 8 }}>Mi personaje</Text>
+                  <View style={{ flexDirection: "row", gap: 12 }}>
+                    {([{ v: "nina" as const, label: "Niña", img: images.nina }, { v: "nino" as const, label: "Niño", img: images.nino }]).map((opt) => {
+                      const on = avatarKind === opt.v;
+                      return (
+                        <Pressable key={opt.v} onPress={() => chooseAvatar(opt.v)} style={[styles.kidPick, on && styles.kidPickOn]}>
+                          <Image source={opt.img} style={{ width: 64, height: 64, resizeMode: "contain" }} />
+                          <Text style={{ fontWeight: "800", marginTop: 6, color: on ? colors.primary : colors.text }}>{opt.label}</Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </Card>
+              ) : null}
               <Card style={{ marginTop: 14 }}>
                 <Text style={{ fontWeight: "800", color: colors.text, marginBottom: 8 }}>Sesión</Text>
                 <Text style={{ color: colors.textMuted, marginBottom: 12 }}>Tu sesión queda guardada en este dispositivo. Si es compartido, ciérrala al terminar.</Text>
@@ -802,6 +864,7 @@ const styles = StyleSheet.create({
   smallBtn: { backgroundColor: colors.primary, paddingHorizontal: 14, borderRadius: 12, justifyContent: "center" },
   rolePick: { flex: 1, borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, padding: 12, alignItems: "center", gap: 6, backgroundColor: "#F7FAFF" },
   rolePickOn: { borderColor: colors.primary, backgroundColor: "#EEF6FF" },
+  showBtn: { paddingHorizontal: 14, paddingVertical: 12, borderRadius: 14, borderWidth: 1.5, borderColor: colors.border, backgroundColor: "#fff" },
   kidPick: { flex: 1, borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, padding: 12, alignItems: "center", backgroundColor: "#F7FAFF" },
   kidPickOn: { borderColor: colors.primary, backgroundColor: "#EEF6FF" },
 });
