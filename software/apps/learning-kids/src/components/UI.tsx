@@ -44,7 +44,7 @@ export function ProgressBar({ value, color = colors.purple }: { value: number; c
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.white, borderRadius: radius.lg, padding: spacing.md, shadowColor: colors.cardShadow, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  card: { backgroundColor: colors.white, borderRadius: 20, padding: spacing.md, borderWidth: 1, borderColor: '#E5EEF9', shadowColor: colors.primary, shadowOpacity: 0.08, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
   btn: { overflow: 'hidden', borderRadius: radius.pill, paddingVertical: 14, paddingHorizontal: 24, textAlign: 'center', fontSize: 16, fontWeight: '800' },
   chip: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 5, borderRadius: radius.pill },
   chipText: { fontSize: 12, fontWeight: '700' },

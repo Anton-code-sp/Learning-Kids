@@ -5,6 +5,7 @@ import { images } from "./theme/assets";
 import { Card, PrimaryButton, Chip, Avatar, IconBadge, ProgressBar } from "./components/UI";
 
 import { AuthFrame, DesktopShell, StudentLayout, DropdownMenu, NavItem, WIDE } from "./components/Layout";
+import { CardLk, HeroBanner, LkButton, MetricCard, MetricRow, PageHead, SuccessChip, SummaryRow, todayLabel } from "./components/ConsoleUI";
 import { InstallBanner } from "./components/InstallBanner";
 import { LouzChat } from "./screens/LouzChat";
 import { notify, readSession, saveSession } from "./session";
@@ -45,6 +46,8 @@ function Field({ label, value, onChangeText, placeholder, secureTextEntry, autoC
     </View>
   );
 }
+// Primer nombre sin títulos como "Profa." o "Mtro.".
+const firstName = (name: string | undefined, fallback: string) => (name || "").split(" ").filter((w) => w && !w.endsWith(".")).at(0) || fallback;
 function mapRole(role: User["role"]): Role { if (role === "TEACHER") return "docente"; if (role === "ADMIN") return "admin"; return "alumno"; }
 const pick = <T,>(arr: T[], i: number): T => arr[i % arr.length];
 
@@ -79,8 +82,7 @@ const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, ch
       ) : null}
       <ScrollView contentContainerStyle={{ padding: compact ? 16 : 24, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View style={{ maxWidth: 1100, width: "100%", alignSelf: "center" }}>
-          <Text style={[styles.h1, compact && { fontSize: 24 }]}>{title}</Text>
-          <View style={{ height: 14 }} />
+          {title === "Inicio" ? null : <><Text style={[styles.h1, compact && { fontSize: 24 }]}>{title}</Text><View style={{ height: 14 }} /></>}
           {children}
         </View>
       </ScrollView>
@@ -353,7 +355,7 @@ export function AppRoot() {
               <View style={styles.rowBetween}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                   <Avatar source={images.nina} />
-                  <View><Text style={{ color: colors.textMuted }}>¡Hola, {user?.name?.split(" ")[0] || "amigo"}!</Text><Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>¿Qué decides hacer hoy?</Text></View>
+                  <View><Text style={{ color: colors.textMuted }}>¡Hola, {firstName(user?.name, "amigo")}!</Text><Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>¿Qué decides hacer hoy?</Text></View>
                 </View>
               </View>
               {dataError ? <Text style={[styles.errorText, { marginTop: 10 }]}>{dataError}</Text> : null}
@@ -549,38 +551,44 @@ export function AppRoot() {
             <LouzChat token={token} />
           </StudentLayout>
         );
-      case "webTeacherHome":
+      case "webTeacherHome": {
+        const avg = results.length ? (results.reduce((a, r) => a + (r.grade || 0), 0) / results.length).toFixed(1) : "—";
         return (
-          <WebShellLocal onLogout={logout} title="Bienvenido, Docente" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t) => setScreen(t)}>
+          <WebShellLocal onLogout={logout} title="Inicio" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t) => setScreen(t)}>
+            <PageHead title={`¡Hola, ${firstName(user?.name, "Docente")}! 👋`} subtitle="Este es el resumen de tu grupo y tus proyectos." badge={isWide ? todayLabel() : undefined} />
             {dataError ? <Text style={styles.errorText}>{dataError}</Text> : null}
-            <View style={styles.webCards}>
-              {[{label:"Proyectos",value:String(projects.length),icon:"📁"},{label:"Actividades",value:String(tests.length),icon:"📝"},{label:"Alumnos",value:String(students.length),icon:"👥"},{label:"Promedio",value: results.length ? (results.reduce((a,r)=>a+(r.grade||0),0)/results.length).toFixed(1) : "-",icon:"⭐"}].map((s)=> (
-                <Card key={s.label} style={styles.webStat}><Text style={{fontSize:26}}>{s.icon}</Text><View><Text style={{fontSize:24,fontWeight:"900",color:colors.text}}>{s.value}</Text><Text style={{color:colors.textMuted}}>{s.label}</Text></View></Card>
-              ))}
-            </View>
-            <View style={{ flexDirection: isWide ? "row" : "column", gap: 16, marginTop: 16 }}>
-              <Card style={{ flex: 2 }}>
-                <View style={styles.rowBetween}><Text style={styles.h2}>Proyectos recientes</Text><Pressable onPress={() => setScreen("webContent")}><Text style={{color:colors.primary,fontWeight:"700"}}>Ver todo</Text></Pressable></View>
-                <View style={{ gap: 10, marginTop: 10 }}>
-                  {projects.slice(0,5).map((p)=> (
+            <MetricRow>
+              <MetricCard label="Alumnos" value={String(students.length)} hint="Han entregado actividades" icon="🎒" tone="blue" />
+              <MetricCard label="Proyectos" value={String(projects.length)} hint="Proyectos activos" icon="📁" tone="yellow" />
+              <MetricCard label="Actividades" value={String(tests.length)} hint="Evaluaciones creadas" icon="📝" tone="green" />
+              <MetricCard label="Promedio" value={avg} hint={`${results.length} entrega(s)`} icon="⭐" tone="lilac" />
+            </MetricRow>
+            <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
+              <View style={{ flex: 7 }}>
+                <HeroBanner compact={!isWide} overline="Learning Kids" title="Un espacio listo para aprender" text="Crea proyectos, organiza temas y actividades, y revisa cómo avanzan tus alumnos. Louz te ayuda a preparar tu clase." image={images.louzInicio}
+                  actions={[{ label: "Crear proyecto", icon: "➕", onPress: () => setScreen("webCreateProject") }, { label: "Hablar con Louz", icon: "🤖", onPress: () => setScreen("webLouz"), primary: false }]} />
+              </View>
+              <View style={{ flex: 5 }}>
+                <CardLk title="Proyectos recientes" subtitle="Toca uno para ver su contenido" right={<Pressable onPress={() => setScreen("webContent")}><Text style={{ color: colors.primary, fontWeight: "800" }}>Ver todo</Text></Pressable>} style={{ flex: 1 }}>
+                  {projects.slice(0, 5).map((p) => (
                     <Pressable key={p._id} onPress={() => { setSelectedProjectId(p._id); setScreen("webContent"); }} style={styles.listRow}>
-                      <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }}>{p.name}</Text>
-                      <Text style={{ color: colors.textMuted, width: 90 }}>{p.grade ? `${p.grade}°` : "-"}</Text>
-                      <Chip label="Publicado" tone="green" />
+                      <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }} numberOfLines={1}>📘  {p.name}</Text>
+                      <Text style={{ color: colors.textMuted, fontWeight: "700" }}>{p.grade ? `${p.grade}°` : "—"}</Text>
+                      <SuccessChip label="Publicado" />
                     </Pressable>
                   ))}
-                  {projects.length === 0 ? <Text style={{ color: colors.textMuted }}>No hay proyectos aún. Crea el primero.</Text> : null}
-                </View>
-              </Card>
-              <Card style={{ flex: 1, alignItems: "center" }}>
-                <Image source={images.louzLaptop} style={{ width: 150, height: 150, resizeMode: "contain" }} />
-                <Text style={{ fontWeight: "800", color: colors.text, marginTop: 8 }}>Louz IA</Text>
-                <Text style={{ color: colors.textMuted, textAlign: "center", marginVertical: 8 }}>Pídele explicaciones, ejemplos e ideas para tu clase.</Text>
-                <PrimaryButton label="Hablar con Louz" onPress={() => setScreen("webLouz")} tone="blue" />
-              </Card>
+                  {projects.length === 0 ? (
+                    <View style={{ alignItems: "center", paddingVertical: 10, gap: 10 }}>
+                      <Text style={{ color: colors.textMuted, fontWeight: "600" }}>Todavía no tienes proyectos.</Text>
+                      <LkButton label="Crear el primero" onPress={() => setScreen("webCreateProject")} />
+                    </View>
+                  ) : null}
+                </CardLk>
+              </View>
             </View>
           </WebShellLocal>
         );
+      }
       case "webGroups":
         return (
           <WebShellLocal onLogout={logout} title="Mis grupos" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
@@ -684,16 +692,28 @@ export function AppRoot() {
         );
       case "webAdminHome":
         return (
-          <WebShellLocal onLogout={logout} title="Panel de administración" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
-            <View style={styles.webCards}>
-              {[{label:"Usuarios",value:String(users.length),icon:"👤"},{label:"Alumnos",value:String(students.length),icon:"🎒"},{label:"Proyectos",value:String(projects.length),icon:"📁"},{label:"Resultados",value:String(results.length),icon:"📊"}].map((s)=>(
-                <Card key={s.label} style={styles.webStat}><Text style={{fontSize:26}}>{s.icon}</Text><View><Text style={{fontSize:24,fontWeight:"900",color:colors.text}}>{s.value}</Text><Text style={{color:colors.textMuted}}>{s.label}</Text></View></Card>
-              ))}
+          <WebShellLocal onLogout={logout} title="Inicio" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
+            <PageHead title={`¡Hola, ${firstName(user?.name, "Administrador")}! 👋`} subtitle="Este es el resumen de lo que hay disponible en la plataforma." badge={isWide ? todayLabel() : undefined} />
+            <MetricRow>
+              <MetricCard label="Usuarios" value={String(users.length)} hint="Cuentas registradas" icon="👥" tone="blue" />
+              <MetricCard label="Alumnos" value={String(students.length)} hint="Perfiles de alumno" icon="🎒" tone="green" />
+              <MetricCard label="Proyectos" value={String(projects.length)} hint="Proyectos creados" icon="📁" tone="yellow" />
+              <MetricCard label="Resultados" value={String(results.length)} hint="Entregas calificadas" icon="📊" tone="lilac" />
+            </MetricRow>
+            <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
+              <View style={{ flex: 7 }}>
+                <HeroBanner compact={!isWide} overline="Learning Kids" title="Un espacio listo para aprender" text="Administra cuentas y grupos de la plataforma. Para editar todos los datos usa la consola completa." image={images.louzInicio}
+                  actions={[{ label: "Ver usuarios", icon: "👥", onPress: () => setScreen("webUsers") }, { label: "Abrir consola", icon: "🧭", onPress: () => { if (typeof window !== "undefined") window.open("/consola/", "_blank"); }, primary: false }]} />
+              </View>
+              <View style={{ flex: 5 }}>
+                <CardLk title="Estado de la plataforma" subtitle="Datos reales cargados desde el servidor" right={<SuccessChip label="Conectada" />} style={{ flex: 1 }}>
+                  <SummaryRow icon="🗂️" label="Proyectos" value={String(projects.length)} />
+                  <SummaryRow icon="📝" label="Actividades" value={String(tests.length)} />
+                  <SummaryRow icon="🪪" label="Tu rol" value="Administrador" />
+                  <SummaryRow icon="🛡️" label="Sesión" value="Activa" />
+                </CardLk>
+              </View>
             </View>
-            <Card style={{ marginTop: 16 }}>
-              <Text style={styles.h2}>Estado</Text>
-              <Text style={{ color: colors.textMuted, marginTop: 6 }}>Datos cargados desde la API. La gestión avanzada depende de permisos/endpoints disponibles.</Text>
-            </Card>
           </WebShellLocal>
         );
       case "webUsers":

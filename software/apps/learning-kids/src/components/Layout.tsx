@@ -122,10 +122,14 @@ function Sidebar({ items, role, active, onNav, onLogout, userName, collapsed }: 
   const itemStyle = ({ hovered }: any, on: boolean) => [styles.sideItem, collapsed && styles.sideItemSmall, hovered && !on && { backgroundColor: "#F3F7FD" }, on && (collapsed ? styles.sideItemOnSmall : styles.sideItemOn)];
   return (
     <View style={[styles.sidebar, collapsed && { width: 84, paddingHorizontal: 10 }]}>
-      <View style={[styles.brand, collapsed && { alignItems: "center", paddingHorizontal: 0 }]}>
-        {collapsed
-          ? <Image source={images.louzSaludando} style={{ width: 48, height: 56, resizeMode: "contain" }} />
-          : <Image source={images.logo} style={{ width: 150, height: 56, resizeMode: "contain" }} />}
+      <View style={[styles.brand, collapsed && { justifyContent: "center", paddingHorizontal: 0 }]}>
+        <Image source={images.logo} style={{ width: 46, height: 46, resizeMode: "contain" }} />
+        {collapsed ? null : (
+          <View>
+            <Text style={styles.brandName}>Learning Kids</Text>
+            <Text style={styles.brandSub}>{role === "Alumno" ? "Mi espacio" : role === "Docente" ? "Consola docente" : "Administración"}</Text>
+          </View>
+        )}
       </View>
       {collapsed ? null : <Text style={styles.sideLabel}>MENÚ</Text>}
       {items.map((it) => {
@@ -133,11 +137,11 @@ function Sidebar({ items, role, active, onNav, onLogout, userName, collapsed }: 
         return (
           <Pressable key={it.key} accessibilityRole="button" accessibilityLabel={it.label} onPress={() => onNav(it.key)} style={(state) => itemStyle(state, on)}>
             <Text style={[styles.menuIcon, collapsed && { fontSize: 22 }]}>{it.icon}</Text>
-            {collapsed ? null : <Text style={[styles.menuText, on && { color: colors.primary, fontWeight: "800" }]}>{it.label}</Text>}
+            {collapsed ? null : <Text style={[styles.sideText, on && { color: colors.primary }]}>{it.label}</Text>}
           </Pressable>
         );
       })}
-      {collapsed ? <View style={{ flex: 1 }} /> : <Image source={role === "Alumno" ? images.louzSaludando : images.louzLaptop} style={styles.sideLouz} />}
+      <View style={{ flex: 1 }} />
       <View style={[styles.sideUser, collapsed && { justifyContent: "center", paddingHorizontal: 0 }]}>
         <View style={styles.initials}><Text style={{ color: colors.primary, fontWeight: "800" }}>{initials}</Text></View>
         {collapsed ? null : (
@@ -149,7 +153,7 @@ function Sidebar({ items, role, active, onNav, onLogout, userName, collapsed }: 
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Cerrar sesión" onPress={onLogout} style={(state) => itemStyle(state, false)}>
         <Text style={styles.menuIcon}>🚪</Text>
-        {collapsed ? null : <Text style={[styles.menuText, { color: "#D64545" }]}>Cerrar sesión</Text>}
+        {collapsed ? null : <Text style={[styles.sideText, { color: "#8A5A5A" }]}>Cerrar sesión</Text>}
       </Pressable>
     </View>
   );
@@ -179,7 +183,7 @@ export function DesktopShell({ items, role, active, onNav, onLogout, userName, t
   const [collapsed, setCollapsed] = useState(sidebarCollapsed);
   const toggle = () => { sidebarCollapsed = !collapsed; setCollapsed(!collapsed); };
   return (
-    <View style={[styles.page, { flexDirection: "row" }]}>
+    <View style={[styles.page, { flexDirection: "row", backgroundColor: "#EEF6FF" }]}>
       <Sidebar items={items} role={role} active={active} onNav={onNav} onLogout={onLogout} userName={userName} collapsed={collapsed} />
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={styles.deskHeader}>
@@ -193,9 +197,15 @@ export function DesktopShell({ items, role, active, onNav, onLogout, userName, t
           ) : null}
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={styles.deskTitle} numberOfLines={1}>{title}</Text>
-            <Text style={{ color: colors.textMuted, fontSize: 12 }} numberOfLines={1}>{role} · {userName}</Text>
+            <Text style={{ color: colors.textMuted, fontSize: 13, fontWeight: "600" }} numberOfLines={1}>{role === "Alumno" ? today() : `Learning Kids · ${role === "Docente" ? "Consola docente" : "Administración"}`}</Text>
           </View>
-          <View style={styles.dateChip}><Text style={{ color: colors.primary, fontWeight: "700", fontSize: 13 }}>📅 {today()}</Text></View>
+          <View style={styles.topUser}>
+            <View style={styles.avatarSm}><Text style={{ color: "#6A5200", fontWeight: "800" }}>{userName.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "LK"}</Text></View>
+            <View>
+              <Text style={{ fontWeight: "800", color: colors.text, fontSize: 14 }} numberOfLines={1}>{userName}</Text>
+              <Text style={{ fontWeight: "700", color: colors.textMuted, fontSize: 12 }}>{role}</Text>
+            </View>
+          </View>
         </View>
         {scroll ? (
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 28, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
@@ -244,7 +254,7 @@ const styles = StyleSheet.create({
   inner: { width: "100%", maxWidth: 680, alignSelf: "center" },
   topBar: { height: 60, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: colors.border },
   topTitle: { flex: 1, fontSize: 19, fontWeight: "800", color: colors.text },
-  iconBtn: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "#F1F6FD" },
+  iconBtn: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "#fff", borderWidth: 1.5, borderColor: "#D7E6FA" },
   tabs: { flexDirection: "row", backgroundColor: "#fff", borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 6, paddingBottom: 8 },
   tab: { flex: 1, alignItems: "center", minHeight: 52 },
   tabIcon: { paddingHorizontal: 16, paddingVertical: 3, borderRadius: 999 },
@@ -258,19 +268,24 @@ const styles = StyleSheet.create({
   menuItemOn: { backgroundColor: "#EAF2FF" },
   menuIcon: { width: 24, fontSize: 18, textAlign: "center" },
   menuText: { fontSize: 15, color: colors.text, fontWeight: "600" },
-  sidebar: { width: 250, backgroundColor: "#fff", borderRightWidth: 1, borderRightColor: colors.border, paddingHorizontal: 14, paddingVertical: 16 },
-  brand: { alignItems: "flex-start", paddingHorizontal: 6, paddingBottom: 14, marginBottom: 10, borderBottomWidth: 1, borderBottomColor: "#EEF2F8" },
-  sideLabel: { fontSize: 11, fontWeight: "800", color: colors.textMuted, letterSpacing: 1, marginHorizontal: 8, marginBottom: 6 },
-  sideItem: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 14, marginBottom: 4 },
+  sidebar: { width: 260, backgroundColor: "rgba(255,255,255,0.92)", borderRightWidth: 1, borderRightColor: "#E1EBF8", paddingHorizontal: 12, paddingBottom: 14 },
+  brandName: { fontSize: 19, fontWeight: "800", color: colors.primary },
+  brandSub: { fontSize: 12, fontWeight: "700", color: colors.textMuted },
+  sideText: { fontSize: 15, fontWeight: "700", color: "#516785" },
+  topUser: { flexDirection: "row", alignItems: "center", gap: 10 },
+  avatarSm: { width: 42, height: 42, borderRadius: 14, backgroundColor: "#FFE27A", borderWidth: 2, borderColor: "#fff", alignItems: "center", justifyContent: "center", shadowColor: "#FFD54A", shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } },
+  brand: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 10, paddingTop: 18, paddingBottom: 14, marginHorizontal: -12, borderBottomWidth: 1, borderBottomColor: "#EAF1FB", marginBottom: 6 },
+  sideLabel: { fontSize: 11, fontWeight: "800", color: "#8A9AB6", letterSpacing: 1, marginHorizontal: 12, marginTop: 10, marginBottom: 8 },
+  sideItem: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 11, paddingHorizontal: 14, borderRadius: 14, marginBottom: 3 },
   sideItemSmall: { justifyContent: "center", paddingHorizontal: 0, gap: 0 },
   sideItemOnSmall: { backgroundColor: "#EAF2FF" },
   dateChip: { backgroundColor: "#F1F6FD", borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border },
-  sideItemOn: { backgroundColor: "#EAF2FF", borderLeftWidth: 4, borderLeftColor: colors.primary, paddingLeft: 8 },
+  sideItemOn: { backgroundColor: "#E6EFFD", borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 11 },
   sideLouz: { width: 120, height: 120, resizeMode: "contain", alignSelf: "center", marginTop: "auto", marginBottom: 10, opacity: 0.95 },
-  sideUser: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderTopWidth: 1, borderTopColor: "#EEF2F8" },
+  sideUser: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, marginTop: 6, borderTopWidth: 1, borderTopColor: "#EAF1FB" },
   initials: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#EAF2FF", alignItems: "center", justifyContent: "center" },
-  deskHeader: { height: 68, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 28, backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: colors.border },
-  deskTitle: { fontSize: 22, fontWeight: "800", color: colors.text, flex: 1 },
+  deskHeader: { height: 72, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 24, backgroundColor: "rgba(255,255,255,0.8)", borderBottomWidth: 1, borderBottomColor: "#E3ECF9" },
+  deskTitle: { fontSize: 18, fontWeight: "800", color: colors.text },
   deskCard: { flex: 1, width: "100%", alignSelf: "center", backgroundColor: "#fff", borderRadius: 22, borderWidth: 1, borderColor: colors.border, overflow: "hidden" },
   authHero: { flex: 1.1, alignItems: "center", justifyContent: "center", padding: 40, backgroundColor: "#CFE6FF", overflow: "hidden" },
   authTitle: { fontSize: 28, fontWeight: "900", color: colors.primary, textAlign: "center" },
