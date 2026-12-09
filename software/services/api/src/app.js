@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const morgan = require("morgan");
 const corsMiddleware = require("./config/cors");
@@ -64,6 +65,23 @@ app.use("/api/results", resultRoutes);
 app.use("/api/chats", chatRoutes);
 app.use("/api/chat-messages", chatMessageRoutes);
 app.use("/api/robot", robotRoutes);
+
+// Vistas EJS (renderizado en el servidor). Copia del diseño de la consola;
+// el original estático sigue en /consola.
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+
+app.get("/consola/diseno", (req, res) => {
+  return res.render("diseno", {
+    titulo: "Learning Kids | Consola",
+    anio: new Date().getFullYear(),
+    puntos: [
+      { icono: "bi-shield-check", texto: "Acceso seguro para tu equipo" },
+      { icono: "bi-collection", texto: "Todo el contenido educativo en un solo lugar" },
+      { icono: "bi-graph-up-arrow", texto: "Seguimiento claro del aprendizaje" }
+    ]
+  });
+});
 
 mountWebApps(app);
 
