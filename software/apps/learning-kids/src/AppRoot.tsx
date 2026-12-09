@@ -4,7 +4,7 @@ import { colors, radius, spacing } from "./theme/tokens";
 import { images } from "./theme/assets";
 import { Card, PrimaryButton, Chip, Avatar, IconBadge, ProgressBar } from "./components/UI";
 
-import { AuthFrame, StudentLayout, DropdownMenu, NavItem, WIDE } from "./components/Layout";
+import { AuthFrame, DesktopShell, StudentLayout, DropdownMenu, NavItem, WIDE } from "./components/Layout";
 import { InstallBanner } from "./components/InstallBanner";
 import { LouzChat } from "./screens/LouzChat";
 import { notify, readSession, saveSession } from "./session";
@@ -50,11 +50,18 @@ const pick = <T,>(arr: T[], i: number): T => arr[i % arr.length];
 
 const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, children }: { title: string; roleLabel: string; userName: string; active: Screen; onNav: (s: Screen) => void; onLogout: () => void; children: React.ReactNode }) => {
   const { width } = useWindowDimensions();
-  const compact = width < 820;
+  const compact = width < WIDE;
   const [open, setOpen] = useState(false);
   const menu: NavItem[] = roleLabel === "Administrador"
     ? [{ key: "webAdminHome", label: "Inicio", icon: "🏠" }, { key: "webUsers", label: "Usuarios", icon: "👤" }, { key: "webAdminGroups", label: "Grupos", icon: "👥" }, { key: "webDevices", label: "Dispositivos", icon: "🖥️" }]
     : [{ key: "webTeacherHome", label: "Inicio", icon: "🏠" }, { key: "webGroups", label: "Mis grupos", icon: "👥" }, { key: "webCreateProject", label: "Crear proyecto", icon: "➕" }, { key: "webContent", label: "Contenido", icon: "📚" }, { key: "webActivities", label: "Actividades", icon: "📝" }, { key: "webLouz", label: "Louz IA", icon: "🤖" }];
+  if (!compact) {
+    return (
+      <DesktopShell items={menu} role={roleLabel} active={active} onNav={(k) => onNav(k as Screen)} onLogout={onLogout} userName={userName} title={title} maxWidth={1100}>
+        {children}
+      </DesktopShell>
+    );
+  }
   const current = menu.find((m) => m.key === active);
   return (
     <View style={{ flex: 1, backgroundColor: "#F6FAFF" }}>
@@ -69,23 +76,7 @@ const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, ch
             <Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>☰</Text>
           </Pressable>
         </View>
-      ) : (
-        <View style={{ paddingHorizontal: 20, paddingVertical: 12, backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: "#E8EEF8", flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flexShrink: 1 }}>
-            <Image source={images.logo} style={{ width: 110, height: 44, resizeMode: "contain" }} />
-            <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap", flexShrink: 1 }}>
-              {menu.map((m) => {
-                const on = active === m.key;
-                return <Pressable key={m.key} onPress={() => onNav(m.key as Screen)} style={{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 10, backgroundColor: on ? "#EAF2FF" : "transparent" }}><Text style={{ color: on ? colors.primary : colors.text, fontWeight: on ? "800" : "600", fontSize: 13 }}>{m.icon} {m.label}</Text></Pressable>;
-              })}
-            </View>
-          </View>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <View style={{ alignItems: "flex-end" }}><Text style={{ fontWeight: "800", color: colors.text }}>{userName}</Text><Text style={{ color: colors.textMuted, fontSize: 12 }}>{roleLabel}</Text></View>
-            <Pressable onPress={onLogout} style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: "#F1F6FD" }}><Text style={{ color: colors.primary, fontWeight: "700" }}>Salir</Text></Pressable>
-          </View>
-        </View>
-      )}
+      ) : null}
       <ScrollView contentContainerStyle={{ padding: compact ? 16 : 24, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View style={{ maxWidth: 1100, width: "100%", alignSelf: "center" }}>
           <Text style={[styles.h1, compact && { fontSize: 24 }]}>{title}</Text>
@@ -595,7 +586,7 @@ export function AppRoot() {
           <WebShellLocal onLogout={logout} title="Mis grupos" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
             <Card style={{ backgroundColor: "#FFFBEA", flexDirection: "row", alignItems: "center", marginBottom: 14 }}>
               <Image source={images.louzSaludando} style={{ width: 90, height: 90, resizeMode: "contain" }} />
-              <View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontWeight: "800", color: colors.text }}>Alumnos registrados</Text><Text style={{ color: colors.textMuted }}>Datos reales desde la API.</Text></View>
+              <View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontWeight: "800", color: colors.text }}>Alumnos registrados</Text><Text style={{ color: colors.textMuted }}>Alumnos que ya entregaron actividades.</Text></View>
             </Card>
             <Card>
               <View style={styles.tableHead}><Text style={[styles.th,{flex:2}]}>Nombre</Text><Text style={styles.th}>Grado</Text><Text style={styles.th}>Grupo</Text></View>
@@ -615,7 +606,7 @@ export function AppRoot() {
           <WebShellLocal onLogout={logout} title="Crear proyecto" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
             <Card>
               <Text style={styles.h2}>Nuevo proyecto</Text>
-              <Text style={styles.muted}>Se crea en la API y queda disponible para alumnos.</Text>
+              <Text style={styles.muted}>Al crearlo queda disponible para tus alumnos.</Text>
               <View style={{ marginTop: 14, maxWidth: 520 }}>
                 <Field label="Nombre del proyecto" value={newProjectName} onChangeText={setNewProjectName} placeholder="Ej. Cuidemos el agua" autoCapitalize="sentences" />
                 <Field label="Grado" value={newProjectGrade} onChangeText={setNewProjectGrade} placeholder="6" />
@@ -641,7 +632,7 @@ export function AppRoot() {
               </Card>
               <Card style={{ flex: 2 }}>
                 <Text style={styles.h2}>{selectedProject?.name || "Selecciona un proyecto"}</Text>
-                <Text style={styles.muted}>Temas del proyecto (API)</Text>
+                <Text style={styles.muted}>Temas del proyecto</Text>
                 <View style={{ gap: 8, marginTop: 10 }}>
                   {projectTopics.map((t) => <View key={t._id} style={styles.listRow}><Text style={{ color: colors.text, flex: 1 }}>{t.name}</Text><Text style={{ color: colors.textMuted }}>{t.description || ""}</Text></View>)}
                   {selectedProjectId && projectTopics.length === 0 ? <Text style={{ color: colors.textMuted }}>No hay temas.</Text> : null}
@@ -661,8 +652,8 @@ export function AppRoot() {
         return (
           <WebShellLocal onLogout={logout} title="Actividades de evaluación" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
             <Card>
-              <Text style={styles.h2}>Actividades (tests) {selectedProject ? `- ${selectedProject.name}` : ""}</Text>
-              <Text style={styles.muted}>Crea actividades dentro del proyecto seleccionado. Las preguntas se gestionan en la API.</Text>
+              <Text style={styles.h2}>Actividades {selectedProject ? `- ${selectedProject.name}` : ""}</Text>
+              <Text style={styles.muted}>Crea actividades dentro del proyecto seleccionado. Las preguntas se agregan desde la consola (Evaluaciones → Preguntas).</Text>
               <View style={{ flexDirection: "row", gap: 8, marginTop: 12, maxWidth: 620 }}>
                 <TextInput value={newTestName} onChangeText={setNewTestName} placeholder="Nombre de la actividad" style={[styles.input, { flex: 1, marginBottom: 0 }]} />
                 <Pressable onPress={teacherCreateTest} style={styles.smallBtn}><Text style={{ color: "#fff", fontWeight: "800" }}>Crear</Text></Pressable>

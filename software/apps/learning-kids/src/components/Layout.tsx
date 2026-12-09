@@ -112,35 +112,101 @@ type StudentLayoutProps = {
   children: React.ReactNode;
 };
 
-function Sidebar({ active, onNav, onLogout, userName }: { active: string; onNav: (key: string) => void; onLogout: () => void; userName: string }) {
+// Se recuerda entre pantallas si el menú lateral está contraído.
+let sidebarCollapsed = false;
+
+type SidebarProps = { items: NavItem[]; role: string; active: string; onNav: (key: string) => void; onLogout: () => void; userName: string; collapsed: boolean };
+
+function Sidebar({ items, role, active, onNav, onLogout, userName, collapsed }: SidebarProps) {
   const initials = userName.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "LK";
+  const itemStyle = ({ hovered }: any, on: boolean) => [styles.sideItem, collapsed && styles.sideItemSmall, hovered && !on && { backgroundColor: "#F3F7FD" }, on && (collapsed ? styles.sideItemOnSmall : styles.sideItemOn)];
   return (
-    <View style={styles.sidebar}>
-      <View style={styles.brand}>
-        <Image source={images.logo} style={{ width: 150, height: 56, resizeMode: "contain" }} />
+    <View style={[styles.sidebar, collapsed && { width: 84, paddingHorizontal: 10 }]}>
+      <View style={[styles.brand, collapsed && { alignItems: "center", paddingHorizontal: 0 }]}>
+        {collapsed
+          ? <Image source={images.louzSaludando} style={{ width: 48, height: 56, resizeMode: "contain" }} />
+          : <Image source={images.logo} style={{ width: 150, height: 56, resizeMode: "contain" }} />}
       </View>
-      <Text style={styles.sideLabel}>MENÚ</Text>
-      {STUDENT_MENU.map((it) => {
+      {collapsed ? null : <Text style={styles.sideLabel}>MENÚ</Text>}
+      {items.map((it) => {
         const on = it.key === active;
         return (
-          <Pressable key={it.key} accessibilityRole="button" onPress={() => onNav(it.key)} style={({ hovered }: any) => [styles.sideItem, hovered && !on && { backgroundColor: "#F3F7FD" }, on && styles.sideItemOn]}>
-            <Text style={styles.menuIcon}>{it.icon}</Text>
-            <Text style={[styles.menuText, on && { color: colors.primary, fontWeight: "800" }]}>{it.label}</Text>
+          <Pressable key={it.key} accessibilityRole="button" accessibilityLabel={it.label} onPress={() => onNav(it.key)} style={(state) => itemStyle(state, on)}>
+            <Text style={[styles.menuIcon, collapsed && { fontSize: 22 }]}>{it.icon}</Text>
+            {collapsed ? null : <Text style={[styles.menuText, on && { color: colors.primary, fontWeight: "800" }]}>{it.label}</Text>}
           </Pressable>
         );
       })}
-      <Image source={images.louzSaludando} style={styles.sideLouz} />
-      <View style={styles.sideUser}>
+      {collapsed ? <View style={{ flex: 1 }} /> : <Image source={role === "Alumno" ? images.louzSaludando : images.louzLaptop} style={styles.sideLouz} />}
+      <View style={[styles.sideUser, collapsed && { justifyContent: "center", paddingHorizontal: 0 }]}>
         <View style={styles.initials}><Text style={{ color: colors.primary, fontWeight: "800" }}>{initials}</Text></View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontWeight: "800", color: colors.text }} numberOfLines={1}>{userName}</Text>
-          <Text style={{ fontSize: 12, color: colors.textMuted }}>Alumno</Text>
-        </View>
+        {collapsed ? null : (
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontWeight: "800", color: colors.text }} numberOfLines={1}>{userName}</Text>
+            <Text style={{ fontSize: 12, color: colors.textMuted }}>{role}</Text>
+          </View>
+        )}
       </View>
-      <Pressable accessibilityRole="button" onPress={onLogout} style={styles.sideItem}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Cerrar sesión" onPress={onLogout} style={(state) => itemStyle(state, false)}>
         <Text style={styles.menuIcon}>🚪</Text>
-        <Text style={[styles.menuText, { color: "#D64545" }]}>Cerrar sesión</Text>
+        {collapsed ? null : <Text style={[styles.menuText, { color: "#D64545" }]}>Cerrar sesión</Text>}
       </Pressable>
+    </View>
+  );
+}
+
+type DesktopShellProps = {
+  items: NavItem[];
+  role: string;
+  active: string;
+  onNav: (key: string) => void;
+  onLogout: () => void;
+  userName: string;
+  title: string;
+  onBack?: () => void;
+  scroll?: boolean;
+  maxWidth?: number;
+  children: React.ReactNode;
+};
+
+const today = () => {
+  const text = new Date().toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" });
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+// Diseño de computadora para alumnos, docentes y administradores.
+export function DesktopShell({ items, role, active, onNav, onLogout, userName, title, onBack, scroll = true, maxWidth = 1080, children }: DesktopShellProps) {
+  const [collapsed, setCollapsed] = useState(sidebarCollapsed);
+  const toggle = () => { sidebarCollapsed = !collapsed; setCollapsed(!collapsed); };
+  return (
+    <View style={[styles.page, { flexDirection: "row" }]}>
+      <Sidebar items={items} role={role} active={active} onNav={onNav} onLogout={onLogout} userName={userName} collapsed={collapsed} />
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <View style={styles.deskHeader}>
+          <Pressable accessibilityRole="button" accessibilityLabel={collapsed ? "Mostrar menú" : "Ocultar menú"} onPress={toggle} style={styles.iconBtn}>
+            <Text style={{ fontSize: 20, color: colors.text, fontWeight: "800" }}>☰</Text>
+          </Pressable>
+          {onBack ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="Regresar" onPress={onBack} style={styles.iconBtn}>
+              <Text style={{ fontSize: 26, color: colors.primary, fontWeight: "800", marginTop: -3 }}>‹</Text>
+            </Pressable>
+          ) : null}
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={styles.deskTitle} numberOfLines={1}>{title}</Text>
+            <Text style={{ color: colors.textMuted, fontSize: 12 }} numberOfLines={1}>{role} · {userName}</Text>
+          </View>
+          <View style={styles.dateChip}><Text style={{ color: colors.primary, fontWeight: "700", fontSize: 13 }}>📅 {today()}</Text></View>
+        </View>
+        {scroll ? (
+          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 28, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+            <View style={{ width: "100%", maxWidth, alignSelf: "center" }}>{children}</View>
+          </ScrollView>
+        ) : (
+          <View style={{ flex: 1, minHeight: 0, padding: 24 }}>
+            <View style={[styles.deskCard, { maxWidth }]}>{children}</View>
+          </View>
+        )}
+      </View>
     </View>
   );
 }
@@ -151,28 +217,9 @@ export function StudentLayout({ title, active, onBack, onNav, onLogout, userName
   const wide = useIsWide();
   if (wide) {
     return (
-      <View style={[styles.page, { flexDirection: "row" }]}>
-        <Sidebar active={active} onNav={onNav} onLogout={onLogout} userName={userName} />
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <View style={styles.deskHeader}>
-            {onBack ? (
-              <Pressable accessibilityRole="button" accessibilityLabel="Regresar" onPress={onBack} style={styles.iconBtn}>
-                <Text style={{ fontSize: 26, color: colors.primary, fontWeight: "800", marginTop: -3 }}>‹</Text>
-              </Pressable>
-            ) : null}
-            <Text style={styles.deskTitle} numberOfLines={1}>{title}</Text>
-          </View>
-          {scroll ? (
-            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 28, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
-              <View style={{ width: "100%", maxWidth, alignSelf: "center" }}>{children}</View>
-            </ScrollView>
-          ) : (
-            <View style={{ flex: 1, minHeight: 0, padding: 24 }}>
-              <View style={[styles.deskCard, { maxWidth }]}>{children}</View>
-            </View>
-          )}
-        </View>
-      </View>
+      <DesktopShell items={STUDENT_MENU} role="Alumno" active={active} onNav={onNav} onLogout={onLogout} userName={userName} title={title} onBack={onBack} scroll={scroll} maxWidth={maxWidth}>
+        {children}
+      </DesktopShell>
     );
   }
   return (
@@ -215,6 +262,9 @@ const styles = StyleSheet.create({
   brand: { alignItems: "flex-start", paddingHorizontal: 6, paddingBottom: 14, marginBottom: 10, borderBottomWidth: 1, borderBottomColor: "#EEF2F8" },
   sideLabel: { fontSize: 11, fontWeight: "800", color: colors.textMuted, letterSpacing: 1, marginHorizontal: 8, marginBottom: 6 },
   sideItem: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 14, marginBottom: 4 },
+  sideItemSmall: { justifyContent: "center", paddingHorizontal: 0, gap: 0 },
+  sideItemOnSmall: { backgroundColor: "#EAF2FF" },
+  dateChip: { backgroundColor: "#F1F6FD", borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border },
   sideItemOn: { backgroundColor: "#EAF2FF", borderLeftWidth: 4, borderLeftColor: colors.primary, paddingLeft: 8 },
   sideLouz: { width: 120, height: 120, resizeMode: "contain", alignSelf: "center", marginTop: "auto", marginBottom: 10, opacity: 0.95 },
   sideUser: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderTopWidth: 1, borderTopColor: "#EEF2F8" },
