@@ -1,7 +1,11 @@
 import React, { useState } from "react";
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { colors } from "../theme/tokens";
 import { images } from "../theme/assets";
+
+// En pantallas de computadora se usa el diseño de escritorio.
+export const WIDE = 900;
+export const useIsWide = () => useWindowDimensions().width >= WIDE;
 
 export type NavItem = { key: string; label: string; icon: string };
 
@@ -104,12 +108,73 @@ type StudentLayoutProps = {
   onLogout: () => void;
   userName: string;
   scroll?: boolean;
+  maxWidth?: number;
   children: React.ReactNode;
 };
 
+function Sidebar({ active, onNav, onLogout, userName }: { active: string; onNav: (key: string) => void; onLogout: () => void; userName: string }) {
+  const initials = userName.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "LK";
+  return (
+    <View style={styles.sidebar}>
+      <View style={styles.brand}>
+        <Image source={images.logo} style={{ width: 150, height: 56, resizeMode: "contain" }} />
+      </View>
+      <Text style={styles.sideLabel}>MENÚ</Text>
+      {STUDENT_MENU.map((it) => {
+        const on = it.key === active;
+        return (
+          <Pressable key={it.key} accessibilityRole="button" onPress={() => onNav(it.key)} style={({ hovered }: any) => [styles.sideItem, hovered && !on && { backgroundColor: "#F3F7FD" }, on && styles.sideItemOn]}>
+            <Text style={styles.menuIcon}>{it.icon}</Text>
+            <Text style={[styles.menuText, on && { color: colors.primary, fontWeight: "800" }]}>{it.label}</Text>
+          </Pressable>
+        );
+      })}
+      <Image source={images.louzSaludando} style={styles.sideLouz} />
+      <View style={styles.sideUser}>
+        <View style={styles.initials}><Text style={{ color: colors.primary, fontWeight: "800" }}>{initials}</Text></View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontWeight: "800", color: colors.text }} numberOfLines={1}>{userName}</Text>
+          <Text style={{ fontSize: 12, color: colors.textMuted }}>Alumno</Text>
+        </View>
+      </View>
+      <Pressable accessibilityRole="button" onPress={onLogout} style={styles.sideItem}>
+        <Text style={styles.menuIcon}>🚪</Text>
+        <Text style={[styles.menuText, { color: "#D64545" }]}>Cerrar sesión</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 // Estructura común del alumno: barra superior, contenido y pestañas inferiores.
-export function StudentLayout({ title, active, onBack, onNav, onLogout, userName, scroll = true, children }: StudentLayoutProps) {
+export function StudentLayout({ title, active, onBack, onNav, onLogout, userName, scroll = true, maxWidth = 1080, children }: StudentLayoutProps) {
   const [open, setOpen] = useState(false);
+  const wide = useIsWide();
+  if (wide) {
+    return (
+      <View style={[styles.page, { flexDirection: "row" }]}>
+        <Sidebar active={active} onNav={onNav} onLogout={onLogout} userName={userName} />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <View style={styles.deskHeader}>
+            {onBack ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Regresar" onPress={onBack} style={styles.iconBtn}>
+                <Text style={{ fontSize: 26, color: colors.primary, fontWeight: "800", marginTop: -3 }}>‹</Text>
+              </Pressable>
+            ) : null}
+            <Text style={styles.deskTitle} numberOfLines={1}>{title}</Text>
+          </View>
+          {scroll ? (
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 28, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+              <View style={{ width: "100%", maxWidth, alignSelf: "center" }}>{children}</View>
+            </ScrollView>
+          ) : (
+            <View style={{ flex: 1, minHeight: 0, padding: 24 }}>
+              <View style={[styles.deskCard, { maxWidth }]}>{children}</View>
+            </View>
+          )}
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={styles.page}>
       <TopBar title={title} onBack={onBack} onMenu={() => setOpen(true)} />
@@ -146,5 +211,51 @@ const styles = StyleSheet.create({
   menuItemOn: { backgroundColor: "#EAF2FF" },
   menuIcon: { width: 24, fontSize: 18, textAlign: "center" },
   menuText: { fontSize: 15, color: colors.text, fontWeight: "600" },
+  sidebar: { width: 250, backgroundColor: "#fff", borderRightWidth: 1, borderRightColor: colors.border, paddingHorizontal: 14, paddingVertical: 16 },
+  brand: { alignItems: "flex-start", paddingHorizontal: 6, paddingBottom: 14, marginBottom: 10, borderBottomWidth: 1, borderBottomColor: "#EEF2F8" },
+  sideLabel: { fontSize: 11, fontWeight: "800", color: colors.textMuted, letterSpacing: 1, marginHorizontal: 8, marginBottom: 6 },
+  sideItem: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 14, marginBottom: 4 },
+  sideItemOn: { backgroundColor: "#EAF2FF", borderLeftWidth: 4, borderLeftColor: colors.primary, paddingLeft: 8 },
+  sideLouz: { width: 120, height: 120, resizeMode: "contain", alignSelf: "center", marginTop: "auto", marginBottom: 10, opacity: 0.95 },
+  sideUser: { flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderTopWidth: 1, borderTopColor: "#EEF2F8" },
+  initials: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#EAF2FF", alignItems: "center", justifyContent: "center" },
+  deskHeader: { height: 68, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 28, backgroundColor: "#fff", borderBottomWidth: 1, borderBottomColor: colors.border },
+  deskTitle: { fontSize: 22, fontWeight: "800", color: colors.text, flex: 1 },
+  deskCard: { flex: 1, width: "100%", alignSelf: "center", backgroundColor: "#fff", borderRadius: 22, borderWidth: 1, borderColor: colors.border, overflow: "hidden" },
+  authHero: { flex: 1.1, alignItems: "center", justifyContent: "center", padding: 40, backgroundColor: "#CFE6FF", overflow: "hidden" },
+  authTitle: { fontSize: 28, fontWeight: "900", color: colors.primary, textAlign: "center" },
+  authPoint: { fontSize: 16, fontWeight: "700", color: colors.text, backgroundColor: "rgba(255,255,255,0.75)", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 14 },
+  cloud: { position: "absolute", width: 130, height: 78, resizeMode: "contain", opacity: 0.9 },
   divider: { height: 1, backgroundColor: "#EEF2F8", marginVertical: 6 },
 });
+
+// Inicio de sesión y registro: en computadora, Louz a la izquierda y el formulario a la derecha.
+export function AuthFrame({ hero, children }: { hero: React.ReactNode; children: React.ReactNode }) {
+  const wide = useIsWide();
+  if (!wide) {
+    return (
+      <ScrollView style={{ flex: 1, backgroundColor: colors.bgTop }} contentContainerStyle={{ padding: 24, paddingBottom: 40, flexGrow: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
+        <View style={{ width: "100%", maxWidth: 480, alignSelf: "center" }}>{hero}{children}</View>
+      </ScrollView>
+    );
+  }
+  return (
+    <View style={{ flex: 1, flexDirection: "row", backgroundColor: colors.bgTop }}>
+      <View style={styles.authHero}>
+        <Image source={images.nube} style={[styles.cloud, { top: 50, left: 40 }]} />
+        <Image source={images.nube} style={[styles.cloud, { top: 140, right: 50, width: 90, height: 55 }]} />
+        <Image source={images.logo} style={{ width: 320, height: 120, resizeMode: "contain" }} />
+        <Image source={images.louzLeyendo} style={{ width: 280, height: 280, resizeMode: "contain", marginVertical: 8 }} />
+        <Text style={styles.authTitle}>¡Aprende, juega y descubre!</Text>
+        <View style={{ gap: 10, marginTop: 18 }}>
+          {["📚 Tus proyectos y actividades", "🤖 Louz te ayuda a estudiar", "📊 Mira cómo avanzas"].map((t) => (
+            <Text key={t} style={styles.authPoint}>{t}</Text>
+          ))}
+        </View>
+      </View>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 40, flexGrow: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
+        <View style={{ width: "100%", maxWidth: 440, alignSelf: "center" }}>{hero}{children}</View>
+      </ScrollView>
+    </View>
+  );
+}

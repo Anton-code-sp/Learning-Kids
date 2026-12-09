@@ -4,7 +4,7 @@ import { colors, radius, spacing } from "./theme/tokens";
 import { images } from "./theme/assets";
 import { Card, PrimaryButton, Chip, Avatar, IconBadge, ProgressBar } from "./components/UI";
 
-import { StudentLayout, DropdownMenu, NavItem } from "./components/Layout";
+import { AuthFrame, StudentLayout, DropdownMenu, NavItem, WIDE } from "./components/Layout";
 import { InstallBanner } from "./components/InstallBanner";
 import { LouzChat } from "./screens/LouzChat";
 import { notify, readSession, saveSession } from "./session";
@@ -101,7 +101,7 @@ const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, ch
 
 export function AppRoot() {
   const { width } = useWindowDimensions();
-  const isWide = width >= 980;
+  const isWide = width >= WIDE;
   const [screen, setScreen] = useState<Screen>("splash");
   const [role, setRole] = useState<Role>("alumno");
   const [tab, setTab] = useState<"Temas" | "Actividades">("Temas");
@@ -265,13 +265,13 @@ export function AppRoot() {
         return <SplashScreen onDone={() => (user ? goAfterAuth(user) : setScreen("login"))} />;
       case "login":
         return (
-          <Shell centered>
-            <View style={{ alignItems: "center", marginTop: 10 }}>
-              <Image source={images.logo} style={{ width: 220, height: 90, resizeMode: "contain" }} />
-              <Image source={images.louzLeyendo} style={{ width: 170, height: 170, resizeMode: "contain" }} />
+          <AuthFrame hero={
+            <View style={{ alignItems: isWide ? "flex-start" : "center", marginTop: 10 }}>
+              {isWide ? null : <Image source={images.logo} style={{ width: 220, height: 90, resizeMode: "contain" }} />}
+              {isWide ? null : <Image source={images.louzLeyendo} style={{ width: 170, height: 170, resizeMode: "contain" }} />}
               <Text style={styles.h1}>¡Hola de nuevo!</Text>
               <Text style={styles.muted}>Inicia sesión para continuar</Text>
-            </View>
+            </View>}>
             <Card style={{ marginTop: 20 }}>
               <Field label="Usuario" value={loginUsername} onChangeText={setLoginUsername} placeholder="tu.usuario" />
               <Field label="Contraseña" value={loginPassword} onChangeText={setLoginPassword} placeholder="••••••••" secureTextEntry />
@@ -283,14 +283,14 @@ export function AppRoot() {
               </Pressable>
             </Card>
             <InstallBanner />
-          </Shell>
+          </AuthFrame>
         );
       case "register":
         return (
-          <Shell centered>
+          <AuthFrame hero={null}>
             <Back onPress={() => { setError(null); setNotice(null); setScreen("login"); }} label="Iniciar sesión" />
             <View style={{ alignItems: "center", marginBottom: 8 }}>
-              <Image source={images.logo} style={{ width: 170, height: 70, resizeMode: "contain" }} />
+              {isWide ? null : <Image source={images.logo} style={{ width: 170, height: 70, resizeMode: "contain" }} />}
               <Image source={regRole === "STUDENT" ? (studentKind === "nina" ? images.nina : images.nino) : images.libroAzul} style={{ width: 110, height: 110, resizeMode: "contain", marginTop: 4 }} />
               <Text style={styles.h1}>Crear cuenta</Text>
               <Text style={styles.muted}>Completa tus datos para empezar</Text>
@@ -335,7 +335,7 @@ export function AppRoot() {
                 <Text style={{ textAlign: "center", color: colors.textMuted }}>¿Ya tienes cuenta? <Text style={{ color: colors.primary, fontWeight: "800" }}>Inicia sesión</Text></Text>
               </Pressable>
             </Card>
-          </Shell>
+          </AuthFrame>
         );
       case "role":
         return (
@@ -358,7 +358,7 @@ export function AppRoot() {
         );
       case "home":
         return (
-          <StudentLayout {...nav} title="Learning Kids" active="home">
+          <StudentLayout {...nav} title={isWide ? "Inicio" : "Learning Kids"} active="home">
               <View style={styles.rowBetween}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                   <Avatar source={images.nina} />
@@ -370,7 +370,7 @@ export function AppRoot() {
                 <Image source={images.louzSaludando} style={{ width: 110, height: 110, resizeMode: "contain" }} />
                 <View style={{ flex: 1, marginLeft: 8 }}><Text style={{ fontSize: 18, fontWeight: "800", color: colors.text }}>¡Tu amigo Louz te espera!</Text><Text style={{ color: colors.textMuted, marginTop: 4 }}>{dataLoading ? "Cargando tus datos..." : `Tienes ${projects.length} proyecto(s) disponible(s).`}</Text></View>
               </Card>
-              <InstallBanner />
+              {isWide ? null : <InstallBanner />}
               <View style={styles.grid2}>
                 {[
                   { label: "Mis Proyectos", emoji: "📚", bg: colors.purpleSoft, go: "projects" as Screen },
@@ -378,7 +378,7 @@ export function AppRoot() {
                   { label: "Chat con IA", emoji: "🤖", bg: "#E4F7EA", go: "chat" as Screen },
                   { label: "Mi progreso", emoji: "📊", bg: "#FDE8F1", go: "progress" as Screen },
                 ].map((it) => (
-                  <Pressable key={it.label} onPress={() => { if (it.go === "projectDetail") { setTab("Actividades"); if (!selectedProjectId && projects[0]) setSelectedProjectId(projects[0]._id); } setScreen(it.go); }} style={styles.gridItem}>
+                  <Pressable key={it.label} onPress={() => { if (it.go === "projectDetail") { setTab("Actividades"); if (!selectedProjectId && projects[0]) setSelectedProjectId(projects[0]._id); } setScreen(it.go); }} style={[styles.gridItem, isWide && { width: "23.5%" }]}>
                     <Card style={styles.gridCard}><IconBadge emoji={it.emoji} bg={it.bg} size={58} /><Text style={styles.gridLabel}>{it.label}</Text></Card>
                   </Pressable>
                 ))}
@@ -393,10 +393,10 @@ export function AppRoot() {
                 <Pressable onPress={() => setSeg("Archivados")} style={[styles.segBtn, seg === "Archivados" && styles.segOn]}><Text style={[styles.segText, seg === "Archivados" && styles.segTextOn]}>Archivados</Text></Pressable>
               </View>
               {dataLoading ? <ActivityIndicator color={colors.primary} style={{ marginTop: 20 }} /> : null}
-              <View style={{ gap: 14, marginTop: 16 }}>
+              <View style={{ gap: 14, marginTop: 16, flexDirection: isWide ? "row" : "column", flexWrap: "wrap" }}>
                 {projects.length === 0 && !dataLoading ? <Card><Text style={{ color: colors.textMuted }}>No hay proyectos disponibles todavía.</Text></Card> : null}
                 {(seg === "Activos" ? projects : []).map((p, i) => (
-                  <Pressable key={p._id} onPress={() => { setSelectedProjectId(p._id); setScreen("projectDetail"); }}>
+                  <Pressable key={p._id} style={isWide ? { width: "48.8%" } : null} onPress={() => { setSelectedProjectId(p._id); setScreen("projectDetail"); }}>
                     <Card style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
                       <Image source={pick([images.globo, images.bloques, images.libros, images.matraz], i)} style={{ width: 68, height: 68, resizeMode: "contain" }} />
                       <View style={{ flex: 1 }}>
@@ -414,7 +414,7 @@ export function AppRoot() {
         );
       case "projectDetail":
         return (
-          <StudentLayout {...nav} title="Proyecto" active="projects" onBack={() => setScreen("projects")}>
+          <StudentLayout {...nav} title="Proyecto" active="projects" maxWidth={900} onBack={() => setScreen("projects")}>
               <Text style={styles.h1}>{selectedProject?.name || "Proyecto"}</Text>
               <Text style={styles.muted}>{selectedProject?.grade ? `${selectedProject.grade}° de Primaria` : "Selecciona un proyecto"}</Text>
               <View style={styles.tabs}>
@@ -460,7 +460,7 @@ export function AppRoot() {
         );
       case "activity":
         return (
-          <StudentLayout {...nav} title="Actividad" active="projects" onBack={() => setScreen("projectDetail")}>
+          <StudentLayout {...nav} title="Actividad" active="projects" maxWidth={780} onBack={() => setScreen("projectDetail")}>
               <View style={styles.rowBetween}><Text style={styles.h1}>{selectedTest?.name || "Actividad"}</Text><Chip label={`${testQuestions.length} preguntas`} tone="gray" /></View>
               <Text style={styles.muted}>{selectedTest?.description || "Responde y entrega para guardar tu resultado."}</Text>
               {testQuestions.length === 0 ? <Card style={{ marginTop: 16 }}><Text style={{ color: colors.textMuted }}>Esta actividad aún no tiene preguntas.</Text></Card> : null}
@@ -500,7 +500,7 @@ export function AppRoot() {
         );
       case "progress":
         return (
-          <StudentLayout {...nav} title="Mi progreso" active="progress">
+          <StudentLayout {...nav} title="Mi progreso" active="progress" maxWidth={900}>
               {user?.role === "STUDENT" && results.length === 0 && !dataLoading ? (
                 <Card style={{ marginTop: 16, backgroundColor: "#FFFBEA" }}>
                   <Text style={{ fontWeight: "800", color: colors.text }}>Todavía no entregas actividades.</Text>
@@ -529,7 +529,7 @@ export function AppRoot() {
         );
       case "config":
         return (
-          <StudentLayout {...nav} title="Mi cuenta" active="config" onBack={() => setScreen("home")}>
+          <StudentLayout {...nav} title="Mi cuenta" active="config" maxWidth={760} onBack={() => setScreen("home")}>
               <Card style={{ marginTop: 14 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                   <Avatar source={user?.role === "STUDENT" ? images.nina : images.libroAzul} size={64} />
@@ -554,7 +554,7 @@ export function AppRoot() {
         );
       case "chat":
         return (
-          <StudentLayout {...nav} title="Chat con Louz" active="chat" scroll={false}>
+          <StudentLayout {...nav} title="Chat con Louz" active="chat" scroll={false} maxWidth={880}>
             <LouzChat token={token} />
           </StudentLayout>
         );
