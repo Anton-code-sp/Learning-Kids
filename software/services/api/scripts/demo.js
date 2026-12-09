@@ -62,13 +62,14 @@ const run = async () => {
 
   const proc = spawn(tunnel, ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`]);
   children.push(proc);
-  proc.on("exit", () => stop("El túnel se cerró. Revisa el internet o prueba con los datos de tu celular."));
-
   let log = "";
+  let tail = "";
+  proc.on("exit", (code) => stop(`El túnel se cerró (código ${code}). Últimos mensajes:\n${tail.slice(-1500)}`));
   const url = await new Promise((resolve) => {
     const timer = setTimeout(() => resolve(null), 60000);
     const read = (chunk) => {
       log += chunk;
+      tail = (tail + chunk).slice(-4000);
       const match = log.match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/);
       if (match) { clearTimeout(timer); log = ""; resolve(match[0]); }
       if (log.length > 20000) log = log.slice(-5000);
