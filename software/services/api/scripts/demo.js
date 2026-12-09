@@ -39,6 +39,31 @@ const waitFor = async (url, seconds) => {
   return false;
 };
 
+// Abre el túnel y devuelve su dirección; si se cierra antes, devuelve el registro.
+const openTunnel = (tunnel) => new Promise((resolve) => {
+  const proc = spawn(tunnel, ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`]);
+  let log = "";
+  let found = false;
+  const timer = setTimeout(() => { proc.kill(); resolve({ log }); }, 60000);
+  proc.on("exit", (code) => {
+    clearTimeout(timer);
+    if (found) stop(`El túnel se cerró (código ${code}). Vuelve a abrir iniciar-demo.cmd.\n${log.slice(-1500)}`);
+    else resolve({ log });
+  });
+  const read = (chunk) => {
+    log = (log + chunk).slice(-6000);
+    const match = !found && log.match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/);
+    if (match) {
+      found = true;
+      clearTimeout(timer);
+      children.push(proc);
+      resolve({ url: match[0] });
+    }
+  };
+  proc.stdout.on("data", read);
+  proc.stderr.on("data", read);
+});
+
 const run = async () => {
   if (!process.env.OPENROUTER_API_KEY) {
     console.warn("AVISO: falta OPENROUTER_API_KEY en software/services/api/.env; Louz no podrá responder.");
@@ -60,24 +85,16 @@ const run = async () => {
   server.on("exit", () => stop("La API se cerró. Revisa que MongoDB esté encendido."));
   if (!(await waitFor(`http://localhost:${PORT}/api/health`, 40))) stop("La API no arrancó.");
 
-  const proc = spawn(tunnel, ["tunnel", "--no-autoupdate", "--url", `http://localhost:${PORT}`]);
-  children.push(proc);
-  let log = "";
-  let tail = "";
-  proc.on("exit", (code) => stop(`El túnel se cerró (código ${code}). Últimos mensajes:\n${tail.slice(-1500)}`));
-  const url = await new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(null), 60000);
-    const read = (chunk) => {
-      log += chunk;
-      tail = (tail + chunk).slice(-4000);
-      const match = log.match(/https:\/\/(?!api\.)[a-z0-9-]+\.trycloudflare\.com/);
-      if (match) { clearTimeout(timer); log = ""; resolve(match[0]); }
-      if (log.length > 20000) log = log.slice(-5000);
-    };
-    proc.stdout.on("data", read);
-    proc.stderr.on("data", read);
-  });
-  if (!url) stop("No se pudo abrir el túnel:\n" + log.slice(-800));
+  // El servicio gratuito a veces limita (429) o falla un momento: se reintenta solo.
+  let url = null;
+  for (let attempt = 1; !url; attempt += 1) {
+    const result = await openTunnel(tunnel);
+    if (result.url) { url = result.url; break; }
+    if (attempt >= 8) stop("No se pudo abrir el túnel después de varios intentos:\n" + result.log.slice(-800));
+    const wait = result.log.includes("429") ? 60 : 15;
+    console.log(`El túnel no abrió (${result.log.includes("429") ? "Cloudflare pidió esperar" : "falla momentánea"}). Reintento ${attempt + 1} de 8 en ${wait} segundos...`);
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+  }
 
   execFileSync(process.execPath, [path.join(__dirname, "qr.js"), url], { stdio: "inherit" });
   console.log(`\nAPP:     ${url}\nCONSOLA: ${url}/consola/\n\nNO cierres esta ventana: si la cierras, la dirección y el QR cambian.\n`);
