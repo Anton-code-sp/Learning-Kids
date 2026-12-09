@@ -19,6 +19,7 @@ process.on("SIGINT", () => stop("Demo cerrada.", 0));
 const findTunnel = () => {
   const options = [
     "cloudflared",
+    path.join(process.env.LOCALAPPDATA || "", "cloudflared", "cloudflared.exe"),
     "C:\\Program Files (x86)\\cloudflared\\cloudflared.exe",
     "C:\\Program Files\\cloudflared\\cloudflared.exe"
   ];
@@ -46,7 +47,7 @@ const run = async () => {
     stop("Falta compilar la app: en software/apps/learning-kids ejecuta npm.cmd run build");
   }
   const tunnel = findTunnel();
-  if (!tunnel) stop("Falta el túnel. Ejecuta: winget install --id Cloudflare.cloudflared  y vuelve a abrir este archivo.");
+  if (!tunnel) stop("Falta el túnel. Descarga cloudflared-windows-amd64.exe de github.com/cloudflare/cloudflared/releases y guárdalo como %LOCALAPPDATA%\\cloudflared\\cloudflared.exe");
   if (await isUp(`http://localhost:${PORT}/api/health`)) {
     stop(`Ya hay una API abierta en el puerto ${PORT}. Ciérrala (Ctrl+C) y vuelve a intentar.`);
   }
