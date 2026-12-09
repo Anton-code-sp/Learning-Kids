@@ -73,17 +73,18 @@ const run = async () => {
   }
   const tunnel = findTunnel();
   if (!tunnel) stop("Falta el túnel. Descarga cloudflared-windows-amd64.exe de github.com/cloudflare/cloudflared/releases y guárdalo como %LOCALAPPDATA%\\cloudflared\\cloudflared.exe");
+  // Si la API ya está abierta en otra ventana, se reutiliza; si no, se arranca aquí.
   if (await isUp(`http://localhost:${PORT}/api/health`)) {
-    stop(`Ya hay una API abierta en el puerto ${PORT}. Ciérrala (Ctrl+C) y vuelve a intentar.`);
+    console.log(`Usando la API que ya está abierta en el puerto ${PORT}. No cierres esa ventana.`);
+  } else {
+    // Modo producción: en internet, registrarse como docente exige el código.
+    const server = spawn(process.execPath, ["server.js"], {
+      cwd: API, stdio: "inherit", env: { ...process.env, NODE_ENV: "production" }
+    });
+    children.push(server);
+    server.on("exit", () => stop("La API se cerró. Revisa que MongoDB esté encendido."));
+    if (!(await waitFor(`http://localhost:${PORT}/api/health`, 40))) stop("La API no arrancó.");
   }
-
-  // Modo producción: en internet, registrarse como docente exige el código.
-  const server = spawn(process.execPath, ["server.js"], {
-    cwd: API, stdio: "inherit", env: { ...process.env, NODE_ENV: "production" }
-  });
-  children.push(server);
-  server.on("exit", () => stop("La API se cerró. Revisa que MongoDB esté encendido."));
-  if (!(await waitFor(`http://localhost:${PORT}/api/health`, 40))) stop("La API no arrancó.");
 
   // El servicio gratuito a veces limita (429) o falla un momento: se reintenta solo.
   let url = null;
