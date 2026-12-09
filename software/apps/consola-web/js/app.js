@@ -363,14 +363,15 @@
     var username = qs("registerUsername").value.trim();
     var email = qs("registerEmail").value.trim();
     var password = qs("registerPassword").value;
-    var role = qs("registerRole").value;
+    var role = "TEACHER";
+    var teacherCode = qs("registerTeacherCode").value.trim();
     if (!name || !username || !password) { showError(el.registerError, "Completa nombre, usuario y contraseña."); return; }
     if (password.length < 6) { showError(el.registerError, "La contraseña debe tener al menos 6 caracteres."); return; }
     setBusy(el.registerSubmit, true, "Creando cuenta...");
     try {
       var body = { name: name, username: username, password: password, role: role };
       if (email) body.email = email;
-      if (role === "TEACHER") body.teacherCode = window.prompt("Código de docente (déjalo vacío si tu escuela no usa uno):") || "";
+      if (teacherCode) body.teacherCode = teacherCode;
       var res = await api.register(body);
       var payload = (res && res.data) ? res.data : res;
       var session = { token: payload.token, user: payload.user };

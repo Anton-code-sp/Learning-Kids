@@ -115,7 +115,7 @@
         <img src="assets/images/logo_learningkids.png" alt="Logo de Learning Kids">
         <div>
           <p class="brand-name">Learning Kids</p>
-          <p class="brand-sub">Crear cuenta</p>
+          <p class="brand-sub">Crear cuenta de docente</p>
         </div>
       </header>
 
@@ -124,7 +124,7 @@
           <div class="login-card" style="margin:0 auto;max-width:560px;">
             <div class="login-card-head">
               <img src="assets/images/louz_celebrando.png" alt="Louz celebrando">
-              <h2>Crear cuenta</h2>
+              <h2>Crear cuenta de docente</h2>
               <p>Completa tus datos para comenzar</p>
             </div>
 
@@ -148,12 +148,9 @@
                 <input type="password" class="form-control" id="registerPassword" autocomplete="new-password" placeholder="Crea una contraseña" required>
               </div>
               <div class="mb-4">
-                <label class="form-label" for="registerRole">Soy</label>
-                <select class="form-select" id="registerRole">
-                  <option value="STUDENT" selected>Alumno</option>
-                  <option value="TEACHER">Docente</option>
-                </select>
-                <span class="field-hint">Las cuentas de administrador las crea otro administrador.</span>
+                <label class="form-label" for="registerTeacherCode">Código de docente</label>
+                <input type="text" class="form-control" id="registerTeacherCode" autocomplete="off" placeholder="Te lo da tu escuela">
+                <span class="field-hint">Esta consola es para docentes. Los alumnos se registran en la app.</span>
               </div>
 
               <button type="submit" class="btn btn-primary w-100" id="registerSubmit">
