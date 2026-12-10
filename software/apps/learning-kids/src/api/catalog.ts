@@ -42,7 +42,11 @@ export const deleteQuestion = (token: string | null, id: string) => api(`/questi
 export const getResults = (token?: string | null) => list<Result>("/results", token);
 export const createResult = (token: string | null, body: any) => api<ApiOne<Result>>("/results", { method: "POST", token, body: JSON.stringify(body) });
 
-export const getMyResults = (token?: string | null) => list<Result>("/results/mine", token);
+// El docente guarda la revisión de una entrega (respuestas marcadas y nueva calificación).
+export const reviewResult = (token: string | null, id: string, body: { answers: { questionId: string; answer: string; correct: boolean }[]; grade: number }) =>
+  api<ApiOne<Result>>(`/results/${id}`, { method: "PUT", token, body: JSON.stringify(body) });
+
+export const getMyResults =(token?: string | null) => list<Result>("/results/mine", token);
 export const submitTest = (token: string | null, testId: string, answers: { questionId: string; answer: string }[]) =>
   api<ApiOne<Result> & { pendingReview: boolean; autoGraded: boolean }>("/results/submit", { method: "POST", token, body: JSON.stringify({ testId, answers }) });
 

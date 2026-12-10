@@ -1,13 +1,17 @@
 import React, { useState } from "react";
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "../theme/tokens";
 import { images } from "../theme/assets";
+import { Icon, IconName } from "./Icon";
 
 // En pantallas de computadora se usa el diseño de escritorio.
 export const WIDE = 900;
+// Alto de la barra superior en el celular (sin contar la barra de estado).
+export const TOP_BAR = 60;
 export const useIsWide = () => useWindowDimensions().width >= WIDE;
 
-export type NavItem = { key: string; label: string; icon: string };
+export type NavItem = { key: string; label: string; icon: IconName };
 
 type MenuProps = {
   open: boolean;
@@ -18,14 +22,18 @@ type MenuProps = {
   active: string;
   onSelect: (key: string) => void;
   onLogout: () => void;
+  // Alto de la barra superior bajo la que se abre el menú.
+  barHeight?: number;
 };
 
 // Menú desplegable que aparece bajo la barra superior; se cierra al tocar fuera.
-export function DropdownMenu({ open, onClose, name, role, items, active, onSelect, onLogout }: MenuProps) {
+// En el celular se abre debajo de la barra de estado y de la barra superior.
+export function DropdownMenu({ open, onClose, name, role, items, active, onSelect, onLogout, barHeight = TOP_BAR }: MenuProps) {
+  const insets = useSafeAreaInsets();
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={open} transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Cerrar menú">
-        <Pressable style={styles.menu} onPress={() => {}}>
+        <Pressable style={[styles.menu, { top: insets.top + barHeight + 6 }]} onPress={() => {}}>
           <View style={styles.menuHead}>
             <Text style={styles.menuName} numberOfLines={1}>{name}</Text>
             <Text style={styles.menuRole}>{role}</Text>
@@ -34,14 +42,14 @@ export function DropdownMenu({ open, onClose, name, role, items, active, onSelec
             const on = it.key === active;
             return (
               <Pressable key={it.key} accessibilityRole="button" onPress={() => { onClose(); onSelect(it.key); }} style={[styles.menuItem, on && styles.menuItemOn]}>
-                <Text style={styles.menuIcon}>{it.icon}</Text>
+                <Icon name={it.icon} size={20} color={on ? colors.primary : "#5E7193"} />
                 <Text style={[styles.menuText, on && { color: colors.primary, fontWeight: "800" }]}>{it.label}</Text>
               </Pressable>
             );
           })}
           <View style={styles.divider} />
           <Pressable accessibilityRole="button" onPress={() => { onClose(); onLogout(); }} style={styles.menuItem}>
-            <Text style={styles.menuIcon}>🚪</Text>
+            <Icon name="log-out-outline" size={20} color="#D64545" />
             <Text style={[styles.menuText, { color: "#D64545" }]}>Cerrar sesión</Text>
           </Pressable>
         </Pressable>
@@ -53,17 +61,18 @@ export function DropdownMenu({ open, onClose, name, role, items, active, onSelec
 function MenuButton({ onPress, label }: { onPress: () => void; label: string }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={styles.iconBtn} hitSlop={8}>
-      <Text style={{ fontSize: 22, color: colors.text, fontWeight: "800" }}>☰</Text>
+      <Icon name="menu" size={24} color={colors.text} />
     </Pressable>
   );
 }
 
 export function TopBar({ title, onBack, onMenu }: { title: string; onBack?: () => void; onMenu: () => void }) {
+  const insets = useSafeAreaInsets();
   return (
-    <View style={styles.topBar}>
+    <View style={[styles.topBar, { height: TOP_BAR + insets.top, paddingTop: insets.top }]}>
       {onBack ? (
         <Pressable accessibilityRole="button" accessibilityLabel="Regresar" onPress={onBack} style={styles.iconBtn} hitSlop={8}>
-          <Text style={{ fontSize: 26, color: colors.primary, fontWeight: "800", marginTop: -3 }}>‹</Text>
+          <Icon name="chevron-back" size={24} color={colors.primary} />
         </Pressable>
       ) : (
         <Image source={images.logo} style={{ width: 44, height: 44, resizeMode: "contain" }} />
@@ -75,14 +84,15 @@ export function TopBar({ title, onBack, onMenu }: { title: string; onBack?: () =
 }
 
 export function BottomTabs({ items, active, onSelect }: { items: NavItem[]; active: string; onSelect: (key: string) => void }) {
+  const insets = useSafeAreaInsets();
   return (
-    <View style={styles.tabs}>
+    <View style={[styles.tabs, { paddingBottom: 8 + insets.bottom }]}>
       {items.map((it) => {
         const on = it.key === active;
         return (
           <Pressable key={it.key} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onSelect(it.key)} style={styles.tab}>
             <View style={[styles.tabIcon, on && { backgroundColor: "#EAF2FF" }]}>
-              <Text style={{ fontSize: 20, opacity: on ? 1 : 0.55 }}>{it.icon}</Text>
+              <Icon name={it.icon} size={22} color={on ? colors.primary : "#8A9BB8"} />
             </View>
             <Text style={[styles.tabText, on && { color: colors.primary, fontWeight: "800" }]}>{it.label}</Text>
           </Pressable>
@@ -93,12 +103,12 @@ export function BottomTabs({ items, active, onSelect }: { items: NavItem[]; acti
 }
 
 export const STUDENT_TABS: NavItem[] = [
-  { key: "home", label: "Inicio", icon: "🏠" },
-  { key: "projects", label: "Proyectos", icon: "📚" },
-  { key: "chat", label: "Louz", icon: "🤖" },
-  { key: "progress", label: "Progreso", icon: "📊" },
+  { key: "home", label: "Inicio", icon: "home-outline" },
+  { key: "projects", label: "Proyectos", icon: "folder-open-outline" },
+  { key: "chat", label: "Louz", icon: "chatbubbles-outline" },
+  { key: "progress", label: "Progreso", icon: "stats-chart-outline" },
 ];
-const STUDENT_MENU: NavItem[] = [...STUDENT_TABS, { key: "config", label: "Mi cuenta", icon: "⚙️" }];
+const STUDENT_MENU: NavItem[] = [...STUDENT_TABS, { key: "config", label: "Mi cuenta", icon: "settings-outline" }];
 
 type StudentLayoutProps = {
   title: string;
@@ -136,7 +146,7 @@ function Sidebar({ items, role, active, onNav, onLogout, userName, collapsed }: 
         const on = it.key === active;
         return (
           <Pressable key={it.key} accessibilityRole="button" accessibilityLabel={it.label} onPress={() => onNav(it.key)} style={(state) => itemStyle(state, on)}>
-            <Text style={[styles.menuIcon, collapsed && { fontSize: 22 }]}>{it.icon}</Text>
+            <Icon name={it.icon} size={collapsed ? 22 : 20} color={on ? colors.primary : "#5E7193"} />
             {collapsed ? null : <Text style={[styles.sideText, on && { color: colors.primary }]}>{it.label}</Text>}
           </Pressable>
         );
@@ -152,7 +162,7 @@ function Sidebar({ items, role, active, onNav, onLogout, userName, collapsed }: 
         )}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Cerrar sesión" onPress={onLogout} style={(state) => itemStyle(state, false)}>
-        <Text style={styles.menuIcon}>🚪</Text>
+        <Icon name="log-out-outline" size={20} color="#8A5A5A" />
         {collapsed ? null : <Text style={[styles.sideText, { color: "#8A5A5A" }]}>Cerrar sesión</Text>}
       </Pressable>
     </View>
@@ -188,11 +198,11 @@ export function DesktopShell({ items, role, active, onNav, onLogout, userName, t
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={styles.deskHeader}>
           <Pressable accessibilityRole="button" accessibilityLabel={collapsed ? "Mostrar menú" : "Ocultar menú"} onPress={toggle} style={styles.iconBtn}>
-            <Text style={{ fontSize: 20, color: colors.text, fontWeight: "800" }}>☰</Text>
+            <Icon name="menu" size={22} color={colors.text} />
           </Pressable>
           {onBack ? (
             <Pressable accessibilityRole="button" accessibilityLabel="Regresar" onPress={onBack} style={styles.iconBtn}>
-              <Text style={{ fontSize: 26, color: colors.primary, fontWeight: "800", marginTop: -3 }}>‹</Text>
+              <Icon name="chevron-back" size={24} color={colors.primary} />
             </Pressable>
           ) : null}
           <View style={{ flex: 1, minWidth: 0 }}>
@@ -289,17 +299,27 @@ const styles = StyleSheet.create({
   deskCard: { flex: 1, width: "100%", alignSelf: "center", backgroundColor: "#fff", borderRadius: 22, borderWidth: 1, borderColor: colors.border, overflow: "hidden" },
   authHero: { flex: 1.1, alignItems: "center", justifyContent: "center", padding: 40, backgroundColor: "#CFE6FF", overflow: "hidden" },
   authTitle: { fontSize: 28, fontWeight: "900", color: colors.primary, textAlign: "center" },
-  authPoint: { fontSize: 16, fontWeight: "700", color: colors.text, backgroundColor: "rgba(255,255,255,0.75)", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 14 },
+  authPoint: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: "rgba(255,255,255,0.85)", paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1, borderColor: "rgba(255,255,255,0.9)" },
+  authPointIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
+  authPointTitle: { fontSize: 15, fontWeight: "800", color: colors.text },
+  authPointText: { fontSize: 13, fontWeight: "600", color: colors.textMuted, marginTop: 2 },
   cloud: { position: "absolute", width: 130, height: 78, resizeMode: "contain", opacity: 0.9 },
   divider: { height: 1, backgroundColor: "#EEF2F8", marginVertical: 6 },
 });
 
+const AUTH_POINTS: { icon: IconName; title: string; text: string; bg: string; ink: string }[] = [
+  { icon: "folder-open-outline", title: "Tus proyectos y actividades", text: "Todo lo de tu clase en un solo lugar", bg: "#DCEBFF", ink: "#2F6FE4" },
+  { icon: "sparkles-outline", title: "Louz te ayuda a estudiar", text: "Pregúntale lo que no entiendas", bg: "#D9F2E7", ink: "#2E9D6B" },
+  { icon: "trending-up-outline", title: "Mira cómo avanzas", text: "Tus calificaciones y entregas", bg: "#FFF0B8", ink: "#B98900" },
+];
+
 // Inicio de sesión y registro: en computadora, Louz a la izquierda y el formulario a la derecha.
 export function AuthFrame({ hero, children }: { hero: React.ReactNode; children: React.ReactNode }) {
   const wide = useIsWide();
+  const insets = useSafeAreaInsets();
   if (!wide) {
     return (
-      <ScrollView style={{ flex: 1, backgroundColor: colors.bgTop }} contentContainerStyle={{ padding: 24, paddingBottom: 40, flexGrow: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
+      <ScrollView style={{ flex: 1, backgroundColor: colors.bgTop }} contentContainerStyle={{ padding: 24, paddingTop: 24 + insets.top, paddingBottom: 40 + insets.bottom, flexGrow: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
         <View style={{ width: "100%", maxWidth: 480, alignSelf: "center" }}>{hero}{children}</View>
       </ScrollView>
     );
@@ -312,9 +332,15 @@ export function AuthFrame({ hero, children }: { hero: React.ReactNode; children:
         <Image source={images.logo} style={{ width: 320, height: 120, resizeMode: "contain" }} />
         <Image source={images.louzLeyendo} style={{ width: 280, height: 280, resizeMode: "contain", marginVertical: 8 }} />
         <Text style={styles.authTitle}>¡Aprende, juega y descubre!</Text>
-        <View style={{ gap: 10, marginTop: 18 }}>
-          {["📚 Tus proyectos y actividades", "🤖 Louz te ayuda a estudiar", "📊 Mira cómo avanzas"].map((t) => (
-            <Text key={t} style={styles.authPoint}>{t}</Text>
+        <View style={{ gap: 10, marginTop: 18, width: "100%", maxWidth: 380 }}>
+          {AUTH_POINTS.map((p) => (
+            <View key={p.title} style={styles.authPoint}>
+              <View style={[styles.authPointIcon, { backgroundColor: p.bg }]}><Icon name={p.icon} size={20} color={p.ink} /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.authPointTitle}>{p.title}</Text>
+                <Text style={styles.authPointText}>{p.text}</Text>
+              </View>
+            </View>
           ))}
         </View>
       </View>

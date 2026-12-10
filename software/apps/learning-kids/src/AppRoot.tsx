@@ -1,5 +1,6 @@
 ﻿import React, { useEffect, useMemo, useState } from "react";
-import { SafeAreaView, ScrollView, View, Text, TextInput, Image, Pressable, StyleSheet, useWindowDimensions, ActivityIndicator } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ScrollView, View, Text, TextInput, Image, Pressable, StyleSheet, useWindowDimensions, ActivityIndicator, Platform } from "react-native";
 import { colors, radius, spacing } from "./theme/tokens";
 import { images } from "./theme/assets";
 import { Card, PrimaryButton, Chip, Avatar, IconBadge, ProgressBar } from "./components/UI";
@@ -7,6 +8,7 @@ import { Card, PrimaryButton, Chip, Avatar, IconBadge, ProgressBar } from "./com
 import { AuthFrame, DesktopShell, StudentLayout, DropdownMenu, NavItem, WIDE } from "./components/Layout";
 import { CardLk, HeroBanner, LkButton, MetricCard, MetricRow, PageHead, SuccessChip, SummaryRow, todayLabel } from "./components/ConsoleUI";
 import { InstallBanner } from "./components/InstallBanner";
+import { Icon } from "./components/Icon";
 import { LouzChat } from "./screens/LouzChat";
 import { notify, readAvatar, readSession, saveAvatar, saveSession } from "./session";
 import type { AvatarKind } from "./session";
@@ -22,18 +24,25 @@ type Screen =
   | "splash" | "login" | "register" | "role"
   | "home" | "projects" | "projectDetail" | "activity" | "chat" | "result" | "progress" | "config"
   | "webTeacherHome" | "webGroups" | "webCreateProject" | "webContent" | "webActivities" | "webLouz"
+  | "webSubmissions"
   | "webAdminHome" | "webUsers" | "webDevices" | "webAdminGroups";
 
+// Alto de la barra superior del panel docente/admin en el celular.
+const COMPACT_BAR = 64;
+// La app del celular es para alumnos y docentes; el administrador trabaja desde la web.
+const ADMIN_ALLOWED = Platform.OS === "web";
+const ADMIN_WEB_ONLY = "La cuenta de administrador solo se usa en la versión web.";
 const mobileScreens: Screen[] = ["splash","login","register","role","home","projects","projectDetail","activity","chat","result","progress","config"];
 const asId = (v: any) => (v && typeof v === "object" ? v._id : v);
 
 function Shell({ children, bg = colors.bgTop, centered = false }: { children: React.ReactNode; bg?: string; centered?: boolean }) {
+  const insets = useSafeAreaInsets();
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: bg }}>
-      <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: 40, flexGrow: 1, justifyContent: centered ? "center" : "flex-start" }} keyboardShouldPersistTaps="handled">
+    <View style={{ flex: 1, backgroundColor: bg }}>
+      <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.lg + insets.top, paddingBottom: 40 + insets.bottom, flexGrow: 1, justifyContent: centered ? "center" : "flex-start" }} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 function Back({ onPress, label }: { onPress: () => void; label?: string }) {
@@ -56,9 +65,10 @@ const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, ch
   const { width } = useWindowDimensions();
   const compact = width < WIDE;
   const [open, setOpen] = useState(false);
+  const insets = useSafeAreaInsets();
   const menu: NavItem[] = roleLabel === "Administrador"
-    ? [{ key: "webAdminHome", label: "Inicio", icon: "🏠" }, { key: "webUsers", label: "Usuarios", icon: "👤" }, { key: "webAdminGroups", label: "Grupos", icon: "👥" }, { key: "webDevices", label: "Dispositivos", icon: "🖥️" }]
-    : [{ key: "webTeacherHome", label: "Inicio", icon: "🏠" }, { key: "webGroups", label: "Mis grupos", icon: "👥" }, { key: "webCreateProject", label: "Crear proyecto", icon: "➕" }, { key: "webContent", label: "Contenido", icon: "📚" }, { key: "webActivities", label: "Actividades", icon: "📝" }, { key: "webLouz", label: "Louz IA", icon: "🤖" }];
+    ? [{ key: "webAdminHome", label: "Inicio", icon: "grid-outline" }, { key: "webUsers", label: "Usuarios", icon: "person-outline" }, { key: "webAdminGroups", label: "Grupos", icon: "people-outline" }, { key: "webDevices", label: "Dispositivos", icon: "hardware-chip-outline" }]
+    : [{ key: "webTeacherHome", label: "Inicio", icon: "grid-outline" }, { key: "webGroups", label: "Mis grupos", icon: "people-outline" }, { key: "webCreateProject", label: "Crear proyecto", icon: "add-circle-outline" }, { key: "webContent", label: "Contenido", icon: "library-outline" }, { key: "webActivities", label: "Actividades", icon: "clipboard-outline" }, { key: "webSubmissions", label: "Entregas", icon: "document-text-outline" }, { key: "webLouz", label: "Louz IA", icon: "sparkles-outline" }];
   if (!compact) {
     return (
       <DesktopShell items={menu} role={roleLabel} active={active} onNav={(k) => onNav(k as Screen)} onLogout={onLogout} userName={userName} title={title} maxWidth={1100}>
@@ -70,24 +80,24 @@ const WebShellLocal = ({ title, roleLabel, userName, active, onNav, onLogout, ch
   return (
     <View style={{ flex: 1, backgroundColor: "#F6FAFF" }}>
       {compact ? (
-        <View style={styles.compactBar}>
+        <View style={[styles.compactBar, { height: COMPACT_BAR + insets.top, paddingTop: insets.top }]}>
           <Image source={images.logo} style={{ width: 44, height: 44, resizeMode: "contain" }} />
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 17, fontWeight: "800", color: colors.text }} numberOfLines={1}>{current ? `${current.icon} ${current.label}` : title}</Text>
+            <Text style={{ fontSize: 17, fontWeight: "800", color: colors.text }} numberOfLines={1}>{current ? current.label : title}</Text>
             <Text style={{ fontSize: 12, color: colors.textMuted }} numberOfLines={1}>{roleLabel} · {userName}</Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Abrir menú" onPress={() => setOpen(true)} style={styles.menuBtn}>
-            <Text style={{ fontSize: 20, fontWeight: "800", color: colors.text }}>☰</Text>
+            <Icon name="menu" size={22} color={colors.text} />
           </Pressable>
         </View>
       ) : null}
-      <ScrollView contentContainerStyle={{ padding: compact ? 16 : 24, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ padding: compact ? 16 : 24, paddingBottom: 40 + insets.bottom }} keyboardShouldPersistTaps="handled">
         <View style={{ maxWidth: 1100, width: "100%", alignSelf: "center" }}>
           {title === "Inicio" ? null : <><Text style={[styles.h1, compact && { fontSize: 24 }]}>{title}</Text><View style={{ height: 14 }} /></>}
           {children}
         </View>
       </ScrollView>
-      <DropdownMenu open={open} onClose={() => setOpen(false)} name={userName} role={roleLabel} items={menu} active={active} onSelect={(k) => onNav(k as Screen)} onLogout={onLogout} />
+      <DropdownMenu open={open} onClose={() => setOpen(false)} name={userName} role={roleLabel} items={menu} active={active} onSelect={(k) => onNav(k as Screen)} onLogout={onLogout} barHeight={COMPACT_BAR} />
     </View>
   );
 };
@@ -99,7 +109,6 @@ export function AppRoot() {
   const [screen, setScreen] = useState<Screen>("splash");
   const [role, setRole] = useState<Role>("alumno");
   const [tab, setTab] = useState<"Temas" | "Actividades">("Temas");
-  const [seg, setSeg] = useState<"Activos" | "Archivados">("Activos");
 
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
@@ -133,6 +142,10 @@ export function AppRoot() {
   const [selectedTestId, setSelectedTestId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
+  // Revisión de entregas (docente): entrega abierta y respuestas abiertas marcadas.
+  const [selectedResultId, setSelectedResultId] = useState<string | null>(null);
+  const [review, setReview] = useState<Record<string, boolean>>({});
+  const [reviewMsg, setReviewMsg] = useState<string | null>(null);
 
   // quick create forms (teacher)
   const [newProjectName, setNewProjectName] = useState("");
@@ -144,6 +157,18 @@ export function AppRoot() {
   const projectTopics = useMemo(() => topics.filter((t) => asId(t.projectId) === selectedProjectId), [topics, selectedProjectId]);
   const projectTests = useMemo(() => tests.filter((t) => asId(t.projectId) === selectedProjectId), [tests, selectedProjectId]);
   const selectedTest = tests.find((t) => t._id === selectedTestId) || null;
+  // Resumen de un proyecto para el alumno: temas, actividades con preguntas y cuántas ya entregó.
+  const projectStats = (projectId: string) => {
+    const activityIds = tests
+      .filter((t) => asId(t.projectId) === projectId && questions.some((q) => asId((q as any).testId) === t._id))
+      .map((t) => t._id);
+    const delivered = new Set(results.map((r) => asId(r.testId)));
+    return {
+      topics: topics.filter((t) => asId(t.projectId) === projectId).length,
+      activities: activityIds.length,
+      done: activityIds.filter((id) => delivered.has(id)).length,
+    };
+  };
   // El alumno solo ve actividades que ya tienen preguntas; sin ellas no hay nada que resolver.
   const studentTests = useMemo(() => projectTests.filter((t) => questions.some((q) => asId((q as any).testId) === t._id)), [projectTests, questions]);
   const testQuestions = useMemo(() => questions.filter((q) => asId((q as any).testId) === selectedTestId), [questions, selectedTestId]);
@@ -193,6 +218,7 @@ export function AppRoot() {
     setLoading(true);
     try {
       const res = await authApi.login(loginUsername.trim(), loginPassword);
+      if (res.data.user.role === "ADMIN" && !ADMIN_ALLOWED) { setError(ADMIN_WEB_ONLY); return; }
       saveSession(res.data); setUser(res.data.user); setToken(res.data.token); goAfterAuth(res.data.user);
     } catch (e: any) { const msg = e?.message || "No se pudo iniciar sesión."; setError(msg); if (msg.toLowerCase().includes("credenciales")) setNotice("Si no tienes cuenta, crea una aquí abajo."); }
     finally { setLoading(false); }
@@ -267,11 +293,54 @@ export function AppRoot() {
     try { await cat.createTest(token, { name: newTestName.trim(), projectId: selectedProjectId, topicId, teacherId: user._id } as any); setNewTestName(""); await loadAll(token, user); }
     catch (e: any) { notify("No se pudo crear actividad", e?.message || "Error"); }
   };
+  // ---- Entregas (docente) ----
+  // La API devuelve el perfil de alumno sin su nombre; se cruza con la lista de alumnos.
+  const studentName = (r: cat.Result) => {
+    const sid = asId(r.studentId);
+    const s: any = students.find((x) => x._id === sid);
+    const u = s && typeof s.userId === "object" ? s.userId : null;
+    return u?.name || u?.username || "Alumno";
+  };
+  const resultActivity = (r: cat.Result) => (r.testId && typeof r.testId === "object" ? r.testId.name : null) || "Actividad";
+  const resultDate = (r: cat.Result) => (r.date ? new Date(r.date).toLocaleDateString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
+  const openCount = (r: cat.Result) => (r.answers || []).filter((a: any) => a.questionId?.type === "OPEN").length;
+  const sortedResults = useMemo(() => [...results].sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()), [results]);
+  const selectedResult = results.find((r) => r._id === selectedResultId) || null;
+
+  const openResult = (r: cat.Result) => {
+    const marks: Record<string, boolean> = {};
+    (r.answers || []).forEach((a: any) => { if (a.questionId?._id) marks[a.questionId._id] = !!a.correct; });
+    setReview(marks); setReviewMsg(null); setSelectedResultId(r._id);
+  };
+  // Calificación con la revisión: puntos correctos entre puntos totales, incluidas las abiertas.
+  const reviewedGrade = (r: cat.Result) => {
+    let score = 0; let max = 0;
+    (r.answers || []).forEach((a: any) => {
+      const q = a.questionId; if (!q?._id) return;
+      const pts = q.points || 1; max += pts;
+      if (review[q._id]) score += pts;
+    });
+    return max ? Math.round((score / max) * 100) / 10 : 0;
+  };
+  const saveReview = async () => {
+    if (!token || !selectedResult || loading) return;
+    setLoading(true); setReviewMsg(null);
+    try {
+      const answers = (selectedResult.answers || [])
+        .filter((a: any) => a.questionId?._id)
+        .map((a: any) => ({ questionId: a.questionId._id, answer: a.answer, correct: !!review[a.questionId._id] }));
+      const grade = reviewedGrade(selectedResult);
+      const res = await cat.reviewResult(token, selectedResult._id, { answers, grade });
+      setResults((prev) => prev.map((r) => (r._id === selectedResult._id ? res.data : r)));
+      setReviewMsg(`Revisión guardada. Nueva calificación: ${grade}/10.`);
+    } catch (e: any) { setReviewMsg(e?.message || "No se pudo guardar la revisión."); }
+    finally { setLoading(false); }
+  };
+
   const nav = {
     userName: user?.name || "Alumno",
     onLogout: logout,
     onNav: (key: string) => {
-      if (key === "projects") setSeg("Activos");
       setScreen(key as Screen);
     },
   };
@@ -315,7 +384,7 @@ export function AppRoot() {
             <Card style={{ marginTop: 10 }}>
               <Text style={styles.label}>Soy</Text>
               <View style={{ flexDirection: "row", gap: 8, marginBottom: 14 }}>
-                {([{ v: "STUDENT" as const, label: "Alumno", icon: "🎒" }, { v: "TEACHER" as const, label: "Docente", icon: "📘" }, { v: "ADMIN" as const, label: "Admin", icon: "🛡️" }]).map((opt) => {
+                {([{ v: "STUDENT" as const, label: "Alumno", icon: "🎒" }, { v: "TEACHER" as const, label: "Docente", icon: "📘" }, { v: "ADMIN" as const, label: "Admin", icon: "🛡️" }]).filter((opt) => opt.v !== "ADMIN" || ADMIN_ALLOWED).map((opt) => {
                   const on = regRole === opt.v;
                   return (
                     <Pressable key={opt.v} onPress={() => { setRegRole(opt.v); setError(null); }} style={[styles.rolePick, on && styles.rolePickOn]}>
@@ -422,27 +491,50 @@ export function AppRoot() {
       case "projects":
         return (
           <StudentLayout {...nav} title="Mis proyectos" active="projects" onBack={() => setScreen("home")}>
-              <View style={styles.segment}>
-                <Pressable onPress={() => setSeg("Activos")} style={[styles.segBtn, seg === "Activos" && styles.segOn]}><Text style={[styles.segText, seg === "Activos" && styles.segTextOn]}>Activos</Text></Pressable>
-                <Pressable onPress={() => setSeg("Archivados")} style={[styles.segBtn, seg === "Archivados" && styles.segOn]}><Text style={[styles.segText, seg === "Archivados" && styles.segTextOn]}>Archivados</Text></Pressable>
-              </View>
+              <Text style={styles.h1}>Tus proyectos</Text>
+              <Text style={styles.muted}>Toca un proyecto para ver sus temas y actividades.</Text>
               {dataLoading ? <ActivityIndicator color={colors.primary} style={{ marginTop: 20 }} /> : null}
-              <View style={{ gap: 14, marginTop: 16, flexDirection: isWide ? "row" : "column", flexWrap: "wrap" }}>
+              <View style={{ gap: 14, marginTop: 18, flexDirection: isWide ? "row" : "column", flexWrap: "wrap" }}>
                 {projects.length === 0 && !dataLoading ? <Card><Text style={{ color: colors.textMuted }}>No hay proyectos disponibles todavía.</Text></Card> : null}
-                {(seg === "Activos" ? projects : []).map((p, i) => (
-                  <Pressable key={p._id} style={isWide ? { width: "48.8%" } : null} onPress={() => { setSelectedProjectId(p._id); setScreen("projectDetail"); }}>
-                    <Card style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-                      <Image source={pick([images.globo, images.bloques, images.libros, images.matraz], i)} style={{ width: 68, height: 68, resizeMode: "contain" }} />
-                      <View style={{ flex: 1 }}>
-                        <Text style={{ fontSize: 18, fontWeight: "800", color: colors.text }}>{p.name}</Text>
-                        <Text style={{ color: colors.textMuted, marginVertical: 4 }}>{p.grade ? `${p.grade}° de Primaria` : "Proyecto"}</Text>
-                        <Chip label="Publicado" tone="green" />
-                      </View>
-                      <Text style={{ fontSize: 28, color: colors.primary }}>{">"}</Text>
-                    </Card>
-                  </Pressable>
-                ))}
-                {seg === "Archivados" ? <Card><Text style={{ color: colors.textMuted }}>No hay proyectos archivados.</Text></Card> : null}
+                {projects.map((p, i) => {
+                  const st = projectStats(p._id);
+                  const hasContent = st.topics + st.activities > 0;
+                  const status = st.activities === 0 ? null
+                    : st.done === st.activities ? { label: "Completado", tone: "green" as const }
+                    : st.done > 0 ? { label: "En curso", tone: "orange" as const }
+                    : { label: "Por empezar", tone: "gray" as const };
+                  return (
+                    <Pressable key={p._id} accessibilityRole="button" accessibilityLabel={p.name} style={isWide ? { width: "48.8%" } : null} onPress={() => { setSelectedProjectId(p._id); setTab("Temas"); setScreen("projectDetail"); }}>
+                      <Card style={{ gap: 12 }}>
+                        <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+                          <View style={styles.projectArt}>
+                            <Image source={pick([images.globo, images.bloques, images.libros, images.matraz], i)} style={{ width: 50, height: 50, resizeMode: "contain" }} />
+                          </View>
+                          <View style={{ flex: 1, minWidth: 0 }}>
+                            <Text style={{ fontSize: 17, fontWeight: "800", color: colors.text, lineHeight: 22 }} numberOfLines={2}>{p.name}</Text>
+                            <Text style={{ color: colors.textMuted, marginTop: 2, fontSize: 13 }}>{p.grade ? `${p.grade}° de Primaria` : "Proyecto"}</Text>
+                          </View>
+                          <Icon name="chevron-forward" size={22} color={colors.primary} />
+                        </View>
+                        {p.description ? <Text style={{ color: colors.textMuted, fontSize: 14, lineHeight: 20 }} numberOfLines={2}>{p.description}</Text> : null}
+                        {hasContent ? (
+                          <View style={styles.projectStats}>
+                            {st.topics > 0 ? <View style={styles.statPill}><Icon name="book-outline" size={15} color="#5E7193" /><Text style={styles.statText}>{st.topics} {st.topics === 1 ? "tema" : "temas"}</Text></View> : null}
+                            {st.activities > 0 ? <View style={styles.statPill}><Icon name="clipboard-outline" size={15} color="#5E7193" /><Text style={styles.statText}>{st.activities} {st.activities === 1 ? "actividad" : "actividades"}</Text></View> : null}
+                            <View style={{ flex: 1 }} />
+                            {status ? <Chip label={status.label} tone={status.tone} /> : null}
+                          </View>
+                        ) : null}
+                        {st.activities > 0 ? (
+                          <View style={{ gap: 6 }}>
+                            <ProgressBar value={(st.done / st.activities) * 100} />
+                            <Text style={{ color: colors.textMuted, fontSize: 12, fontWeight: "600" }}>{st.done} de {st.activities} {st.activities === 1 ? "actividad entregada" : "actividades entregadas"}</Text>
+                          </View>
+                        ) : null}
+                      </Card>
+                    </Pressable>
+                  );
+                })}
               </View>
           </StudentLayout>
         );
@@ -617,24 +709,25 @@ export function AppRoot() {
         const avg = results.length ? (results.reduce((a, r) => a + (r.grade || 0), 0) / results.length).toFixed(1) : "—";
         return (
           <WebShellLocal onLogout={logout} title="Inicio" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t) => setScreen(t)}>
-            <PageHead title={`¡Hola, ${firstName(user?.name, "Docente")}! 👋`} subtitle="Este es el resumen de tu grupo y tus proyectos." badge={isWide ? todayLabel() : undefined} />
+            <PageHead title={`¡Hola, ${firstName(user?.name, "Docente")}!`} subtitle="Este es el resumen de tu grupo y tus proyectos." badge={isWide ? todayLabel() : undefined} />
             {dataError ? <Text style={styles.errorText}>{dataError}</Text> : null}
             <MetricRow>
-              <MetricCard label="Alumnos" value={String(students.length)} hint="Han entregado actividades" icon="🎒" tone="blue" />
-              <MetricCard label="Proyectos" value={String(projects.length)} hint="Proyectos activos" icon="📁" tone="yellow" />
-              <MetricCard label="Actividades" value={String(tests.length)} hint="Evaluaciones creadas" icon="📝" tone="green" />
-              <MetricCard label="Promedio" value={avg} hint={`${results.length} entrega(s)`} icon="⭐" tone="lilac" />
+              <MetricCard label="Alumnos" value={String(students.length)} hint="Han entregado actividades" icon="school-outline" tone="blue" />
+              <MetricCard label="Proyectos" value={String(projects.length)} hint="Proyectos activos" icon="folder-outline" tone="yellow" />
+              <MetricCard label="Actividades" value={String(tests.length)} hint="Evaluaciones creadas" icon="clipboard-outline" tone="green" />
+              <MetricCard label="Promedio" value={avg} hint={`${results.length} entrega(s)`} icon="star-outline" tone="lilac" />
             </MetricRow>
             <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
               <View style={{ flex: 7 }}>
                 <HeroBanner compact={!isWide} overline="Learning Kids" title="Un espacio listo para aprender" text="Crea proyectos, organiza temas y actividades, y revisa cómo avanzan tus alumnos. Louz te ayuda a preparar tu clase." image={images.louzInicio}
-                  actions={[{ label: "Crear proyecto", icon: "➕", onPress: () => setScreen("webCreateProject") }, { label: "Hablar con Louz", icon: "🤖", onPress: () => setScreen("webLouz"), primary: false }]} />
+                  actions={[{ label: "Crear proyecto", icon: "add", onPress: () => setScreen("webCreateProject") }, { label: "Hablar con Louz", icon: "sparkles-outline", onPress: () => setScreen("webLouz"), primary: false }]} />
               </View>
               <View style={{ flex: 5 }}>
                 <CardLk title="Proyectos recientes" subtitle="Toca uno para ver su contenido" right={<Pressable onPress={() => setScreen("webContent")}><Text style={{ color: colors.primary, fontWeight: "800" }}>Ver todo</Text></Pressable>} style={{ flex: 1 }}>
                   {projects.slice(0, 5).map((p) => (
                     <Pressable key={p._id} onPress={() => { setSelectedProjectId(p._id); setScreen("webContent"); }} style={styles.listRow}>
-                      <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }} numberOfLines={1}>📘  {p.name}</Text>
+                      <Icon name="document-text-outline" size={18} color={colors.primary} />
+                      <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }} numberOfLines={1}>{p.name}</Text>
                       <Text style={{ color: colors.textMuted, fontWeight: "700" }}>{p.grade ? `${p.grade}°` : "—"}</Text>
                       <SuccessChip label="Publicado" />
                     </Pressable>
@@ -648,6 +741,17 @@ export function AppRoot() {
                 </CardLk>
               </View>
             </View>
+            <CardLk title="Últimas entregas" subtitle="Toca una para revisar las respuestas" right={<Pressable onPress={() => setScreen("webSubmissions")}><Text style={{ color: colors.primary, fontWeight: "800" }}>Ver todas</Text></Pressable>} style={{ marginTop: 16 }}>
+              {sortedResults.length === 0 ? <Text style={{ color: colors.textMuted }}>Todavía no hay entregas de los alumnos.</Text> : null}
+              {sortedResults.slice(0, 4).map((r) => (
+                <Pressable key={r._id} onPress={() => { openResult(r); setScreen("webSubmissions"); }} style={styles.listRow}>
+                  <Icon name="person-circle-outline" size={20} color={colors.primary} />
+                  <Text style={{ fontWeight: "700", color: colors.text, flex: 1 }} numberOfLines={1}>{studentName(r)} · <Text style={{ color: colors.textMuted, fontWeight: "600" }}>{resultActivity(r)}</Text></Text>
+                  {openCount(r) > 0 ? <Chip label="Abiertas" tone="orange" /> : null}
+                  <Text style={{ fontWeight: "800", color: colors.primary }}>{r.grade}/10</Text>
+                </Pressable>
+              ))}
+            </CardLk>
           </WebShellLocal>
         );
       }
@@ -746,6 +850,91 @@ export function AppRoot() {
             </Card>
           </WebShellLocal>
         );
+      case "webSubmissions": {
+        const list = (
+          <CardLk title="Entregas recientes" subtitle={`${sortedResults.length} entrega(s), de la más reciente a la más antigua`} style={{ flex: 5 }}>
+            {sortedResults.length === 0 ? <Text style={{ color: colors.textMuted, paddingVertical: 8 }}>Todavía no hay entregas de los alumnos.</Text> : null}
+            {sortedResults.map((r) => {
+              const on = r._id === selectedResultId;
+              const opens = openCount(r);
+              return (
+                <Pressable key={r._id} accessibilityRole="button" onPress={() => openResult(r)} style={({ hovered }: any) => [styles.subRow, hovered && !on && { backgroundColor: "#F6F9FE" }, on && styles.subRowOn]}>
+                  <View style={styles.subAvatar}><Text style={{ color: colors.primary, fontWeight: "800" }}>{studentName(r).charAt(0).toUpperCase()}</Text></View>
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <Text style={{ fontWeight: "800", color: colors.text }} numberOfLines={1}>{studentName(r)}</Text>
+                    <Text style={{ color: colors.textMuted, fontSize: 13 }} numberOfLines={1}>{resultActivity(r)} · intento {r.attempt}</Text>
+                    <Text style={{ color: "#8A9BB8", fontSize: 12, marginTop: 2 }}>{resultDate(r)}</Text>
+                  </View>
+                  <View style={{ alignItems: "flex-end", gap: 4 }}>
+                    <Text style={{ fontWeight: "900", color: colors.primary, fontSize: 16 }}>{r.grade}/10</Text>
+                    {opens > 0 ? <Chip label={`${opens} abierta${opens === 1 ? "" : "s"}`} tone="orange" /> : null}
+                  </View>
+                </Pressable>
+              );
+            })}
+          </CardLk>
+        );
+        const r = selectedResult;
+        const detail = r ? (
+          <CardLk title={studentName(r)} subtitle={`${resultActivity(r)} · intento ${r.attempt} · ${resultDate(r)}`} right={<View style={styles.gradeBadge}><Text style={styles.gradeBadgeText}>{r.grade}/10</Text></View>} style={{ flex: 7 }}>
+            {!isWide ? <Pressable onPress={() => setSelectedResultId(null)} style={[styles.inlineRow, { marginBottom: 12 }]}><Icon name="chevron-back" size={18} color={colors.primary} /><Text style={{ color: colors.primary, fontWeight: "800" }}>Todas las entregas</Text></Pressable> : null}
+            <View style={{ gap: 12 }}>
+              {(r.answers || []).map((a: any, i: number) => {
+                const q = a.questionId;
+                if (!q?._id) return <View key={i} style={styles.answerBox}><Text style={{ color: colors.textMuted }}>Pregunta eliminada · Respuesta: {a.answer}</Text></View>;
+                const open = q.type === "OPEN";
+                const ok = !!review[q._id];
+                return (
+                  <View key={q._id} style={styles.answerBox}>
+                    <View style={styles.inlineRow}>
+                      <Text style={{ fontWeight: "800", color: colors.text, flex: 1 }}>{i + 1}. {q.question}</Text>
+                      <Text style={{ color: "#8A9BB8", fontSize: 12, fontWeight: "700" }}>{q.points || 1} pt{(q.points || 1) === 1 ? "" : "s"}</Text>
+                    </View>
+                    <Text style={{ color: colors.textMuted, fontSize: 12, marginTop: 2 }}>{open ? "Pregunta abierta" : q.type === "TRUE_FALSE" ? "Verdadero / Falso" : "Opción múltiple"}</Text>
+                    <View style={[styles.inlineRow, { marginTop: 8 }]}>
+                      {!open ? <Icon name={ok ? "checkmark-circle" : "close-circle"} size={18} color={ok ? colors.green : "#D64545"} /> : null}
+                      <Text style={{ color: colors.text, flex: 1 }}><Text style={{ fontWeight: "700" }}>Respuesta: </Text>{a.answer}</Text>
+                    </View>
+                    {!open && !ok && q.correctAnswer ? <Text style={{ color: colors.textMuted, fontSize: 13, marginTop: 4 }}>Respuesta correcta: {q.correctAnswer}</Text> : null}
+                    {open ? (
+                      <View style={[styles.inlineRow, { marginTop: 10 }]}>
+                        {([{ v: true, label: "Correcta", icon: "checkmark" as const, tint: colors.green }, { v: false, label: "Incorrecta", icon: "close" as const, tint: "#D64545" }]).map((opt) => {
+                          const sel = ok === opt.v;
+                          return (
+                            <Pressable key={opt.label} accessibilityRole="button" onPress={() => setReview((m) => ({ ...m, [q._id]: opt.v }))} style={[styles.markBtn, sel && { borderColor: opt.tint, backgroundColor: opt.v ? "#E9F8F0" : "#FDECEC" }]}>
+                              <Icon name={opt.icon} size={16} color={sel ? opt.tint : "#8A9BB8"} />
+                              <Text style={{ fontWeight: "800", color: sel ? opt.tint : colors.textMuted }}>{opt.label}</Text>
+                            </Pressable>
+                          );
+                        })}
+                      </View>
+                    ) : null}
+                  </View>
+                );
+              })}
+            </View>
+            {openCount(r) > 0 ? (
+              <View style={{ marginTop: 16, gap: 10 }}>
+                <Text style={{ color: colors.textMuted }}>Calificación con tu revisión: <Text style={{ fontWeight: "900", color: colors.text }}>{reviewedGrade(r)}/10</Text></Text>
+                {reviewMsg ? <Text style={{ color: reviewMsg.startsWith("Revisión guardada") ? "#1E8E5A" : "#D64545", fontWeight: "700" }}>{reviewMsg}</Text> : null}
+                <View style={{ flexDirection: "row" }}><LkButton label={loading ? "Guardando…" : "Guardar revisión"} icon="save-outline" onPress={saveReview} /></View>
+              </View>
+            ) : <Text style={{ color: colors.textMuted, marginTop: 14 }}>Esta entrega solo tiene preguntas cerradas; se calificó automáticamente.</Text>}
+          </CardLk>
+        ) : (
+          <CardLk style={{ flex: 7, alignItems: "center", justifyContent: "center", minHeight: 220 }}>
+            <Icon name="document-text-outline" size={40} color="#B9C7DD" />
+            <Text style={{ color: colors.textMuted, marginTop: 10, textAlign: "center" }}>Elige una entrega para ver las respuestas del alumno.</Text>
+          </CardLk>
+        );
+        return (
+          <WebShellLocal onLogout={logout} title="Entregas de los alumnos" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t) => setScreen(t)}>
+            {isWide ? (
+              <View style={{ flexDirection: "row", gap: 16, alignItems: "flex-start" }}>{list}{detail}</View>
+            ) : (r ? detail : list)}
+          </WebShellLocal>
+        );
+      }
       case "webLouz":
         return (
           <WebShellLocal onLogout={logout} title="Louz IA" roleLabel="Docente" userName={user?.name || "Docente"} active={screen} onNav={(t)=>setScreen(t)}>
@@ -755,24 +944,24 @@ export function AppRoot() {
       case "webAdminHome":
         return (
           <WebShellLocal onLogout={logout} title="Inicio" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
-            <PageHead title={`¡Hola, ${firstName(user?.name, "Administrador")}! 👋`} subtitle="Este es el resumen de lo que hay disponible en la plataforma." badge={isWide ? todayLabel() : undefined} />
+            <PageHead title={`¡Hola, ${firstName(user?.name, "Administrador")}!`} subtitle="Este es el resumen de lo que hay disponible en la plataforma." badge={isWide ? todayLabel() : undefined} />
             <MetricRow>
-              <MetricCard label="Usuarios" value={String(users.length)} hint="Cuentas registradas" icon="👥" tone="blue" />
-              <MetricCard label="Alumnos" value={String(students.length)} hint="Perfiles de alumno" icon="🎒" tone="green" />
-              <MetricCard label="Proyectos" value={String(projects.length)} hint="Proyectos creados" icon="📁" tone="yellow" />
-              <MetricCard label="Resultados" value={String(results.length)} hint="Entregas calificadas" icon="📊" tone="lilac" />
+              <MetricCard label="Usuarios" value={String(users.length)} hint="Cuentas registradas" icon="people-outline" tone="blue" />
+              <MetricCard label="Alumnos" value={String(students.length)} hint="Perfiles de alumno" icon="school-outline" tone="green" />
+              <MetricCard label="Proyectos" value={String(projects.length)} hint="Proyectos creados" icon="folder-outline" tone="yellow" />
+              <MetricCard label="Resultados" value={String(results.length)} hint="Entregas calificadas" icon="bar-chart-outline" tone="lilac" />
             </MetricRow>
             <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
               <View style={{ flex: 7 }}>
                 <HeroBanner compact={!isWide} overline="Learning Kids" title="Un espacio listo para aprender" text="Administra cuentas y grupos de la plataforma. Para editar todos los datos usa la consola completa." image={images.louzInicio}
-                  actions={[{ label: "Ver usuarios", icon: "👥", onPress: () => setScreen("webUsers") }, { label: "Abrir consola", icon: "🧭", onPress: () => { if (typeof window !== "undefined") window.open("/consola/", "_blank"); }, primary: false }]} />
+                  actions={[{ label: "Ver usuarios", icon: "people-outline", onPress: () => setScreen("webUsers") }, { label: "Abrir consola", icon: "open-outline", onPress: () => { if (typeof window !== "undefined") window.open("/consola/", "_blank"); }, primary: false }]} />
               </View>
               <View style={{ flex: 5 }}>
                 <CardLk title="Estado de la plataforma" subtitle="Datos reales cargados desde el servidor" right={<SuccessChip label="Conectada" />} style={{ flex: 1 }}>
-                  <SummaryRow icon="🗂️" label="Proyectos" value={String(projects.length)} />
-                  <SummaryRow icon="📝" label="Actividades" value={String(tests.length)} />
-                  <SummaryRow icon="🪪" label="Tu rol" value="Administrador" />
-                  <SummaryRow icon="🛡️" label="Sesión" value="Activa" />
+                  <SummaryRow icon="folder-outline" label="Proyectos" value={String(projects.length)} />
+                  <SummaryRow icon="clipboard-outline" label="Actividades" value={String(tests.length)} />
+                  <SummaryRow icon="id-card-outline" label="Tu rol" value="Administrador" />
+                  <SummaryRow icon="shield-checkmark-outline" label="Sesión" value="Activa" />
                 </CardLk>
               </View>
             </View>
@@ -794,7 +983,7 @@ export function AppRoot() {
         return (
           <WebShellLocal onLogout={logout} title="Dispositivos" roleLabel="Administrador" userName={user?.name || "Admin"} active={screen} onNav={(t)=>setScreen(t)}>
             <Card style={{ alignItems: "center", paddingVertical: 24 }}>
-              <Text style={{ fontSize: 40 }}>🖥️</Text>
+              <Icon name="hardware-chip-outline" size={44} color="#8A9BB8" />
               <Text style={styles.h2}>Módulo no conectado</Text>
               <Text style={{ color: colors.textMuted, textAlign: "center", marginTop: 8, maxWidth: 520 }}>No hay endpoint de dispositivos en la API actual. Esta pantalla queda como vista informativa.</Text>
             </Card>
@@ -840,11 +1029,10 @@ const styles = StyleSheet.create({
   gridItem: { width: "47%" },
   gridCard: { alignItems: "center", paddingVertical: 22 },
   gridLabel: { marginTop: 10, fontWeight: "800", color: colors.text, textAlign: "center" },
-  segment: { flexDirection: "row", backgroundColor: "#EAF2FB", borderRadius: 14, padding: 4, marginTop: 14 },
-  segBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: "center" },
-  segOn: { backgroundColor: "#fff" },
-  segText: { color: colors.textMuted, fontWeight: "700" },
-  segTextOn: { color: colors.primary },
+  projectArt: { width: 64, height: 64, borderRadius: 18, backgroundColor: "#EEF5FF", alignItems: "center", justifyContent: "center" },
+  projectStats: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
+  statPill: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: "#F3F7FD", borderRadius: 999, paddingVertical: 5, paddingHorizontal: 10 },
+  statText: { color: "#4F6488", fontSize: 12, fontWeight: "700" },
   tabs: { flexDirection: "row", gap: 10, marginTop: 14 },
   tabBtn: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, backgroundColor: "#EEF4FB" },
   tabOn: { backgroundColor: colors.primary },
@@ -856,6 +1044,14 @@ const styles = StyleSheet.create({
   webCards: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   webStat: { flexGrow: 1, flexBasis: 150, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 16 },
   listRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  inlineRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  subRow: { flexDirection: "row", alignItems: "center", gap: 12, padding: 10, borderRadius: 14, marginBottom: 4 },
+  subRowOn: { backgroundColor: "#EAF2FF" },
+  subAvatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: "#EAF2FF", alignItems: "center", justifyContent: "center" },
+  gradeBadge: { backgroundColor: "#EAF2FF", borderRadius: 14, paddingVertical: 8, paddingHorizontal: 12 },
+  gradeBadgeText: { color: colors.primary, fontWeight: "900", fontSize: 18 },
+  answerBox: { borderWidth: 1, borderColor: "#E5EEF9", borderRadius: 14, padding: 14, backgroundColor: "#FBFDFF" },
+  markBtn: { flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: "#DCE6F4", backgroundColor: "#fff" },
   tableHead: { flexDirection: "row", paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
   th: { flex: 1, fontWeight: "800", color: colors.textMuted, fontSize: 12 },
   tableRow: { flexDirection: "row", paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#EDF2F7", alignItems: "center" },

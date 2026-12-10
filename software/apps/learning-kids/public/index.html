@@ -21,6 +21,8 @@
     #root { display: flex; height: 100vh; height: 100dvh; flex: 1; }
     input, textarea { font-size: 16px !important; }
     #root div, #root span, #root input, #root textarea { font-family: "Nunito", system-ui, "Segoe UI Emoji", "Apple Color Emoji", sans-serif !important; }
+    /* Los íconos (Icon.tsx) usan su propia fuente, no Nunito. */
+    #root [data-lk-icon] { font-family: ionicons !important; }
   </style>
   <script>
     // Chrome avisa muy pronto que la app se puede instalar; se guarda para el botón.

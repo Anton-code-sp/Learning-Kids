@@ -1,16 +1,18 @@
 import React from "react";
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
 import { colors } from "../theme/tokens";
+import { Icon, IconName } from "./Icon";
 
 // Piezas visuales copiadas del estilo de la consola web (Bootstrap).
 
+// "ink" es el color del ícono sobre su fondo suave.
 const TONES = {
-  blue: { bg: "#EDF5FF", icon: "#DCEBFF" },
-  yellow: { bg: "#FFFBEF", icon: "#FFF0B8" },
-  green: { bg: "#F1FBF6", icon: "#D9F2E7" },
-  lilac: { bg: "#F7F4FF", icon: "#E8E1FB" },
-  orange: { bg: "#FFF8F0", icon: "#FBE9D2" },
-  pink: { bg: "#FFF5F8", icon: "#FBE0E8" },
+  blue: { bg: "#EDF5FF", icon: "#DCEBFF", ink: "#2F6FE4" },
+  yellow: { bg: "#FFFBEF", icon: "#FFF0B8", ink: "#B98900" },
+  green: { bg: "#F1FBF6", icon: "#D9F2E7", ink: "#2E9D6B" },
+  lilac: { bg: "#F7F4FF", icon: "#E8E1FB", ink: "#7A5AD8" },
+  orange: { bg: "#FFF8F0", icon: "#FBE9D2", ink: "#D9822B" },
+  pink: { bg: "#FFF5F8", icon: "#FBE0E8", ink: "#D14D7A" },
 } as const;
 export type Tone = keyof typeof TONES;
 
@@ -26,12 +28,12 @@ export function PageHead({ title, subtitle, badge }: { title: string; subtitle?:
         <Text style={styles.pageTitle}>{title}</Text>
         {subtitle ? <Text style={styles.pageSub}>{subtitle}</Text> : null}
       </View>
-      {badge ? <View style={styles.badge}><Text style={styles.badgeText}>📅 {badge}</Text></View> : null}
+      {badge ? <View style={[styles.badge, styles.inline]}><Icon name="calendar-outline" size={15} color={colors.primary} /><Text style={styles.badgeText}>{badge}</Text></View> : null}
     </View>
   );
 }
 
-export function MetricCard({ label, value, hint, icon, tone }: { label: string; value: string; hint: string; icon: string; tone: Tone }) {
+export function MetricCard({ label, value, hint, icon, tone }: { label: string; value: string; hint: string; icon: IconName; tone: Tone }) {
   const t = TONES[tone];
   return (
     <Pressable style={({ hovered }: any) => [styles.metric, { backgroundColor: t.bg }, hovered && styles.metricHover]}>
@@ -40,7 +42,7 @@ export function MetricCard({ label, value, hint, icon, tone }: { label: string; 
         <Text style={styles.metricValue}>{value}</Text>
         <Text style={styles.metricHint}>{hint}</Text>
       </View>
-      <View style={[styles.metricIcon, { backgroundColor: t.icon }]}><Text style={{ fontSize: 26 }}>{icon}</Text></View>
+      <View style={[styles.metricIcon, { backgroundColor: t.icon }]}><Icon name={icon} size={26} color={t.ink} /></View>
     </Pressable>
   );
 }
@@ -49,12 +51,14 @@ export function MetricRow({ children }: { children: React.ReactNode }) {
   return <View style={styles.metricRow}>{children}</View>;
 }
 
-type Action = { label: string; icon?: string; onPress: () => void; primary?: boolean };
+type Action = { label: string; icon?: IconName; onPress: () => void; primary?: boolean };
 
 export function LkButton({ label, icon, onPress, primary = true }: Action) {
+  const ink = primary ? "#fff" : colors.primary;
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ hovered }: any) => [styles.btn, primary ? styles.btnPrimary : styles.btnOutline, hovered && { transform: [{ translateY: -1 }] }]}>
-      <Text style={[styles.btnText, { color: primary ? "#fff" : colors.primary }]}>{icon ? `${icon}  ` : ""}{label}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ hovered }: any) => [styles.btn, styles.inline, primary ? styles.btnPrimary : styles.btnOutline, hovered && { transform: [{ translateY: -1 }] }]}>
+      {icon ? <Icon name={icon} size={17} color={ink} /> : null}
+      <Text style={[styles.btnText, { color: ink }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -93,13 +97,13 @@ export function CardLk({ title, subtitle, right, children, style }: { title?: st
 }
 
 export function SuccessChip({ label }: { label: string }) {
-  return <View style={styles.chip}><Text style={styles.chipText}>✔ {label}</Text></View>;
+  return <View style={[styles.chip, styles.inline, { gap: 4 }]}><Icon name="checkmark-circle" size={14} color="#2E9D6B" /><Text style={styles.chipText}>{label}</Text></View>;
 }
 
-export function SummaryRow({ icon, label, value }: { icon: string; label: string; value: string }) {
+export function SummaryRow({ icon, label, value }: { icon: IconName; label: string; value: string }) {
   return (
     <View style={styles.summaryRow}>
-      <Text style={styles.summaryLabel}>{icon}  {label}</Text>
+      <View style={[styles.inline, { gap: 10 }]}><Icon name={icon} size={18} color="#6F86AD" /><Text style={styles.summaryLabel}>{label}</Text></View>
       <Text style={styles.summaryValue} numberOfLines={1}>{value}</Text>
     </View>
   );
@@ -108,6 +112,7 @@ export function SummaryRow({ icon, label, value }: { icon: string; label: string
 const shadow = { shadowColor: "#2F6FE4", shadowOpacity: 0.08, shadowRadius: 24, shadowOffset: { width: 0, height: 8 } };
 
 const styles = StyleSheet.create({
+  inline: { flexDirection: "row", alignItems: "center", gap: 7 },
   pageHead: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 20 },
   pageTitle: { fontSize: 30, fontWeight: "800", color: "#223A66" },
   pageSub: { marginTop: 4, color: colors.textMuted, fontWeight: "600" },
