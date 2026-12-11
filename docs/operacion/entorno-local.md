@@ -57,9 +57,13 @@ Piper es opcional.
 ## Semilla
 
 - `npm run seed:admin` crea el administrador inicial.
-- La semilla de demostración (`seed:demo`) se creará con el contrato y el modelo
-  de la Fase 1. Debe crear docente, grupos, alumnos, proyecto, material,
-  actividad y conversación de ejemplo.
+- `npm run seed:demo` carga el ejemplo para presentar: la docente
+  `maestra.laura`, el grupo 6° A con 8 alumnos, el proyecto "Cuidemos el agua"
+  con 3 temas, 3 materiales, 3 actividades y 11 entregas (3 con pregunta
+  abierta por revisar). La alumna de muestra `sofia.ramirez` tiene 2 entregas (una ya revisada) y 1 pendiente. El contenido está en `scripts/demoContent.js`. Todas las
+  cuentas usan `DEMO_PASSWORD` o, si no existe, `LearningKids2026`. Se puede
+  repetir sin duplicar. Escribe las páginas del material en
+  `apps/learning-kids/public/material/` (y en `dist/` si ya existe).
 
 ## Apps
 

@@ -152,6 +152,17 @@ Las rutas actuales `/students`, `/tutors`, `/tests`, `/results`, `/chats` y
 `/projects`, `/activities`, `/submissions`, `/conversations` y
 `/threads`.
 
+Mientras tanto, el historial de Louz vive en las rutas heredadas:
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | `/chat-messages/ask` | Persona o servicio. Las personas guardan la conversación: sin `chatId` se abre una y la respuesta trae su `chatId`; el docente puede enviar `projectId` para que Louz lea su material |
+| GET | `/chats` | Propias (admin: todas); filtro opcional `?projectId=` |
+| GET | `/chats/:id`, `/chats/:id/messages` | Dueño o admin (otro: `404`) |
+| DELETE | `/chats/:id` | Dueño o admin; borra también sus mensajes |
+| GET | `/chat-messages`, `/chat-messages/:id` | Propios (admin: todos) |
+| POST/PUT | `/chats`, `/chat-messages` · DELETE `/chat-messages/:id` | Solo admin |
+
 ## Regla de trabajo
 
 Ninguna aplicación ni firmware consume una ruta que no esté en el OpenAPI. Si

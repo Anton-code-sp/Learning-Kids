@@ -53,3 +53,7 @@ export const submitTest = (token: string | null, testId: string, answers: { ques
 export const getUsers = (token?: string | null) => list<User>("/users", token);
 export const getStudents = (token?: string | null) => list<Student>("/students", token);
 export const createStudent = (token: string | null, body: any) => api<ApiOne<Student>>("/students", { method: "POST", token, body: JSON.stringify(body) });
+
+// Material que sube el docente; la descripción guarda el texto que lee Louz.
+export type Resource = { _id: string; title: string; description?: string; type: string; url: string; projectId: string | { _id: string }; topicId?: string | { _id: string; name?: string } };
+export const getResources = (token?: string | null) => list<Resource>("/educational-resources", token);

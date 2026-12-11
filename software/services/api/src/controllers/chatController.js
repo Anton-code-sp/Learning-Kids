@@ -1,7 +1,6 @@
 
 const mongoose = require("mongoose");
 const Model = require("../models/Chat");
-const { generateAnswer } = require("../services/ai.services");
 
 const references = { studentId: "Student" };
 const populateFields = ["studentId"];
@@ -203,62 +202,6 @@ const createHandlers = () => {
       } catch (error) {
         return fail(res, error, "eliminar");
       }
-    },
-
-    // Consultar la IA de OpenRouter (delegado al servicio unificado)
-    askAI: async (req, res) => {
-      try {
-        const { message } = req.body;
-
-        if (
-          typeof message !== "string" ||
-          !message.trim()
-        ) {
-          return res.status(400).json({
-            message: "Debes escribir una pregunta."
-          });
-        }
-
-        if (message.length > 1000) {
-          return res.status(400).json({
-            message: "Tu pregunta es muy larga. Intenta con menos palabras."
-          });
-        }
-
-        // Últimos turnos de la charla, para que Louz entienda preguntas de seguimiento.
-        const history = (Array.isArray(req.body.history) ? req.body.history : [])
-          .filter((turn) =>
-            ["user", "assistant"].includes(turn?.role) &&
-            typeof turn.content === "string" && turn.content.trim()
-          )
-          .slice(-8)
-          .map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
-
-        const answer = await generateAnswer(message.trim(), history);
-
-        return res.status(200).json({
-          message: "Respuesta generada correctamente",
-          question: message.trim(),
-          answer
-        });
-      } catch (error) {
-        console.error("Error de OpenRouter:", error.message);
-
-        if (error.code === "AI_KEY_MISSING") {
-          return res.status(503).json({
-            message: "La clave de OpenRouter no está configurada."
-          });
-        }
-
-        return res.status(502).json({
-          message: "No fue posible obtener una respuesta de la IA.",
-          error: error.status === 401
-            ? "La clave de OpenRouter no es válida."
-            : error.status === 429
-            ? "Se alcanzó un límite de uso. Intenta más tarde."
-            : "Verifica la configuración y disponibilidad del servicio."
-        });
-      }
     }
   };
 };
@@ -270,6 +213,5 @@ module.exports = {
   getChats: handlers.getAll,
   getChatById: handlers.getById,
   updateChat: handlers.update,
-  deleteChat: handlers.remove,
-  askAI: handlers.askAI
+  deleteChat: handlers.remove
 };

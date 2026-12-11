@@ -36,19 +36,39 @@ const SYSTEM_PROMPT = `
   Responde siempre en español, con palabras sencillas, ejemplos y explicaciones paso a paso.
   Atiende preguntas relacionadas con materias escolares.
   Si una pregunta no es educativa, explica amablemente que solo puedes ayudar con temas escolares.
-  Responde breve, en texto sencillo y sin usar tablas ni formato Markdown.
+  Responde breve, en párrafos cortos. Puedes usar negritas con ** para palabras clave y listas con - o 1. 2. 3.;
+  no uses tablas, títulos, código ni enlaces.
   Nunca pidas datos personales (nombre completo, dirección, teléfono, escuela o contraseñas).
   Si el estudiante dice que está en peligro o se siente muy mal, anímalo a hablar de inmediato con un adulto de confianza.
 `;
 
-// Genera una respuesta educativa a partir de la pregunta del estudiante.
-const generateAnswer = async (question, history = []) => {
+// Con el docente, Louz es asistente de planeación: adapta el material que subió el docente.
+const TEACHER_PROMPT = `
+  Eres Louz, la asistente de LearningKids para docentes de primaria en México.
+  Ayudas al docente a preparar su clase: adaptar lecturas a distintos niveles de lectura,
+  proponer actividades para el salón, redactar preguntas con su respuesta y resumir ideas clave.
+  Responde siempre en español, claro y listo para usar en el aula.
+  Si el docente compartió el material de su proyecto, básate en ese material y no inventes datos nuevos;
+  si algo no está en el material, dilo y sugiere cómo completarlo.
+  Da formato sencillo: un título corto con #, negritas con ** para lo importante y listas con - o 1. 2. 3.
+  No uses tablas, código ni enlaces.
+  No pidas ni repitas datos personales de los alumnos.
+`;
+
+// Genera una respuesta educativa. Con options.teacher usa el modo docente y con
+// options.context agrega el material del proyecto como referencia.
+const generateAnswer = async (question, history = [], options = {}) => {
   const model = process.env.OPENROUTER_MODEL || "openrouter/free";
+  const system = options.teacher ? TEACHER_PROMPT : SYSTEM_PROMPT;
+  const context = options.context
+    ? [{ role: "system", content: `Material del proyecto del docente:\n\n${options.context}` }]
+    : [];
 
   const response = await getClient().chat.completions.create({
     model,
     messages: [
-      { role: "system", content: SYSTEM_PROMPT },
+      { role: "system", content: system },
+      ...context,
       ...history,
       { role: "user", content: question }
     ]
@@ -65,4 +85,4 @@ const generateAnswer = async (question, history = []) => {
   return answer;
 };
 
-module.exports = { generateAnswer, SYSTEM_PROMPT };
+module.exports = { generateAnswer, SYSTEM_PROMPT, TEACHER_PROMPT };
